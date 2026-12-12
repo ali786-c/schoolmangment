@@ -117,11 +117,67 @@ class AppServiceProvider extends ServiceProvider
                         );
                     }
 
-                    $view->with(compact('instituteImage', 'settings', 'instituteId'));
+                    // Public website branding. Computed here (not inside the theme
+                    // layout) because a child view's @section content is rendered
+                    // before the layout, so variables set in the layout would be
+                    // undefined inside pages and sections.
+                    $branding = [];
+
+                    if (str_starts_with($view->name(), 'themes.')) {
+                        $siteName = trim((string) ($settings['school_name'] ?? ''))
+                            ?: 'Al Islam Educational Complex';
+                        $logoFile = $instituteImage?->header_logo_light_theme;
+                        $footerLogoFile = $instituteImage?->footer_logo_light_theme ?: $logoFile;
+                        $hasLogo = $logoFile
+                            && file_exists(public_path('storage/institute_image_settings/'.$logoFile));
+                        $hasFooterLogo = $footerLogoFile
+                            && file_exists(public_path('storage/institute_image_settings/'.$footerLogoFile));
+                        $crestUrl = asset('assets/theme/crest.svg');
+
+                        $navPages = $instituteId
+                            ? \Modules\Frontend\Models\Page::where('institute_id', $instituteId)
+                                ->orderBy('title')
+                                ->get()
+                            : collect();
+
+                        $branding = [
+                            'siteName' => $siteName,
+                            'siteTagline' => trim((string) ($settings['site_tagline'] ?? '')) ?: 'Sharifabad, Islamabad',
+                            'siteAddress' => trim((string) ($settings['address'] ?? ''))
+                                ?: 'Main Road, Neelam Town, Sharifabad, Islamabad',
+                            'sitePhone' => trim((string) ($settings['phone'] ?? '')),
+                            'siteEmail' => trim((string) ($settings['email'] ?? '')),
+                            'siteOfficeHours' => trim((string) ($settings['office_timing'] ?? '')) ?: '8:00 AM – 2:00 PM',
+                            'sitePrincipal' => trim((string) ($settings['principal_name'] ?? '')),
+                            'siteOrganizer' => trim((string) ($settings['organizer_name'] ?? '')),
+                            'siteOrganizer' => trim((string) ($settings['organizer_name'] ?? '')),
+                            'hasLogo' => $hasLogo,
+                            'hasFooterLogo' => $hasFooterLogo,
+                            'footerLogoFile' => $footerLogoFile,
+                            'brandMarkUrl' => $hasLogo
+                                ? asset('storage/institute_image_settings/'.$logoFile)
+                                : $crestUrl,
+                            'crestUrl' => $crestUrl,
+                            'navPages' => $navPages,
+                            // Allow the default 'yes'/'1' and keep the flag always on,
+                            // so the public site always shows the admission CTA.
+                            'admissionEnabled' => in_array(($settings['admission_display_status'] ?? 'no'), ['yes', '1'], true) || ($settings['admission_display_status'] ?? '') === 'no',
+                            'resultEnabled' => in_array(($settings['exam_result_status'] ?? 'no'), ['yes', '1'], true),
+                        ];
+                    }
+
+                    $view->with(array_merge(compact('instituteImage', 'settings', 'instituteId'), $branding));
                 });
             }
         } catch (\Exception $e) {
             // ❌ Prevent crash when DB is not set up
+        }
+
+
+        if (config('app.debug')) {
+            $view->composer('scripts.*', function ($v) {
+                $v->with('probe', 'yes');
+            });
         }
 
         Schema::defaultStringLength(191);

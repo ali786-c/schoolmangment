@@ -1,101 +1,64 @@
-{{-- =========================================================
-    PROFESSIONAL TESTIMONIALS SECTION
-========================================================= --}}
+@php
+    $quotes = collect($data['testimonials'] ?? []);
 
-@if ($data['testimonials'] && count($data['testimonials']) > 0)
-    <section id="testimonials" class="relative py-28 overflow-hidden bg-slate-950 text-white">
+    $initials = function (?string $name): string {
+        $name = trim((string) $name);
+        if ($name === '') {
+            return 'P';
+        }
+        $parts = preg_split('/\s+/', $name);
+        return mb_strtoupper(mb_substr($parts[0] ?? '', 0, 1) . (count($parts) > 1 ? mb_substr(end($parts), 0, 1) : ''));
+    };
+@endphp
 
-        <div class="absolute top-0 left-0 w-full h-full opacity-10"
-            style="background-image: radial-gradient(circle at center, white 1px, transparent 1px); background-size: 25px 25px;">
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 relative z-10">
-
-            {{-- TITLE --}}
-            <div class="text-center mb-20" data-aos="fade-up">
-
-                <span
-                    class="px-5 py-2 rounded-full bg-white/10 border border-white/10 text-sm uppercase tracking-widest">
-
-                    Testimonials
-
-                </span>
-
-                <h2 class="text-5xl font-black mt-6">
-
-                    What Students &
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">
-                        Parents Say
-                    </span>
-
-                </h2>
-
+@if ($quotes->count())
+    <section class="section" id="testimonials">
+        <div class="wrap">
+            <div class="section-head section-head--center" data-reveal>
+                <span class="eyebrow">Parent Voices</span>
+                <h2 class="section-title">What our families say</h2>
             </div>
 
-            {{-- TESTIMONIAL GRID --}}
-            <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-10">
-                @foreach ($data['testimonials'] as $testimonial)
-                    <div class="group relative" data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 100 }}">
+            <div class="grid grid--3">
+                @foreach ($quotes as $testimonial)
+                    @php
+                        $avatar =
+                            $testimonial->thumbnail_image &&
+                            file_exists(public_path('storage/testimonials/' . $testimonial->thumbnail_image))
+                                ? asset('storage/testimonials/' . $testimonial->thumbnail_image)
+                                : null;
+                    @endphp
 
-                        <div
-                            class="absolute inset-0 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-[35px] blur-xl opacity-0 group-hover:opacity-40 transition duration-500">
-                        </div>
+                    <article class="quote" data-reveal>
+                        <div class="quote__mark">&ldquo;</div>
 
-                        <div
-                            class="relative bg-white/10 border border-white/10 backdrop-blur-xl rounded-[35px] p-10 hover:-translate-y-4 transition duration-500">
+                        <p>{{ \Illuminate\Support\Str::limit(strip_tags($testimonial->description), 190) }}</p>
 
-                            {{-- QUOTE --}}
-                            <div class="text-6xl text-yellow-400 mb-6">
-                                ❝
-                            </div>
-
-                            {{-- REVIEW --}}
-                            <p class="text-slate-300 leading-8 mb-8 italic">
-                                "{{ Str::limit($testimonial->description, 180) }}"
-                            </p>
-
-                            {{-- RATING --}}
-                            <div class="flex gap-1 text-yellow-400 text-xl mb-8">
-
+                        @if ((int) $testimonial->ratting > 0)
+                            <div class="quote__stars">
                                 @for ($i = 1; $i <= 5; $i++)
-                                    @if ($i <= $testimonial->ratting)
-                                        ★
-                                    @else
-                                        ☆
-                                    @endif
+                                    <i
+                                        class="{{ $i <= (int) $testimonial->ratting ? 'fa-solid' : 'fa-regular' }} fa-star"></i>
                                 @endfor
-
                             </div>
+                        @endif
 
-                            {{-- USER --}}
-                            <div class="flex items-center gap-5">
-                                <img src="{{ $testimonial->thumbnail_image &&
-                                file_exists(public_path('storage/testimonials/' . $testimonial->thumbnail_image))
-                                    ? asset('storage/testimonials/' . $testimonial->thumbnail_image)
-                                    : asset('images/user.png') }}"
-                                    class="w-20 h-20 rounded-full object-cover border-4 border-white/20">
-
-                                <div>
-                                    <h4 class="text-2xl font-bold">
-                                        {{ $testimonial->name }}
-                                    </h4>
-
-                                    <p class="text-slate-400">
-                                        {{ $testimonial->note }}
-                                    </p>
-
-                                </div>
-
+                        <div class="quote__person">
+                            <div class="quote__avatar">
+                                @if ($avatar)
+                                    <img src="{{ $avatar }}" alt="{{ $testimonial->name }}">
+                                @else
+                                    {{ $initials($testimonial->name) }}
+                                @endif
                             </div>
-
+                            <div>
+                                <div class="quote__name">{{ $testimonial->name }}</div>
+                                <div class="quote__note">{{ $testimonial->note ?: 'Parent' }}</div>
+                            </div>
                         </div>
-
-                    </div>
+                    </article>
                 @endforeach
-
             </div>
-
         </div>
-
     </section>
 @endif

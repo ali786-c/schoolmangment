@@ -1,166 +1,62 @@
+@php
+    $policyTitles = [
+        1 => 'Privacy Policy',
+        2 => 'Cookies Policy',
+        3 => 'Terms & Conditions',
+        4 => 'Refund Policy',
+        5 => 'Legal Notice',
+    ];
+
+    $policyTitle = $policyTitles[(int) ($data->type ?? 0)] ?? 'Policy';
+
+    if (request()->routeIs('privacy-policy')) {
+        $policyTitle = 'Privacy Policy';
+    } elseif (request()->routeIs('terms-conditions')) {
+        $policyTitle = 'Terms & Conditions';
+    } elseif (request()->routeIs('refund-policy')) {
+        $policyTitle = 'Refund Policy';
+    } elseif (request()->routeIs('cookies-policy')) {
+        $policyTitle = 'Cookies Policy';
+    } elseif (request()->routeIs('legal')) {
+        $policyTitle = 'Legal Notice';
+    }
+@endphp
+
 @extends('themes.theme-one.layouts.app')
 
+@section('title', $policyTitle . ' — ' . $siteName)
+
 @section('content')
-    <style>
-        /* ========================================
-                   POLICY PAGE
-                ======================================== */
+    @include('themes.theme-one.partials.page-hero', [
+        'pageTitle' => $policyTitle,
+        'pageLede' => 'How ' . $siteName . ' handles your information and our website terms.',
+        'crumb' => $policyTitle,
+    ])
 
-        .policy-wrapper {
-            background: white;
-        }
-
-        /* CONTENT */
-
-        .policy-content,
-        .policy-content * {
-
-            color: #1e293b !important;
-        }
-
-        /* HEADING */
-
-        .policy-content h1,
-        .policy-content h2,
-        .policy-content h3,
-        .policy-content h4,
-        .policy-content h5,
-        .policy-content h6 {
-
-            color: #0f172a !important;
-
-            font-weight: 700;
-        }
-
-        /* LINK */
-
-        .policy-content a {
-
-            color: #2563eb !important;
-        }
-
-        /* EMPTY */
-
-        .empty-policy {
-
-            text-align: center;
-
-            padding: 80px 20px;
-        }
-
-        .empty-icon {
-
-            width: 120px;
-            height: 120px;
-
-            margin: auto;
-
-            border-radius: 999px;
-
-            background: #f1f5f9;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 60px;
-
-            margin-bottom: 24px;
-        }
-
-        .empty-policy h2 {
-
-            font-size: 34px;
-
-            font-weight: 800;
-
-            color: #0f172a;
-
-            margin-bottom: 14px;
-        }
-
-        .empty-policy p {
-
-            color: #64748b;
-
-            font-size: 18px;
-        }
-
-        /* ========================================
-                   DARK MODE
-                ======================================== */
-
-        html[data-bs-theme="dark"] .policy-wrapper {
-
-            background: #0f172a !important;
-        }
-
-        /* ALL TEXT WHITE */
-
-        html[data-bs-theme="dark"] .policy-content,
-        html[data-bs-theme="dark"] .policy-content * {
-
-            color: #ffffff !important;
-        }
-
-        /* LINKS */
-
-        html[data-bs-theme="dark"] .policy-content a {
-
-            color: #60a5fa !important;
-        }
-
-        /* EMPTY */
-
-        html[data-bs-theme="dark"] .empty-policy h2 {
-
-            color: #ffffff !important;
-        }
-
-        html[data-bs-theme="dark"] .empty-policy p {
-
-            color: #cbd5e1 !important;
-        }
-
-        html[data-bs-theme="dark"] .empty-icon {
-
-            background: #1e293b !important;
-        }
-    </style>
-
-    <section class="bg-gradient-to-br from-slate-50 via-white to-slate-100 py-14">
-
-        <div class="max-w-5xl mx-auto px-4">
-
-            {{-- PAGE CARD --}}
-            {{-- CONTENT --}}
-            <div class="p-8 md:p-12 bg-white policy-wrapper">
-
+    <section class="section">
+        <div class="wrap" style="max-width: 920px;">
+            <article class="article">
                 @if (!empty($data?->description))
-                    <div class="policy-content">
-
+                    <div>
                         {!! $data->description !!}
-
                     </div>
                 @else
-                    <div class="empty-policy">
-
-                        <div class="empty-icon">
-                            📄
-                        </div>
-
-                        <h2>
-                            No Data Found
-                        </h2>
-
+                    <div class="empty-state">
+                        <i class="fa-regular fa-file-lines"></i>
+                        <h3>{{ $policyTitle }} is being prepared</h3>
                         <p>
-                            This policy page is currently empty.
-                            Please check again later.
+                            This policy has not been published yet. For any question about your data,
+                            please contact the office on {{ $sitePhone ?: $siteEmail ?: 'our contact page' }}.
                         </p>
-
                     </div>
                 @endif
+            </article>
 
+            <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px;">
+                <a href="{{ route('privacy-policy') }}" class="btn btn--outline-dark btn--sm">Privacy</a>
+                <a href="{{ route('terms-conditions') }}" class="btn btn--outline-dark btn--sm">Terms</a>
+                <a href="{{ route('refund-policy') }}" class="btn btn--outline-dark btn--sm">Refunds</a>
+                <a href="{{ route('contact') }}" class="btn btn--navy btn--sm">Contact Us</a>
             </div>
         </div>
     </section>

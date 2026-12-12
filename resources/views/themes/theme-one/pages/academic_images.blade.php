@@ -1,78 +1,92 @@
 @extends('themes.theme-one.layouts.app')
 
+@section('title', 'Gallery — ' . $siteName)
+
 @section('content')
-    <section class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 py-14">
+    @include('themes.theme-one.partials.page-hero', [
+        'pageTitle' => 'Photo Gallery',
+        'pageLede' => 'Photos from classrooms, sports days, fairs and celebrations across the campus.',
+        'crumb' => 'Gallery',
+    ])
 
-        <div class="max-w-6xl mx-auto px-4">
+    <section class="section">
+        <div class="wrap">
+            @if ($academicImages->count())
+                <div class="gallery" data-reveal>
+                    @foreach ($academicImages as $item)
+                        @php
+                            $file = $item->image;
+                            $exists = $file && file_exists(public_path('storage/academic_images/' . $file));
+                        @endphp
 
-            {{-- HEADER --}}
-            <div class="text-center mb-10">
-                <h1 class="text-4xl font-black text-slate-800">Academic Gallery</h1>
-                <p class="text-slate-500 mt-2">Explore school activities, events & memories</p>
-            </div>
-
-            {{-- GALLERY GRID --}}
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-
-                @foreach ($academicImages as $item)
-                    <div class="group cursor-pointer relative overflow-hidden rounded-2xl shadow-md bg-white"
-                        onclick="openModal('{{ asset('storage/academic_images/' . $item->image) }}', '{{ $item->title }}')">
-
-                        <img src="{{ asset('storage/academic_images/' . $item->image) }}"
-                            class="w-full h-48 object-cover transform group-hover:scale-110 transition duration-300">
-
-                        {{-- OVERLAY --}}
-                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition"></div>
-
-                        {{-- TEXT --}}
-                        <div class="absolute bottom-0 p-3 text-white">
-                            <h3 class="font-bold text-sm">{{ $item->title }}</h3>
-                            <p class="text-xs opacity-80">{{ \Illuminate\Support\Str::limit($item->heading, 40) }}</p>
-                        </div>
-
-                    </div>
-                @endforeach
-
-            </div>
+                        <button type="button" class="gallery__item"
+                            data-full="{{ $exists ? asset('storage/academic_images/' . $file) : $crestUrl }}"
+                            data-caption="{{ $item->title }}"
+                            aria-label="Open photo: {{ $item->title }}">
+                            @if ($exists)
+                                <img src="{{ asset('storage/academic_images/' . $file) }}" alt="{{ $item->title }}">
+                            @else
+                                <div style="width:100%;height:100%;display:grid;place-items:center;color:var(--gold-300);">
+                                    <i class="fa-regular fa-image" style="font-size: 2.4rem;"></i>
+                                </div>
+                            @endif
+                        </button>
+                    @endforeach
+                </div>
+            @else
+                <div class="empty-state" style="background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);">
+                    <i class="fa-regular fa-images"></i>
+                    <h3>No photos yet</h3>
+                    <p>Check back after your next school event or sports day.</p>
+                </div>
+            @endif
         </div>
     </section>
-
-    {{-- LIGHTBOX MODAL --}}
-    <div id="imageModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
-
-        <div class="relative max-w-4xl w-full px-4">
-
-            <button onclick="closeModal()" class="absolute top-2 right-2 bg-white text-black px-3 py-1 rounded-full">
-                ✖
-            </button>
-
-            <img id="modalImage" class="w-full max-h-[80vh] object-contain rounded-xl shadow-xl">
-
-            <div class="text-center text-white mt-3 font-semibold" id="modalTitle"></div>
-
-        </div>
-    </div>
-
-    {{-- SCRIPT --}}
-    <script>
-        function openModal(image, title) {
-            document.getElementById('imageModal').classList.remove('hidden');
-            document.getElementById('imageModal').classList.add('flex');
-
-            document.getElementById('modalImage').src = image;
-            document.getElementById('modalTitle').innerText = title;
-        }
-
-        function closeModal() {
-            document.getElementById('imageModal').classList.add('hidden');
-            document.getElementById('imageModal').classList.remove('flex');
-        }
-
-        // close on outside click
-        document.getElementById('imageModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-    </script>
 @endsection
+
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close photo">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="lightboxImage" src="" alt="">
+    <div class="lightbox__caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+    (function () {
+        var lightbox = document.getElementById('galleryLightbox');
+        if (!lightbox) return;
+
+        var image = document.getElementById('lightboxImage');
+        var caption = document.getElementById('lightboxCaption');
+        var closeBtn = document.getElementById('lightboxClose');
+        var lastTrigger = null;
+
+        function open(trigger) {
+            lastTrigger = trigger;
+            image.src = trigger.dataset.full;
+            caption.textContent = trigger.dataset.caption || '';
+            lightbox.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            closeBtn.focus();
+        }
+
+        function close() {
+            lightbox.classList.remove('is-open');
+            document.body.style.overflow = '';
+            if (lastTrigger) lastTrigger.focus();
+        }
+
+        document.querySelectorAll('.gallery__item').forEach(function (item) {
+            item.addEventListener('click', function () { open(item); });
+        });
+
+        closeBtn.addEventListener('click', close);
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) close();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lightbox.classList.contains('is-open')) close();
+        });
+    })();
+</script>

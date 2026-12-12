@@ -1,93 +1,125 @@
-{{-- =====================================================
-        WHY CHOOSE US
-    ====================================================== --}}
-@if ($data['whyChooseUs']->count() > 0)
+@php
+    $about = $data['about'] ?? null;
+    $aboutImage =
+        $about && $about->image && file_exists(public_path('storage/about_us/' . $about->image))
+            ? asset('storage/about_us/' . $about->image)
+            : null;
+@endphp
 
-    <section class="py-24 bg-white relative">
+{{-- =========================================================
+     ABOUT
+========================================================== --}}
+<section class="section" id="about">
+    <div class="wrap">
+        <div class="split">
+            <div data-reveal>
+                <div class="media-frame">
+                    @if ($aboutImage)
+                        <img src="{{ $aboutImage }}" alt="{{ $about->title }}">
+                    @else
+                        <img class="media-frame__crest" src="{{ $crestUrl }}" alt="{{ $siteName }} crest">
+                    @endif
 
-        <div class="max-w-7xl mx-auto px-4">
-
-            <div class="text-center mb-16" data-aos="fade-up">
-
-                <h2 class="section-title bg-gradient-to-r from-purple-600 bg-clip-text text-transparent">
-                    Why Choose Us
-                </h2>
-
-                <p class="text-gray-500 mt-4">
-                    Professional Education Platform
-                </p>
-
-            </div>
-
-            <div class="grid md:grid-cols-4 gap-8">
-                @foreach ($data['whyChooseUs'] as $item)
-                    <div class="theme-card bg-white rounded-3xl p-10 shadow-xl text-center border" data-aos="zoom-in"
-                        data-aos-delay="{{ $loop->iteration * 100 }}">
-
-                        <div
-                            class="w-24 h-24 rounded-full bg-primary/10 border border-primary/20 overflow-hidden flex items-center justify-center mx-auto shadow-xl">
-
-                            @if (!empty($item->icon))
-                                <img src="{{ asset('storage/why_choose_us/' . $item->icon) }}"
-                                    alt="{{ $item->title ?? 'Icon' }}" class="w-full h-full object-cover">
-                            @else
-                                <img src="{{ asset('images/no-image.png') }}" alt="No Image"
-                                    class="w-full h-full object-cover">
-                            @endif
-
-                        </div>
-
-                        <h3 class="text-2xl font-bold mb-4">
-                            {{ $item->title }}
-                        </h3>
-
-                        <p class="text-gray-600 leading-7">
-                            {{ $item->description }}
-                        </p>
-
+                    <div class="media-frame__badge">
+                        <i class="fa-solid fa-quote-left"></i>
+                        <span>
+                            {{ $settings['about_badge'] ?? 'A safe, disciplined and caring campus where every child is known by name.' }}
+                        </span>
                     </div>
-                @endforeach
-
+                </div>
             </div>
 
-        </div>
-
-    </section>
-
-@endif
-
-{{-- =====================================================
-        ABOUT
-    ====================================================== --}}
-@if ($data['about'])
-    <section id="about" class="py-24 bg-gray-50">
-
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center px-4">
-
-            <div data-aos="fade-right">
-
-                <img src="{{ asset('storage/about_us/' . $data['about']->image) }}"
-                    class="rounded-[40px] shadow-2xl w-full">
-
-            </div>
-
-            <div data-aos="fade-left">
-
-                <span class="text-primary font-semibold uppercase tracking-widest">
-                    About Us
-                </span>
-
-                <h2 class="section-title mt-4 mb-6">
-                    {{ $data['about']->title }}
+            <div data-reveal>
+                <span class="eyebrow">About Our School</span>
+                <h2 class="section-title">
+                    {{ $about->title ?? 'Welcome to ' . $siteName }}
                 </h2>
 
-                <div class="text-gray-600 leading-8">
-                    {!! $data['about']->description !!}
+                <div class="prose" style="margin-top: 18px;">
+                    @if (!empty($about->description))
+                        {!! $about->description !!}
+                    @else
+                        <p>
+                            {{ $siteName }} is a community school serving families in Neelam Town and
+                            Sharifabad, Islamabad. We combine a strong academic programme with
+                            character building, so children leave us prepared for the board
+                            examinations and for life beyond the classroom.
+                        </p>
+                    @endif
                 </div>
 
+                <ul class="checklist">
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Qualified, subject-specialist teachers for every class level.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Small class groups with regular parent–teacher communication.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Islamic values, discipline and co-curricular activities side by side.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Office open {{ $siteOfficeHours }} — visit us at {{ $siteAddress }}.
+                        </span>
+                    </li>
+                </ul>
+
+                <a href="{{ route('contact') }}" class="btn btn--navy">
+                    <i class="fa-solid fa-phone"></i> Talk to the Office
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- =========================================================
+     WHY CHOOSE US
+========================================================== --}}
+@if (($data['whyChooseUs'] ?? collect())->count())
+    <section class="section section--cream" id="why-us">
+        <div class="wrap">
+            <div class="section-head section-head--center" data-reveal>
+                <span class="eyebrow">Why Parents Choose Us</span>
+                <h2 class="section-title">An environment built for learning</h2>
+                <p class="section-lede">
+                    Four things families tell us again and again when they visit our campus.
+                </p>
             </div>
 
-        </div>
+            <div class="grid grid--4">
+                @foreach ($data['whyChooseUs'] as $item)
+                    @php
+                        $iconImage =
+                            $item->icon && file_exists(public_path('storage/why_choose_us/' . $item->icon))
+                                ? asset('storage/why_choose_us/' . $item->icon)
+                                : null;
+                        $fallbackIcons = [
+                            'fa-solid fa-chalkboard-user',
+                            'fa-solid fa-user-graduate',
+                            'fa-solid fa-flask',
+                            'fa-solid fa-heart',
+                        ];
+                    @endphp
 
+                    <article class="card feature" data-reveal>
+                        <div class="feature__icon">
+                            @if ($iconImage)
+                                <img src="{{ $iconImage }}" alt="">
+                            @else
+                                <i class="{{ $fallbackIcons[$loop->index % count($fallbackIcons)] }}"></i>
+                            @endif
+                        </div>
+
+                        <h3>{{ $item->title }}</h3>
+                        <p>{{ \Illuminate\Support\Str::limit(strip_tags($item->description), 130) }}</p>
+                    </article>
+                @endforeach
+            </div>
+        </div>
     </section>
 @endif

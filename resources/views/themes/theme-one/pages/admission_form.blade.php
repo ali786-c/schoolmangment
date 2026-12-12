@@ -1,359 +1,205 @@
 @extends('themes.theme-one.layouts.app')
 
+@section('title', 'Admission — ' . $siteName)
+
 @section('content')
-    <section class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 py-14">
+    @include('themes.theme-one.partials.page-hero', [
+        'pageTitle' => 'Admission Form',
+        'pageLede' => 'Tell us a little about your child and we will call you to complete the admission and collect the documents.',
+        'crumb' => 'Admission',
+    ])
 
-        <div class="max-w-4xl mx-auto px-4">
+    <section class="section">
+        <div class="wrap" style="max-width: 860px;">
 
-            {{-- HEADER --}}
-            <div class="text-center mb-10">
-                <h1 class="text-4xl md:text-5xl font-black text-slate-800">
-                    Student Admission
-                </h1>
-                <p class="text-slate-500 mt-2">
-                    Fill all required information carefully
-                </p>
-            </div>
+            @if (session('success'))
+                <div class="alert alert--success">
+                    <i class="fa-solid fa-circle-check"></i> {{ session('success') }}
+                </div>
+            @endif
 
-            <div>
-                @if (session('success'))
-                    <div class="mb-6 p-4 rounded-xl bg-green-100 text-green-700 border border-green-300">
-                        {{ session('success') }}
-                    </div>
-                @endif
+            @if (session('error'))
+                <div class="alert alert--error">
+                    <i class="fa-solid fa-circle-exclamation"></i> {{ session('error') }}
+                </div>
+            @endif
 
-                @if (session('error'))
-                    <div class="mb-6 p-4 rounded-xl bg-red-100 text-red-700 border border-red-300">
-                        {{ session('error') }}
-                    </div>
-                @endif
-            </div>
-
-            {{-- FORM CARD --}}
-            <form id="admissionForm" action="{{ route('admission-form-submit') }}" method="POST" enctype="multipart/form-data"
-                class="bg-white/70 backdrop-blur-xl border border-slate-200 shadow-2xl rounded-[30px] p-6 md:p-10 space-y-10">
-
+            <form id="admissionForm" action="{{ route('admission-form-submit') }}" method="POST"
+                enctype="multipart/form-data" class="form-card">
                 @csrf
 
-                {{-- ================= BASIC INFO ================= --}}
-                <div class="space-y-5">
-
-                    <h2 class="text-xl font-bold text-slate-700 border-b pb-2">
-                        Basic Information
+                <div class="form-section">
+                    <h2 class="form-section__title">
+                        <span>1</span> Student Information
                     </h2>
 
-                    <div class="grid md:grid-cols-2 gap-6">
-
-                        {{-- FIRST NAME --}}
-                        <div class="relative">
-                            <input type="text" name="first_name" required
-                                class="peer w-full border rounded-xl px-4 pt-5 pb-2 outline-none focus:ring-2 focus:ring-purple-500"
-                                placeholder=" " />
-                            <label class="absolute left-4 top-2 text-sm text-slate-500 peer-focus:text-purple-600">
-                                First Name *
-                            </label>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="first_name">First Name <span class="req">*</span></label>
+                            <input id="first_name" type="text" name="first_name" value="{{ old('first_name') }}"
+                                required placeholder="Child's first name">
+                            @error('first_name')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
 
-                        {{-- LAST NAME --}}
-                        <div class="relative">
-                            <input type="text" name="last_name"
-                                class="peer w-full border rounded-xl px-4 pt-5 pb-2 outline-none focus:ring-2 focus:ring-purple-500"
-                                placeholder=" " />
-                            <label class="absolute left-4 top-2 text-sm text-slate-500">
-                                Last Name
-                            </label>
+                        <div class="field">
+                            <label for="last_name">Last Name</label>
+                            <input id="last_name" type="text" name="last_name" value="{{ old('last_name') }}"
+                                placeholder="Child's last name">
+                            @error('last_name')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
 
-                        {{-- EMAIL --}}
-                        <div class="relative">
-                            <input type="email" name="email"
-                                class="peer w-full border rounded-xl px-4 pt-5 pb-2 outline-none focus:ring-2 focus:ring-purple-500"
-                                placeholder=" " />
-                            <label class="absolute left-4 top-2 text-sm text-slate-500">
-                                Email
-                            </label>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input id="email" type="email" name="email" value="{{ old('email') }}"
+                                placeholder="parent@example.com">
+                            @error('email')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
 
-                        {{-- PHONE --}}
-                        <div class="relative">
-                            <input type="text" name="phone" required
-                                class="peer w-full border rounded-xl px-4 pt-5 pb-2 outline-none focus:ring-2 focus:ring-purple-500"
-                                placeholder=" " />
-                            <label class="absolute left-4 top-2 text-sm text-slate-500">
-                                Phone *
-                            </label>
+                        <div class="field">
+                            <label for="phone">Mobile <span class="req">*</span></label>
+                            <input id="phone" type="text" name="phone" value="{{ old('phone') }}" required
+                                placeholder="03xx xxxxxxx">
+                            @error('phone')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
 
-                        {{-- BIRTHDAY --}}
-                        <div>
-                            <label class="text-sm text-slate-600">Birthday</label>
-                            <input type="date" name="birthday"
-                                class="w-full border rounded-xl px-4 py-3 mt-1 focus:ring-2 focus:ring-purple-500">
+                        <div class="field">
+                            <label for="birthday">Date of Birth</label>
+                            <input id="birthday" type="date" name="birthday" value="{{ old('birthday') }}">
+                            @error('birthday')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
 
-                        {{-- GENDER --}}
-                        <div>
-                            <label class="text-sm text-slate-600">Gender</label>
-                            <select name="gender"
-                                class="w-full border rounded-xl px-4 py-3 mt-1 focus:ring-2 focus:ring-purple-500">
-                                <option value="">Select Gender</option>
-                                <option>Male</option>
-                                <option>Female</option>
+                        <div class="field">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select</option>
+                                <option value="Male" @if (old('gender') == 'Male') selected @endif>Male</option>
+                                <option value="Female" @if (old('gender') == 'Female') selected @endif>Female</option>
                             </select>
+                            @error('gender')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
-
                     </div>
                 </div>
 
-                {{-- ================= ACADEMIC ================= --}}
-                <div class="space-y-5">
-
-                    <h2 class="text-xl font-bold text-slate-700 border-b pb-2">
-                        Academic Information
+                <div class="form-section">
+                    <h2 class="form-section__title">
+                        <span>2</span> Academic Information
                     </h2>
 
-                    <div class="grid md:grid-cols-3 gap-6">
-
-                        {{-- CLASS --}}
-                        <div>
-                            <label class="text-sm">Class *</label>
-                            <select name="class_id" id="class_id" required
-                                class="w-full border rounded-xl px-4 py-3 mt-1 focus:ring-2 focus:ring-purple-500">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="class_id">Applying Class <span class="req">*</span></label>
+                            <select id="class_id" name="class_id" required>
                                 <option value="">Select Class</option>
                                 @foreach ($classes as $class)
-                                    <option value="{{ $class->id }}">
+                                    <option value="{{ $class->id }}"
+                                        @if ((string) old('class_id') === (string) $class->id) selected @endif>
                                         {{ $class->class_name }}
                                     </option>
                                 @endforeach
                             </select>
+                            @error('class_id')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
 
-                        <div>
-                            <label class="text-sm">Previous School</label>
-                            <input type="text" name="previous_school" class="w-full border rounded-xl px-4 py-3 mt-1">
+                        <div class="field">
+                            <label for="previous_school">Previous School</label>
+                            <input id="previous_school" type="text" name="previous_school"
+                                value="{{ old('previous_school') }}" placeholder="Name of previous school">
                         </div>
 
-                        <div>
-                            <label class="text-sm">Previous Class</label>
-                            <input type="text" name="previous_class" class="w-full border rounded-xl px-4 py-3 mt-1">
+                        <div class="field">
+                            <label for="previous_class">Previous Class</label>
+                            <input id="previous_class" type="text" name="previous_class"
+                                value="{{ old('previous_class') }}" placeholder="e.g. Class 4">
                         </div>
-
                     </div>
                 </div>
 
-                {{-- ================= GUARDIAN ================= --}}
-                <div class="space-y-5">
-
-                    <h2 class="text-xl font-bold text-slate-700 border-b pb-2">
-                        Guardian Information
+                <div class="form-section">
+                    <h2 class="form-section__title">
+                        <span>3</span> Guardian / Parent
                     </h2>
 
-                    <div class="grid md:grid-cols-2 gap-6">
-
-                        {{-- NAME --}}
-                        <div>
-                            <label class="text-sm text-slate-600">Guardian Name</label>
-                            <input type="text" name="guardian_name"
-                                class="w-full border border-slate-200 rounded-xl px-4 py-3 mt-1
-                          focus:ring-2 focus:ring-purple-500 focus:border-purple-500
-                          outline-none transition">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="guardian_name">Guardian Name</label>
+                            <input id="guardian_name" type="text" name="guardian_name"
+                                value="{{ old('guardian_name') }}" placeholder="Full name">
                         </div>
 
-                        {{-- PHONE --}}
-                        <div>
-                            <label class="text-sm text-slate-600">Guardian Phone</label>
-                            <input type="text" name="guardian_phone"
-                                class="w-full border border-slate-200 rounded-xl px-4 py-3 mt-1
-                          focus:ring-2 focus:ring-purple-500 focus:border-purple-500
-                          outline-none transition">
+                        <div class="field">
+                            <label for="guardian_phone">Guardian Mobile</label>
+                            <input id="guardian_phone" type="text" name="guardian_phone"
+                                value="{{ old('guardian_phone') }}" placeholder="03xx xxxxxxx">
                         </div>
 
-                        {{-- EMAIL --}}
-                        <div>
-                            <label class="text-sm text-slate-600">Guardian Email</label>
-                            <input type="email" name="guardian_email"
-                                class="w-full border border-slate-200 rounded-xl px-4 py-3 mt-1
-                          focus:ring-2 focus:ring-purple-500 focus:border-purple-500
-                          outline-none transition">
+                        <div class="field">
+                            <label for="guardian_email">Guardian Email</label>
+                            <input id="guardian_email" type="email" name="guardian_email"
+                                value="{{ old('guardian_email') }}" placeholder="parent@example.com">
                         </div>
 
-                        {{-- RELATION --}}
-                        <div>
-                            <label class="text-sm text-slate-600">Relation</label>
-                            <input type="text" name="guardian_relation"
-                                class="w-full border border-slate-200 rounded-xl px-4 py-3 mt-1
-                          focus:ring-2 focus:ring-purple-500 focus:border-purple-500
-                          outline-none transition">
+                        <div class="field">
+                            <label for="guardian_relation">Relation to Student</label>
+                            <input id="guardian_relation" type="text" name="guardian_relation"
+                                value="{{ old('guardian_relation') }}" placeholder="Father / Mother / Guardian">
                         </div>
-
                     </div>
                 </div>
 
-                {{-- ================= EXTRA ================= --}}
-                <div class="space-y-6">
-
-                    <h2 class="text-xl font-bold text-slate-700 border-b pb-2">
-                        Address & Extra Information
+                <div class="form-section">
+                    <h2 class="form-section__title">
+                        <span>4</span> Address &amp; Documents
                     </h2>
 
-                    {{-- ADDRESS --}}
-                    <div class="relative">
-                        <textarea name="address" rows="3"
-                            class="peer w-full border border-slate-200 rounded-2xl px-4 pt-6 pb-3
-                         focus:ring-2 focus:ring-purple-500 focus:border-purple-500
-                         outline-none transition resize-none"
-                            placeholder=" "></textarea>
+                    <div class="form-grid">
+                        <div class="field field--full">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address"
+                                placeholder="House, road, town, city">{{ old('address') }}</textarea>
+                        </div>
 
-                        <label
-                            class="absolute left-4 top-2 text-sm text-slate-500
-                      peer-focus:text-purple-600">
-                            Full Address
-                        </label>
-                    </div>
+                        <div class="field field--full">
+                            <label for="message">Anything the office should know?</label>
+                            <textarea id="message" name="message"
+                                placeholder="Allergies, transport needs, previous records…">{{ old('message') }}</textarea>
+                        </div>
 
-                    {{-- REMARKS --}}
-                    <div class="relative">
-                        <textarea name="remarks" rows="3"
-                            class="peer w-full border border-slate-200 rounded-2xl px-4 pt-6 pb-3
-                         focus:ring-2 focus:ring-purple-500 focus:border-purple-500
-                         outline-none transition resize-none"
-                            placeholder=" "></textarea>
-
-                        <label class="absolute left-4 top-2 text-sm text-slate-500">
-                            Remarks (Optional)
-                        </label>
-                    </div>
-
-                    {{-- IMAGE UPLOAD (MODERN UI) --}}
-                    <div>
-                        <label class="text-sm text-slate-600 mb-2 block">
-                            Student Photo (Optional)
-                        </label>
-
-                        {{-- PREVIEW BOX --}}
-                        <div class="flex items-center gap-6">
-
-                            {{-- IMAGE PREVIEW --}}
-                            <div
-                                class="w-28 h-28 rounded-2xl border bg-slate-100 overflow-hidden flex items-center justify-center">
-                                <img id="previewImage" class="w-full h-full object-cover hidden" alt="Preview">
-
-                                <span id="previewPlaceholder" class="text-xs text-slate-400 text-center px-2">
-                                    No Image
-                                </span>
-                            </div>
-
-                            {{-- UPLOAD BOX --}}
-                            <div class="flex-1">
-
-                                <div
-                                    class="relative border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center
-                        hover:border-purple-400 transition bg-slate-50">
-
-                                    <input type="file" name="image" accept="image/*"
-                                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                                        onchange="previewFile(event)">
-
-                                    <div class="space-y-1">
-                                        <div class="text-3xl">📤</div>
-                                        <p class="text-slate-600 font-medium">
-                                            Click or drag to upload
-                                        </p>
-                                        <p class="text-xs text-slate-400">
-                                            PNG, JPG up to 2MB
-                                        </p>
-                                    </div>
-
-                                </div>
-
-                            </div>
-
+                        <div class="field field--full">
+                            <label for="image">Student Photo (optional)</label>
+                            <input id="image" type="file" name="image" accept="image/*">
+                            <span style="font-size: 12.5px; color: var(--ink-400);">
+                                JPG or PNG, ideally 400 × 400.
+                            </span>
+                            @error('image')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
-
                 </div>
 
-                {{-- SUBMIT --}}
-                <div class="text-center pt-5">
-
-                    <button type="submit"
-                        class="bg-gradient-to-r from-purple-600 to-pink-500 text-white px-10 py-4 rounded-full font-bold shadow-xl hover:scale-105 transition">
-
-                        Submit Application
-
+                <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                    <button type="submit" class="btn btn--gold">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Admission Request
                     </button>
-
+                    <span style="font-size: 13px; color: var(--ink-400);">
+                        Fields marked * are required. The office usually replies within one working day.
+                    </span>
                 </div>
-
             </form>
         </div>
-
     </section>
-
-    <script>
-        document.getElementById("admissionForm").addEventListener("submit", function(e) {
-
-            let required = ["first_name", "phone", "class_id"];
-            let valid = true;
-
-            required.forEach(name => {
-                let el = document.querySelector(`[name="${name}"]`);
-
-                if (!el.value.trim()) {
-                    el.classList.add("border-red-500", "ring-2", "ring-red-200");
-                    valid = false;
-                } else {
-                    el.classList.remove("border-red-500");
-                }
-            });
-
-            if (!valid) {
-                e.preventDefault();
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
-            }
-        });
-    </script>
-
-    <script>
-        function previewFile(event) {
-            const input = event.target;
-            const file = input.files[0];
-
-            const preview = document.getElementById('previewImage');
-            const placeholder = document.getElementById('previewPlaceholder');
-
-            if (file) {
-
-                const reader = new FileReader();
-
-                reader.onload = function(e) {
-                    preview.src = e.target.result;
-                    preview.classList.remove('hidden');
-                    placeholder.style.display = "none";
-                }
-
-                reader.readAsDataURL(file);
-
-            } else {
-                preview.classList.add('hidden');
-                placeholder.style.display = "block";
-            }
-        }
-    </script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const success = document.querySelector('.bg-green-100');
-
-            if (success) {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    </script>
 @endsection
