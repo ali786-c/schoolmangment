@@ -76,7 +76,18 @@
 
             var $select = window.jQuery(select);
             if ($select.data('select2')) {
-                $select.trigger('change.select2');
+                // Select2 snapshots the <option> list at init time. Merely
+                // triggering `change.select2` after replacing innerHTML leaves
+                // the dropdown searching the OLD (often empty) option set,
+                // which is why teachers saw "No results found" after picking
+                // a class. Destroy and re-initialise so the new options are
+                // actually searchable — mirroring KTApp's own init options.
+                var opts = { dir: document.body.getAttribute('direction') };
+                if (select.getAttribute('data-hide-search') === 'true') {
+                    opts.minimumResultsForSearch = Infinity;
+                }
+                $select.select2('destroy');
+                $select.select2(opts);
             }
         }
 

@@ -52,6 +52,12 @@
                     @endforeach
                 </div>
             @endif
+
+            <div class="hero__trust">
+                <span><i class="fa-solid fa-shield-halved"></i> Safe, disciplined campus</span>
+                <span><i class="fa-solid fa-mosque"></i> Islamic values &amp; character</span>
+                <span><i class="fa-solid fa-phone"></i> Office {{ $siteOfficeHours }}</span>
+            </div>
         </div>
 
         {{-- School details card — real contact info, not decorative --}}

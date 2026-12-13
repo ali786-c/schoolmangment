@@ -140,22 +140,22 @@
         </button>
     </div>
 
-    <a href="{{ url('/') }}">Home <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'is-active' : '' }}">Home <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ url('/') }}#about">About Us <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ url('/') }}#academics">Academics <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ url('/') }}#faculty">Our Faculty <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ url('/') }}#events">Events <i class="fa-solid fa-chevron-right"></i></a>
-    <a href="{{ route('academic-images') }}">Gallery <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ route('academic-images') }}" class="{{ request()->routeIs('academic-images') ? 'is-active' : '' }}">Gallery <i class="fa-solid fa-chevron-right"></i></a>
 
     @if ($admissionEnabled)
         <a href="{{ route('admission-form-page') }}">Admission <i class="fa-solid fa-chevron-right"></i></a>
     @endif
 
     @if ($resultEnabled)
-        <a href="{{ route('result-page') }}">Exam Result <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="{{ route('result-page') }}" class="{{ request()->routeIs('result-page') ? 'is-active' : '' }}">Exam Result <i class="fa-solid fa-chevron-right"></i></a>
     @endif
 
-    <a href="{{ route('contact') }}">Contact <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'is-active' : '' }}">Contact <i class="fa-solid fa-chevron-right"></i></a>
 
     @foreach ($navPages as $navPage)
         <a href="{{ route('website.page', $navPage->slug) }}" class="drawer__sub">{{ $navPage->title }}</a>

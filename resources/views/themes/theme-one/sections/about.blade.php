@@ -48,26 +48,31 @@
                     @endif
                 </div>
 
-                <ul class="checklist">
-                    <li>
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Qualified, subject-specialist teachers for every class level.</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Small class groups with regular parent–teacher communication.</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Islamic values, discipline and co-curricular activities side by side.</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>
-                            Office open {{ $siteOfficeHours }} — visit us at {{ $siteAddress }}.
-                        </span>
-                    </li>
-                </ul>
+                {{-- Only render the fallback checklist when the stored about
+                     text does not already contain its own list — otherwise the
+                     same four points appeared twice (seeded <ul> + this list). --}}
+                @if (empty($about->description) || strpos($about->description, '<li') === false)
+                    <ul class="checklist">
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Qualified, subject-specialist teachers for every class level.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Small class groups with regular parent–teacher communication.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Islamic values, discipline and co-curricular activities side by side.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>
+                                Office open {{ $siteOfficeHours }} — visit us at {{ $siteAddress }}.
+                            </span>
+                        </li>
+                    </ul>
+                @endif
 
                 <a href="{{ route('contact') }}" class="btn btn--navy">
                     <i class="fa-solid fa-phone"></i> Talk to the Office

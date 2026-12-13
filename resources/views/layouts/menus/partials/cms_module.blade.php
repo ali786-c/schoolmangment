@@ -17,6 +17,8 @@
         Request::is('mobile-app-sections/*') ||
         Request::is('why-choose-us') ||
         Request::is('why-choose-us/*') ||
+        Request::is('awards') ||
+        Request::is('awards/*') ||
         Request::is('policies') ||
         Request::is('policies/*') ||
         Request::is('ready-to-join-us') ||
@@ -166,6 +168,20 @@
                         <span class="bullet bullet-dot"></span>
                     </span>
                     <span class="menu-title">{{ _lang('Why Choose Us') }}</span>
+                </a>
+                <!--end:Menu link-->
+            </div>
+            <!--end:Menu item-->
+
+            <!--begin:Menu item-->
+            <div class="menu-item">
+                <!--begin:Menu link-->
+                <a class="menu-link {{ Request::is('awards') || Request::is('awards/*') ? 'active' : '' }}"
+                    href="{{ route('awards.index') }}">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">{{ _lang('Awards') }}</span>
                 </a>
                 <!--end:Menu link-->
             </div>

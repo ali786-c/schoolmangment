@@ -1,6 +1,22 @@
 @php
     $teacherList = collect($data['teachers'] ?? []);
 
+    $subjectMap = \Illuminate\Support\Facades\DB::table('assign_subjects')
+        ->join('subjects', 'subjects.id', '=', 'assign_subjects.subject_id')
+        ->join('sections', 'sections.id', '=', 'assign_subjects.section_id')
+        ->join('classes', 'classes.id', '=', 'sections.class_id')
+        ->select('assign_subjects.teacher_id', 'subjects.subject_name', 'classes.class_name')
+        ->get()
+        ->groupBy('teacher_id')
+        ->map(function ($rows) {
+            $subject = $rows->first()->subject_name;
+            $classes = $rows->pluck('class_name')->unique()->values();
+            $label = $classes->count() > 1
+                ? $classes->first() . ' – ' . $classes->last()
+                : $classes->first();
+            return $subject . ' · ' . $label;
+        });
+
     $initials = function (?string $name): string {
         $name = trim((string) $name);
         if ($name === '') {
@@ -58,6 +74,9 @@
                         <div class="person__body">
                             <h3>{{ $teacher->user?->name ?? 'Teacher' }}</h3>
                             <p class="person__role">{{ $teacher->designation ?: 'Teacher' }}</p>
+                            @if (!empty($subjectMap[$teacher->id]))
+                                <p class="person__note">{{ $subjectMap[$teacher->id] }}</p>
+                            @endif
                         </div>
                     </article>
                 @endforeach

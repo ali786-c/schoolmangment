@@ -19,6 +19,7 @@ use Modules\Academic\Services\StudentService;
 use Modules\Elearning\Models\Course;
 use Modules\Examination\Models\ClassExam;
 use Modules\Frontend\Models\AboutUs;
+use Modules\Frontend\Models\Award;
 use Modules\Frontend\Models\AcademicImage;
 use Modules\Frontend\Models\Banner;
 use Modules\Frontend\Models\FaqQuestion;
@@ -137,6 +138,13 @@ class WebsiteController extends Controller
                     ->get(),
 
                 'student_count' => Student::where('institute_id', $instituteId)->count(),
+
+                'awards' => Award::where('institute_id', $instituteId)
+                    ->where('status', 1)
+                    ->orderBy('sort_order')
+                    ->orderByDesc('id')
+                    ->get()
+                    ->groupBy('category'),
             ];
 
         return view(

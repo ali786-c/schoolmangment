@@ -56,6 +56,7 @@
 
     @include('themes.theme-one.partials.footer')
     @include('themes.theme-one.partials.scripts')
+    @yield('scripts')
 </body>
 
 </html>

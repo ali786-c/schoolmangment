@@ -49,11 +49,12 @@
         <div class="grid grid--4">
             @foreach ($programmes as $programme)
                 <article class="program" data-reveal>
+                    <div class="program__icon"><i class="{{ $programme['icon'] }}"></i></div>
                     <span class="program__stage">{{ $programme['stage'] }}</span>
                     <h3>{{ $programme['title'] }}</h3>
                     <p>{{ $programme['text'] }}</p>
                     <div class="program__meta">
-                        <i class="{{ $programme['icon'] }}"></i>
+                        <i class="fa-regular fa-clock"></i>
                         {{ $programme['meta'] }}
                     </div>
                 </article>

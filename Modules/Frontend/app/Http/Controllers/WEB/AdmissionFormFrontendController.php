@@ -190,11 +190,36 @@ class AdmissionFormFrontendController extends Controller
             ->when($institute, function ($query) use ($institute): void {
                 $query->where('institute_id', $institute->id);
             })
+            ->orderBy('subject_id')
             ->get();
+
+        // Summary — same calculation as the on-screen result page
+        $totalMarks = $results->sum('total_marks');
+        $subjectCount = $results->count();
+        $average = $subjectCount > 0 ? round($totalMarks / $subjectCount, 2) : 0;
+
+        $grade = $this->gradeCalculationService->resolveGrade(
+            (int) ($student->studentSession->class_id ?? 0),
+            $average,
+            optional($institute)->id,
+        );
+
+        $failed = $results->contains(function ($mark) {
+            return $mark->total_marks < 33;
+        });
+
+        $summary = [
+            'total_marks' => $totalMarks,
+            'average' => $average,
+            'grade' => $grade->grade_name ?? 'F',
+            'gpa' => $grade->grade_point ?? 0,
+            'status' => $failed ? 'FAILED' : 'PASSED',
+            'subject_count' => $subjectCount,
+        ];
 
         $pdf = Pdf::loadView(
             'themes.theme-one.pages.result_pdf',
-            compact('institute', 'student', 'results')
+            compact('institute', 'student', 'results', 'summary')
         )->setPaper('a4');
 
         return $pdf->download('result.pdf');

@@ -76,8 +76,8 @@
                         </div>
                     </div>
 
-                    <div style="padding: 28px 30px 30px;">
-                        <div class="form-grid" style="margin-bottom: 24px;">
+                    <div class="result-slip__body" style="padding: 28px 30px 30px;">
+                        <div class="form-grid result-meta" style="margin-bottom: 24px;">
                             <div class="info-tile" style="margin: 0;">
                                 <i class="fa-solid fa-user"></i>
                                 <div>
@@ -116,7 +116,8 @@
                             </div>
                         </div>
 
-                        <table class="data-table">
+                        <div class="table-scroll">                            <table class="data-table">
+                            <colgroup><col><col><col><col><col></colgroup>
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -131,7 +132,7 @@
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $mark->subject?->subject_name ?? 'Subject' }}</td>
-                                        <td>{{ $mark->total_marks ?? 0 }} / {{ $mark->max_marks ?? '—' }}</td>
+                                        <td>{{ number_format((float) ($mark->total_marks ?? 0), 2) }}@if (!empty($mark->max_marks)) <span class="marks-max">/ {{ $mark->max_marks }}</span>@endif</td>
                                         <td>{{ $mark->grade ?? '—' }}</td>
                                         <td>
                                             @if ((int) ($mark->total_marks ?? 0) >= 33)
@@ -150,8 +151,9 @@
                                 @endforelse
                             </tbody>
                         </table>
+                        </div>
 
-                        <div class="form-grid" style="margin-top: 24px;">
+                        <div class="form-grid result-summary" style="margin-top: 24px;">
                             <div class="info-tile" style="margin: 0;">
                                 <i class="fa-solid fa-calculator"></i>
                                 <div>
@@ -180,7 +182,7 @@
                                 <i class="fa-solid fa-circle-check"></i>
                                 <div>
                                     <h4>Result</h4>
-                                    <p>{{ $summary['status'] ?? '—' }}</p>
+                                    <p><span class="badge {{ strtoupper($summary['status'] ?? '') === 'PASSED' ? 'badge--ok' : 'badge--bad' }}">{{ strtoupper($summary['status'] ?? '—') }}</span></p>
                                 </div>
                             </div>
                         </div>

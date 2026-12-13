@@ -109,6 +109,30 @@
         });
 
         /* ---------------------------------------------
+           Streams tabs — Private / Madrisa / NGO (also in
+           public/assets/theme/site.js; inlined here too so the
+           tabs work even if that file is not loaded)
+        --------------------------------------------- */
+        document.querySelectorAll('[data-stream-tab]').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var id = tab.getAttribute('data-stream-tab');
+                document.querySelectorAll('[data-stream-tab]').forEach(function (t) {
+                    var on = t.getAttribute('data-stream-tab') === id;
+                    t.classList.toggle('is-active', on);
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                document.querySelectorAll('[data-stream-panel]').forEach(function (p) {
+                    p.classList.toggle('is-active', p.getAttribute('data-stream-panel') === id);
+                });
+                try {
+                    var url = new URL(window.location.href);
+                    url.searchParams.set('stream', id);
+                    window.history.replaceState({}, '', url);
+                } catch (e) { /* older browsers: ignore */ }
+            });
+        });
+
+        /* ---------------------------------------------
            Reveal on scroll
         --------------------------------------------- */
         var revealables = document.querySelectorAll('[data-reveal]');

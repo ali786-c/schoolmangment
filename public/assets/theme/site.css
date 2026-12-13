@@ -2439,3 +2439,1522 @@ button {
         flex: 1 1 auto;
     }
 }
+
+/* ============================================================
+   PREMIUM REDESIGN v2 — visual elevation layer (2026-12)
+   Appended last so it wins the cascade over the base system.
+   Deep-navy + gold identity, larger type scale, pill buttons,
+   layered hero, lifted cards, refined spacing rhythm.
+   ============================================================ */
+
+::selection { background: var(--gold-500); color: var(--navy-950); }
+
+:focus-visible {
+    outline: 3px solid rgba(201,162,39,.55);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+body { font-size: 16.5px; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+
+h1,h2,h3 { letter-spacing: -.02em; }
+
+/* ---------- Topbar + header polish ---------- */
+.topbar { background: linear-gradient(90deg, var(--navy-950), var(--navy-800) 55%, var(--navy-950)); border-bottom: 1px solid rgba(201,162,39,.22); }
+.topbar__inner { min-height: 40px; }
+.topbar__item a { font-weight: 600; }
+
+.site-header { box-shadow: 0 1px 0 var(--line); }
+.site-header.is-stuck { box-shadow: 0 14px 36px rgba(6,18,35,.14); border-bottom-color: var(--gold-300); }
+.site-header__inner { min-height: 88px; }
+.brand__mark { width: 56px; height: 56px; flex-basis: 56px; border-radius: 14px; box-shadow: 0 10px 22px rgba(6,18,35,.22); }
+.brand__name { font-size: clamp(17px,1.6vw,22px); white-space: nowrap; }
+.site-nav { gap: 26px; }
+.site-nav__link { padding: 10px 2px; }
+.site-nav__link::after { height: 3px; border-radius: 99px; }
+
+/* ---------- Buttons: pill, tactile ---------- */
+.btn { border-radius: 999px; padding: 15px 30px; box-shadow: 0 6px 18px rgba(6,18,35,.12); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn--gold { background: linear-gradient(135deg,#b8912a, var(--gold-500) 40%, var(--gold-400)); }
+.btn--sm { padding: 11px 22px; }
+
+/* ---------- Sections rhythm ---------- */
+.section { padding: 104px 0; }
+.section--cream { background: linear-gradient(180deg, var(--cream-50), #f3eee1); }
+.eyebrow { font-size: 12px; }
+.eyebrow::before { width: 44px; height: 2px; }
+.section-title { font-size: clamp(2rem,3.4vw,3rem); line-height: 1.14; }
+.section-lede { font-size: 16.5px; max-width: 42em; }
+.section-head--center .section-lede { margin-left:auto; margin-right:auto; }
+.section--navy { background: radial-gradient(800px 340px at 85% 0%, rgba(201,162,39,.14), transparent 60%), linear-gradient(150deg, var(--navy-950), var(--navy-800)); }
+
+/* ---------- Hero: richer ---------- */
+.hero { background: var(--navy-950); }
+.hero::before {
+    background:
+        radial-gradient(1000px 520px at 88% -6%, rgba(201,162,39,.24), transparent 60%),
+        radial-gradient(760px 460px at -6% 108%, rgba(23,57,90,.95), transparent 62%),
+        radial-gradient(520px 300px at 45% 115%, rgba(201,162,39,.10), transparent 65%),
+        linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 46%, var(--navy-800) 100%);
+}
+.hero__inner { padding: 112px 0 104px; gap: 64px; }
+.hero h1 { font-size: clamp(2.6rem,5vw,4.3rem); line-height: 1.08; }
+.hero h1 em {
+    background: linear-gradient(120deg, var(--gold-300), var(--gold-500) 60%, var(--gold-400));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero__lede { font-size: 18px; max-width: 36em; }
+.hero__eyebrow { box-shadow: 0 0 0 4px rgba(201,162,39,.08); letter-spacing:.2em; }
+.hero__card {
+    background: linear-gradient(165deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    border-radius: 26px; padding: 40px 36px;
+    box-shadow: 0 34px 80px rgba(0,0,0,.45);
+}
+.hero__crest { width: 104px; filter: drop-shadow(0 10px 22px rgba(0,0,0,.4)); }
+.hero__card h3 { font-size: 24px; }
+.hero__fact { padding: 15px 0; }
+.hero__fact b { font-size: 11px; letter-spacing:.14em; text-transform: uppercase; color: var(--gold-300); }
+.hero__fact span { font-size: 14.5px; color: rgba(255,255,255,.85); }
+.hero__trust { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.hero__trust span {
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
+    color:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.05); padding:8px 14px; border-radius:999px;
+}
+.hero__trust i { color: var(--gold-400); }
+
+/* ---------- Page hero ---------- */
+.page-hero { padding: 78px 0 70px; }
+.page-hero::before {
+    content:""; position:absolute; inset:auto 0 0 0; height:4px;
+    background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+}
+.page-hero h1 { font-size: clamp(2.1rem,4vw,3.2rem); }
+
+/* ---------- Cards: lifted, gold rule ---------- */
+.card, .feature, .program, .person, .event, .quote, .faq__item {
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(6,18,35,.05), 0 14px 34px rgba(6,18,35,.06);
+}
+.card:hover, .feature:hover, .program:hover, .person:hover, .event:hover, .quote:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 24px 48px rgba(6,18,35,.14);
+    border-color: var(--gold-300);
+}
+.feature { padding: 38px 32px; }
+.feature::before { width: 100%; height: 4px; background: linear-gradient(90deg, var(--gold-500), var(--gold-300), transparent 75%); }
+.feature__icon {
+    width: 64px; height: 64px; border-radius: 18px; font-size: 24px;
+    background: linear-gradient(150deg, var(--navy-800), var(--navy-950));
+    box-shadow: 0 12px 24px rgba(6,18,35,.25);
+}
+.program { padding: 36px 32px; border-top: 4px solid var(--gold-500); }
+.program__icon {
+    width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+    background: var(--cream-100); color: var(--gold-600); font-size:21px;
+    border:1px solid var(--cream-200);
+}
+.program__stage { display:inline-flex; align-items:center; gap:8px; }
+.program h3 { font-size: 22px; }
+
+/* ---------- About media ---------- */
+.media-frame { border-radius: 26px; aspect-ratio: 4/3.4; }
+.media-frame::before {
+    content:""; position:absolute; inset:14px; border:1px solid rgba(201,162,39,.5);
+    border-radius:18px; pointer-events:none; z-index:2;
+}
+.media-frame__badge { z-index:3; border-radius:14px; font-size:14px; }
+.checklist li { font-size: 15.5px; padding:12px 16px; background: var(--cream-50); border:1px solid var(--line); border-radius:12px; }
+.checklist li:hover { border-color: var(--gold-300); }
+
+/* ---------- Stats ---------- */
+.stats { border-radius: 22px; box-shadow: 0 26px 56px rgba(0,0,0,.35); }
+.stat { padding: 42px 26px; background: linear-gradient(170deg, rgba(255,255,255,.05), transparent), var(--navy-900); }
+.stat__num { font-size: 3rem; }
+.stat__label { letter-spacing:.18em; }
+
+/* ---------- People ---------- */
+.person__photo { aspect-ratio: 4/3.1; }
+.person--lead { border: 2px solid var(--gold-400); }
+.person--lead .person__photo { background: radial-gradient(420px 220px at 50% 0%, rgba(201,162,39,.35), transparent 65%), linear-gradient(160deg, var(--navy-900), var(--navy-700)); }
+.person__initials { font-size: 3rem; text-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.person__body { padding: 24px 22px 28px; }
+.person__role { display:inline-block; margin-top:10px; padding:6px 14px; border-radius:999px; background: var(--cream-100); border:1px solid var(--cream-200); }
+
+/* ---------- Events / quotes ---------- */
+.event__media { height: 218px; }
+.event__date { border-radius: 12px; padding: 11px 15px; }
+.quote { padding: 38px 34px; border-top: 4px solid var(--gold-500); }
+.quote__mark { font-size: 4rem; }
+.quote p { font-size: 16px; }
+
+/* ---------- FAQ / CTA ---------- */
+.faq { gap: 14px; }
+.faq__item.is-open { border-color: var(--gold-400); }
+.faq__q { padding: 22px 26px; font-size: 16.5px; }
+.faq__q i {
+    width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;
+    background: var(--navy-900); color: var(--gold-300); font-size:12px;
+}
+.cta { border-radius: 28px; padding: 64px 60px; border:1px solid rgba(201,162,39,.35); }
+
+/* ---------- Forms / gallery / footer ---------- */
+.form-card { border-radius: 22px; padding: 42px; box-shadow: 0 20px 44px rgba(6,18,35,.09); }
+.field input,.field select,.field textarea { border-radius: 12px; padding: 14px 16px; background: #fdfcf9; }
+.field input:focus,.field select:focus,.field textarea:focus { background:#fff; }
+.gallery__item { border-radius: 16px; }
+.gallery-strip { display:flex; align-items:center; gap:12px; background: var(--navy-900); color:#fff; padding:16px 22px; border-radius:14px; margin-bottom:22px; font-size:14.5px; }
+.gallery-strip i { color: var(--gold-400); font-size:18px; }
+.gallery__placeholder { display:grid; place-items:center; height:100%; font-size:36px; color:rgba(255,255,255,.45); }
+.empty-state--card { border:1px dashed var(--cream-200); border-radius:22px; background: var(--cream-50); }
+.event-slip { background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow: var(--shadow-md); }
+.event-slip .event-hero-img { border-radius:0; }
+.lightbox__figure { text-align:center; margin:0; }
+.site-footer { background: radial-gradient(700px 300px at 85% 0%, rgba(201,162,39,.12), transparent 60%), var(--navy-950); }
+.footer-links a:hover { transform: translateX(3px); }
+.whatsapp-fab { box-shadow: 0 16px 34px rgba(31,157,85,.45); }
+.btn--outline { background: rgba(255,255,255,.04); backdrop-filter: blur(4px); }
+[data-reveal] { transition-delay: .04s; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
+@media (max-width: 980px) {
+    .section { padding: 72px 0; }
+    .hero__inner { padding: 72px 0 68px; }
+    .brand__name { white-space: normal; }
+    .cta { padding: 44px 30px; }
+}
+@media (max-width: 700px) {
+    .btn { width: 100%; }
+    .hero__actions .btn, .cta__actions .btn { width: auto; flex: 1 1 100%; }
+    .form-card { padding: 26px 20px; }
+    .topbar__group--info { display:none; }
+}
+
+/* ---------- Final polish v3: mobile topbar, person cards, hero rhythm ---------- */
+.topbar__inner { flex-wrap: nowrap; }
+@media (max-width: 700px) {
+    .topbar__inner { flex-wrap: nowrap; justify-content: space-between; }
+    .topbar { font-size: 11.5px; }
+    .topbar__group { gap: 10px; flex-wrap: nowrap; min-width: 0; }
+    .topbar__item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw; }
+    .topbar__social { gap: 8px; flex: 0 0 auto; }
+    .topbar__social a { width: 26px; height: 26px; }
+    .brand__name { font-size: 17px; }
+    .brand__tagline { font-size: 9px; letter-spacing: .14em; }
+    .hero__inner { padding: 56px 0 52px; gap: 36px; }
+    .hero h1 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+    .section { padding: 64px 0; }
+    .section-head { margin-bottom: 38px; }
+}
+@media (max-width: 980px) {
+    .topbar__group--info { display: none; }
+    .topbar__inner { justify-content: space-between; }
+}
+.person { border-radius: 20px; box-shadow: var(--shadow-sm); }
+.person--lead { border: 1px solid rgba(201,162,39,.55); box-shadow: 0 18px 40px rgba(6,18,35,.12); }
+.person--lead .person__photo { background: linear-gradient(160deg, var(--navy-800), var(--navy-950)); }
+.person--lead .person__role { color: var(--gold-600); }
+.person__note { margin-top: 8px; font-size: 12.5px; color: var(--ink-400); line-height: 1.55; }
+.hero__card { border-radius: 26px; }
+.section-title { letter-spacing: -.01em; }
+/* ---------- Responsive system v4: every screen size ---------- */
+/* Fluid type scale (replaces fixed clamps at small widths) */
+.section-title { font-size: clamp(1.55rem, 2.5vw + 1rem, 3rem); }
+.hero h1 { font-size: clamp(2rem, 4.2vw + 0.9rem, 4.3rem); }
+.page-hero h1 { font-size: clamp(1.7rem, 3vw + 0.8rem, 3.2rem); }
+
+/* Media safety: embeddables never force horizontal scroll */
+iframe, video, embed, object { max-width: 100%; }
+.article table, .article iframe, .article img { max-width: 100%; height: auto; }
+
+/* Touch targets: minimum 44px for links/buttons used as controls */
+.btn { min-height: 46px; }
+.btn--sm { min-height: 42px; }
+.nav-toggle { min-width: 44px; min-height: 44px; }
+.drawer__close { min-width: 44px; min-height: 44px; }
+.link-arrow { min-height: 44px; align-items: center; }
+.faq__q { min-height: 56px; }
+.footer-links a { min-height: 40px; align-items: center; }
+.topbar__social a { min-width: 30px; min-height: 30px; }
+
+/* Tables: scroll inside their card on small screens instead of stretching the page */
+.data-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table thead, .data-table tbody, .data-table tr { display: table; width: 100%; table-layout: auto; }
+.result-slip { overflow: visible; }
+.result-slip__head { flex-wrap: wrap; }
+
+/* Small phones: compact header so brand never towers or collides */
+@media (max-width: 700px) {
+    .wrap { padding: 0 18px; }
+    .site-header__inner { gap: 10px; min-height: 64px; flex-wrap: nowrap; }
+    .brand { gap: 10px; flex: 1 1 auto; min-width: 0; }
+    .brand__mark { width: 42px; height: 42px; flex-basis: 42px; border-radius: 11px; }
+    .brand__text { min-width: 0; flex: 1 1 auto; }
+    .brand__name { font-size: 15px; line-height: 1.15; white-space: normal; overflow-wrap: break-word; display: block; }
+    .brand__tagline { font-size: 8.5px; letter-spacing: .12em; margin-top: 2px; }
+    .header__actions { gap: 8px; flex: 0 0 auto; }
+    .header__actions .btn--sm { padding: 10px 14px; font-size: 11px; white-space: nowrap; }
+    .nav-toggle { width: 42px; height: 42px; }
+    .hero__inner { padding: 48px 0 46px; }
+    .hero__card { padding: 28px 22px; }
+    .hero__crest { width: 76px; }
+    .section { padding: 60px 0; }
+    .section--tight { padding: 48px 0; }
+    .section-head { margin-bottom: 32px; }
+    .page-hero { padding: 52px 0 46px; }
+    .cta { padding: 36px 22px; border-radius: 22px; }
+    .grid { gap: 18px; }
+    .grid--3, .grid--4 { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat { padding: 26px 16px; }
+    .stat__num { font-size: 2rem; }
+    .form-card { padding: 24px 18px; border-radius: 18px; }
+    .article { padding: 28px 20px; }
+    .info-tile { padding: 18px 16px; }
+    .footer-grid { gap: 30px; padding-bottom: 38px; }
+    .footer-brand__name { font-size: 17px; overflow-wrap: break-word; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .notice-bar__inner { gap: 10px; }
+    .whatsapp-fab { right: 16px; bottom: 16px; }
+    .drawer { width: min(340px, 90vw); }
+    .drawer a, .drawer button.drawer__link { min-height: 48px; align-items: center; }
+}
+
+/* Very small phones (280–360px): tighten padding so nothing clips */
+@media (max-width: 380px) {
+    .wrap { padding: 0 14px; }
+    .brand__name { font-size: 14px; }
+    .brand__tagline { font-size: 8px; }
+    .hero h1 { font-size: 1.85rem; }
+    .hero__lede { font-size: 15px; }
+    .hero__actions .btn, .cta__actions .btn { width: 100%; flex: 1 1 100%; }
+    .btn { padding: 14px 20px; }
+    .section-title { font-size: 1.5rem; }
+    .form-card { padding: 20px 14px; }
+    .topbar__item { max-width: 58vw; }
+}
+
+/* Tablets: 2-up grids are already handled at 980px; keep hero card readable */
+@media (min-width: 701px) and (max-width: 980px) {
+    .hero__inner { padding: 72px 0 66px; }
+    .grid--4 { grid-template-columns: repeat(2, 1fr); }
+    .grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Large screens: cap measure so lines stay readable on wide monitors */
+@media (min-width: 1600px) {
+    :root { --wrap: 1240px; }
+    body { font-size: 17px; }
+}
+
+/* ---------- Responsive v5: grid min-width / long-word safety ---------- */
+/* Grid/flex children must be allowed to shrink below content min-content,
+   otherwise long unbreakable strings (email, urls) stretch the page. */
+.grid > *, .footer-grid > *, .split > *, .form-grid > *, .stats > *,
+.hero__inner > *, .cta > *, .footer-contact li > * { min-width: 0; }
+.footer-contact a, .footer-brand__name, .brand__name, .brand__tagline,
+.footer p, .info-tile p, .info-tile a { overflow-wrap: anywhere; }
+.footer-contact li { min-width: 0; }
+.footer-contact a { word-break: break-all; }
+.topbar__item { min-width: 0; }
+@media (max-width: 700px) {
+    .brand { align-items: center; }
+    .brand__name { font-size: 14.5px; }
+    .brand__tagline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .footer-brand__name { word-break: break-word; }
+    .footer-contact a { font-size: 13px; }
+}
+/* ---------- Responsive v6: tiny-screen header ---------- */
+@media (max-width: 480px) {
+    /* Apply button already lives in hero + drawer drawer; free header width */
+    .header__actions .btn { display: none; }
+    .brand__text { flex: 1 1 auto; }
+    .brand__name { font-size: 16px; }
+}
+@media (max-width: 360px) {
+    .brand__mark { width: 38px; height: 38px; flex-basis: 38px; }
+    .brand__name { font-size: 15px; }
+    .brand__tagline { font-size: 7.5px; letter-spacing: .1em; }
+}
+/* ============================================================
+   HEADER REDESIGN v7 — premium pill nav, clean brand, drawer
+   Appended last: wins over v2-v6 layers. Structure unchanged.
+   ============================================================ */
+
+/* ----- Brand: one-line name + tracked tagline with gold rule ----- */
+.site-header__inner { min-height: 78px; gap: 28px; transition: min-height .3s ease; }
+.site-header.is-stuck .site-header__inner { min-height: 66px; }
+.brand { gap: 15px; }
+.brand__mark {
+    width: 54px; height: 54px; flex-basis: 54px; border-radius: 15px;
+    background: linear-gradient(150deg, var(--navy-800), var(--navy-950));
+    border: 1px solid rgba(201,162,39,.55);
+    box-shadow: 0 10px 24px rgba(6,18,35,.22), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.brand__text { min-width: 0; }
+.brand__name {
+    font-size: 21px; line-height: 1.12; letter-spacing: -.005em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px;
+}
+.brand__tagline {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 10px; letter-spacing: .24em; margin-top: 5px;
+    color: var(--gold-600); white-space: nowrap;
+}
+.brand__tagline::before { content: ""; width: 20px; height: 2px; border-radius: 2px; background: var(--gold-500); flex: 0 0 20px; }
+
+/* ----- Nav: clean pills, navy active state ----- */
+.site-nav { gap: 4px; }
+.site-nav__link {
+    padding: 10px 15px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .09em;
+    color: var(--ink-700); white-space: nowrap;
+    transition: background .22s ease, color .22s ease;
+}
+.site-nav__link::after { display: none; }
+.site-nav__link:hover { background: var(--cream-100); color: var(--navy-900); }
+.site-nav__link.is-active {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(6,18,35,.22);
+}
+.has-dropdown > .site-nav__link i { font-size: 9px; transition: transform .25s ease; }
+.has-dropdown:hover > .site-nav__link i { transform: rotate(180deg); }
+
+/* ----- Dropdown: floating card with caret ----- */
+.dropdown {
+    top: calc(100% + 16px); left: 50%; transform: translate(-50%, 10px);
+    min-width: 248px; padding: 10px;
+    border: 1px solid var(--line); border-top: 1px solid var(--line);
+    border-radius: 18px; box-shadow: 0 30px 60px rgba(6,18,35,.18);
+}
+.has-dropdown:hover .dropdown,
+.has-dropdown:focus-within .dropdown { transform: translate(-50%, 0); }
+.dropdown::before {
+    content: ""; position: absolute; top: -7px; left: 50%;
+    width: 14px; height: 14px; margin-left: -7px;
+    background: var(--white); border-left: 1px solid var(--line); border-top: 1px solid var(--line);
+    transform: rotate(45deg);
+}
+.dropdown a { border-radius: 11px; padding: 11px 16px; font-size: 14px; font-weight: 500; }
+.dropdown a:hover { background: var(--cream-100); color: var(--navy-900); padding-left: 20px; }
+
+/* ----- Actions: phone block + gold CTA ----- */
+.header__actions { gap: 14px; }
+.header__phone { padding-right: 18px; }
+.header__phone i {
+    width: 40px; height: 40px; flex-basis: 40px; font-size: 14px;
+    color: var(--gold-500); background: var(--navy-900); border-color: var(--navy-900);
+    box-shadow: 0 8px 18px rgba(6,18,35,.2);
+}
+.header__phone small { font-size: 9.5px; letter-spacing: .16em; }
+.header__phone b { font-size: 14px; white-space: nowrap; }
+.header__actions .btn--sm { min-height: 44px; padding: 12px 24px; white-space: nowrap; }
+.header__actions .btn--gold::after { content: "\2192"; font-weight: 700; }
+
+/* ----- Hamburger: navy tile ----- */
+.nav-toggle {
+    border-radius: 13px; background: var(--navy-900); color: var(--gold-300);
+    border: 1px solid var(--navy-900); font-size: 17px;
+    box-shadow: 0 8px 20px rgba(6,18,35,.2);
+    transition: background .22s ease, color .22s ease, transform .22s ease;
+}
+.nav-toggle:hover { background: var(--navy-800); color: var(--gold-400); transform: translateY(-1px); }
+
+/* ----- Tablet squeeze zone: drop phone early, tighten pills ----- */
+@media (max-width: 1180px) {
+    .site-header__inner { gap: 18px; }
+    .header__phone { display: none; }
+    .brand__name { max-width: 272px; font-size: 19px; }
+    .site-nav { gap: 2px; }
+    .site-nav__link { padding: 9px 11px; font-size: 12px; }
+}
+
+@media (max-width: 980px) {
+    .site-header__inner { min-height: 70px; }
+    .site-header.is-stuck .site-header__inner { min-height: 62px; }
+    .brand__mark { width: 50px; height: 50px; flex-basis: 50px; }
+    .brand__name { max-width: 320px; }
+}
+
+/* ----- Mobile header: brand first, CTA only when it fits ----- */
+@media (max-width: 700px) {
+    .site-header__inner { min-height: 66px; gap: 12px; }
+    .site-header.is-stuck .site-header__inner { min-height: 58px; }
+    .brand__mark { width: 44px; height: 44px; flex-basis: 44px; border-radius: 12px; }
+    .brand__name { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand__tagline { font-size: 8.5px; letter-spacing: .2em; margin-top: 3px; }
+    .brand__tagline::before { width: 14px; flex-basis: 14px; }
+    .header__actions .btn--sm { padding: 10px 16px; font-size: 11px; }
+    .nav-toggle { width: 44px; height: 44px; }
+}
+@media (max-width: 480px) {
+    .header__actions .btn { display: none; }
+    .brand__name { font-size: 16px; }
+}
+@media (max-width: 360px) {
+    .brand__mark { width: 40px; height: 40px; flex-basis: 40px; }
+    .brand__name { font-size: 14.5px; }
+    .brand__tagline { font-size: 7.5px; letter-spacing: .16em; }
+}
+
+/* ----- Mobile drawer: branded navy panel ----- */
+.drawer {
+    background:
+        radial-gradient(420px 220px at 100% 0%, rgba(201,162,39,.16), transparent 60%),
+        linear-gradient(180deg, var(--navy-900), var(--navy-950));
+    padding: 20px 22px 30px;
+}
+.drawer__head { padding-bottom: 16px; margin-bottom: 10px; }
+.drawer__head strong { font-size: 16px; line-height: 1.3; }
+.drawer__close {
+    border-radius: 12px; border-color: rgba(201,162,39,.4); color: var(--gold-300);
+    transition: background .22s ease, color .22s ease;
+}
+.drawer__close:hover { background: rgba(201,162,39,.14); color: #fff; }
+.drawer a, .drawer button.drawer__link {
+    position: relative; padding: 14px 2px;
+    font-size: 15px; font-weight: 600; letter-spacing: .02em; color: rgba(255,255,255,.88);
+    transition: color .2s ease, padding-left .2s ease;
+}
+.drawer a i.fa-chevron-right { color: rgba(201,162,39,.65); font-size: 11px; transition: transform .2s ease; }
+.drawer a:hover { color: var(--gold-300); padding-left: 8px; }
+.drawer a:hover i.fa-chevron-right { transform: translateX(3px); }
+.drawer a.is-active { color: var(--gold-300); }
+.drawer a.is-active::before {
+    content: ""; position: absolute; left: -22px; top: 50%;
+    width: 4px; height: 24px; margin-top: -12px;
+    border-radius: 0 4px 4px 0; background: var(--gold-500);
+}
+.drawer__sub {
+    margin-left: 5px; padding-left: 18px !important;
+    border-left: 2px solid rgba(201,162,39,.35);
+    font-size: 13.5px !important; font-weight: 500 !important; color: rgba(255,255,255,.62) !important;
+}
+.drawer__sub:hover { padding-left: 22px !important; }
+.drawer__phone {
+    margin-top: 24px; padding: 16px 18px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(201,162,39,.25); border-radius: 16px;
+    font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.55);
+}
+.drawer__phone b { font-size: 17px; letter-spacing: .01em; text-transform: none; }
+
+/* ----- v7 fix: tagline must not shrink — text node gets its own flex item ----- */
+.brand__tagline > * { flex: 0 0 auto; white-space: nowrap; }
+.brand__tagline::before { flex: 0 0 20px; }
+.site-header__inner { min-width: 0; }
+.brand { flex: 0 1 auto; }
+@media (max-width: 700px) {
+    .brand__tagline::before { flex: 0 0 14px; }
+}
+
+/* ----- v7 fix 2: v5 overflow-wrap:anywhere was squashing the tagline ----- */
+.brand__tagline { overflow-wrap: normal; word-break: normal; }
+
+/* ----- v7 fix 3: inline name element made block parent collapse ----- */
+.brand__name { display: block; }
+.brand__text { flex: 0 1 auto; }
+
+/* ----- v7 fix 4: brand text column gets its natural width ----- */
+.brand__text { flex: 0 0 auto; }
+.brand__name { flex: 0 0 auto; }
+.brand__tagline { flex: 0 0 auto; }
+
+/* ----- v7 fix 5: brand row NEVER wraps — logo + text stay side by side,
+   text column takes the full natural width of the two-line block ----- */
+.brand {
+    flex-wrap: nowrap !important;
+    flex: 0 0 auto;
+    align-items: center;
+}
+.brand__mark { flex: 0 0 auto; }
+.brand__text {
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+}
+.brand__name {
+    display: block;
+    width: max-content;
+    max-width: 380px;
+    white-space: nowrap;
+}
+.brand__tagline {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
+}
+@media (max-width: 1180px) {
+    .brand__name { max-width: 280px; }
+}
+@media (max-width: 980px) {
+    .brand__name { max-width: 340px; }
+}
+@media (max-width: 700px) {
+    .brand__name { max-width: 230px; }
+}
+@media (max-width: 480px) {
+    .brand__name { max-width: 210px; }
+}
+@media (max-width: 360px) {
+    .brand__name { max-width: 180px; }
+}
+
+/* ----- v7 fix 6: header row must fit — brand never pushes nav/actions out.
+   Fixed max-content brand made the row overflow on wide screens because
+   nav (pill padding) + actions need their natural width too. Solution:
+   brand text truncates with ellipsis at its cap, header row shrinkable. ----- */
+.site-header__inner { flex-wrap: nowrap; }
+.site-nav { flex: 0 1 auto; min-width: 0; }
+.header__actions { flex: 0 0 auto; }
+.brand { flex: 0 1 auto; min-width: 0; }
+.brand__text { flex: 0 1 auto; min-width: 0; width: auto; }
+.brand__name {
+    width: auto;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.brand__tagline { width: auto; overflow: hidden; }
+@media (max-width: 1280px) {
+    .brand__name { max-width: 250px; }
+}
+@media (min-width: 1281px) {
+    .brand__name { max-width: 320px; }
+}
+
+/* ----- v7 fix 7: name must fully fit, not truncate. Slightly smaller
+   serif size + tighter letter-spacing, and tagline sized to match. ----- */
+.brand__name { font-size: 19.5px; letter-spacing: -0.02em; }
+.brand__tagline { font-size: 10px; letter-spacing: .22em; }
+@media (max-width: 1280px) {
+    .brand__name { font-size: 18px; }
+}
+@media (max-width: 980px) {
+    .brand__name { font-size: 18px; }
+}
+
+/* ----- v7 fix 8: make the whole header row FIT without truncating the
+   school name. Hide the phone block below 1450px (it's already in the
+   topbar + drawer), slim the nav pills slightly, keep brand full. ----- */
+@media (max-width: 1450px) {
+    .header__phone { display: none !important; }
+    .site-nav { gap: 2px; }
+    .site-nav__link { padding: 9px 11px; font-size: 12px; }
+    .brand__name { font-size: 18.5px; max-width: 300px; }
+}
+@media (min-width: 1451px) {
+    .brand__name { font-size: 19.5px; max-width: 330px; }
+}
+
+/* ----- v7 fix 9: mobile tagline + name — allow the text column to use
+   the available width, shrink slightly, and never drop below the logo ----- */
+@media (max-width: 700px) {
+    .brand__name { font-size: 16px; max-width: 100%; }
+    .brand__tagline { font-size: 8.5px; letter-spacing: .18em; }
+}
+@media (max-width: 480px) {
+    .brand__name { font-size: 15.5px; }
+}
+@media (max-width: 360px) {
+    .brand__name { font-size: 14.5px; }
+}
+
+/* ============================================================
+   FOOTER ICON FIX v8 — make every footer icon clearly visible.
+   Problems fixed:
+   1. Quick/admission link bullets used "Font Awesome 6 Free" but the
+      loaded font is FA 7 Free -> glyph rendered as an empty square.
+   2. Contact icons were 13.5px / 16px wide, no badge -> too faint.
+   3. Social buttons were plain outlined squares -> flat.
+   Premium treatment: gold badge circles for contact icons, gold
+   circle for link bullets, raised navy social tiles with gold ring.
+   ============================================================ */
+
+/* Link bullets: FA7 name + proper circle badge */
+.footer-links a::before {
+    content: "\f105";
+    font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    width: 22px; height: 22px; flex: 0 0 22px;
+    display: inline-grid; place-items: center;
+    border-radius: 50%;
+    background: rgba(201,162,39,.14);
+    border: 1px solid rgba(201,162,39,.45);
+    color: var(--gold-400);
+    line-height: 1;
+}
+.footer-links a:hover::before {
+    background: var(--gold-500);
+    color: var(--navy-950);
+}
+.footer-links a { gap: 11px; }
+
+/* Contact icons: gold badge tile, bigger glyph */
+.footer-contact li { align-items: flex-start; gap: 14px; }
+.footer-contact i {
+    width: 38px; height: 38px; flex: 0 0 38px;
+    display: inline-grid; place-items: center;
+    margin-top: 0;
+    font-size: 15px;
+    color: var(--gold-400);
+    background: rgba(201,162,39,.10);
+    border: 1px solid rgba(201,162,39,.45);
+    border-radius: 11px;
+    line-height: 1;
+}
+.footer-contact li:hover i {
+    background: var(--gold-500);
+    border-color: var(--gold-500);
+    color: var(--navy-950);
+}
+
+/* Social tiles: raised navy circle with gold ring */
+.footer-social a {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    font-size: 16px;
+    color: var(--gold-300);
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(201,162,39,.5);
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+.footer-social a:hover {
+    background: var(--gold-500);
+    border-color: var(--gold-500);
+    color: var(--navy-950);
+    transform: translateY(-3px);
+}
+
+/* ----- v8b header fit: stop the school name truncating with "..." ----- */
+@media (max-width: 1450px) {
+    .site-header__inner { gap: 16px; }
+    .brand__name { font-size: 17.5px; letter-spacing: -0.03em; }
+    .site-nav { gap: 1px; }
+    .site-nav__link { padding: 9px 9px; font-size: 11.5px; }
+}
+
+/* ============================================================
+   v9 FINAL — header name never wraps; footer icons always visible.
+   Appended last so it wins over every earlier override layer.
+   - brand__name / brand__tagline: single line, shrink-to-fit font,
+     ellipsis only as last resort on very small screens.
+   - footer contact/social icons: explicit size, gold badge, FA7 font
+     name with FA6 fallback (loaded font is FA 7 Free).
+   - footer link bullets: visible gold circle, FA7 glyph.
+   ============================================================ */
+
+/* --- Header brand: one line, right size, no mid-word wrap --- */
+.brand__text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.brand__name {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(16px, 1.55vw, 21px);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+.brand__tagline {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(8.5px, 0.75vw, 10.5px);
+    letter-spacing: 0.18em;
+}
+@media (min-width: 1101px) {
+    .brand__name { max-width: 340px; }
+    .site-nav__link { font-size: 12.5px; padding: 9px 10px; }
+}
+@media (max-width: 1100px) {
+    .brand__name { max-width: 280px; font-size: 18px; }
+    .header__phone { display: none !important; }
+}
+@media (max-width: 640px) {
+    .brand__name { max-width: 100%; font-size: 16.5px; }
+    .brand__tagline { font-size: 8.5px; letter-spacing: 0.14em; }
+}
+
+/* --- Footer: link bullets (chevron in gold circle) --- */
+.footer-links a::before {
+    content: "\f105" !important;
+    font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", sans-serif !important;
+    font-weight: 900 !important;
+    font-size: 11px !important;
+    width: 24px !important; height: 24px !important; flex: 0 0 24px !important;
+    display: inline-grid !important; place-items: center !important;
+    border-radius: 50% !important;
+    background: rgba(201,162,39,.16) !important;
+    border: 1px solid rgba(201,162,39,.55) !important;
+    color: #e8d29a !important;
+    line-height: 1 !important;
+}
+
+/* --- Footer: contact icons (gold badge tiles) --- */
+.footer-contact li { align-items: flex-start !important; }
+.footer-contact i {
+    width: 40px !important; height: 40px !important; flex: 0 0 40px !important;
+    display: inline-grid !important; place-items: center !important;
+    font-size: 16px !important;
+    color: #e8d29a !important;
+    background: rgba(201,162,39,.14) !important;
+    border: 1px solid rgba(201,162,39,.55) !important;
+    border-radius: 12px !important;
+    margin-top: 0 !important;
+    line-height: 1 !important;
+}
+
+/* --- Footer: social icons (raised gold-ring circles) --- */
+.footer-social { display: flex !important; gap: 12px !important; }
+.footer-social a {
+    width: 44px !important; height: 44px !important; flex: 0 0 44px !important;
+    border-radius: 50% !important;
+    display: inline-grid !important; place-items: center !important;
+    font-size: 17px !important;
+    color: #e8d29a !important;
+    background: rgba(255,255,255,.06) !important;
+    border: 1px solid rgba(201,162,39,.6) !important;
+    box-shadow: 0 10px 22px rgba(0,0,0,.4) !important;
+}
+.footer-social a i { font-size: 17px !important; line-height: 1 !important; }
+
+/* --- Topbar social: keep visible at every width --- */
+.topbar__social a {
+    width: 28px !important; height: 28px !important; flex: 0 0 28px !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+}
+.topbar__social a i { font-size: 12px !important; line-height: 1 !important; }
+
+/* ============================================================
+   v10 FINAL HEADER — the header must adapt at EVERY width.
+   User report: on a narrower desktop (~900px) the desktop nav is
+   still squeezed instead of switching to the hamburger menu.
+   Root cause: the 980px switch existed, but the later v2/v7 layers
+   re-declared .site-nav layout without re-asserting the hide rule,
+   and the .wrap max-width + fixed paddings kept the row too wide.
+   Fix (this layer is last, wins the cascade):
+   1. Below 1024px (tablets/small laptops): hamburger shows, inline
+      nav hides. (Earlier transition point so the row never squeezes.)
+   2. Between 1025–1180px: nav pills + brand shrink smoothly.
+   3. Brand name always fits: ellipsis only on tiny phones.
+   4. .wrap padding shrinks on small screens (24 -> 16 -> 12).
+   ============================================================ */
+
+/* Tablet / small-laptop transition BEFORE the squeeze zone */
+@media (max-width: 1024px) {
+    .site-nav { display: none !important; }
+    .nav-toggle { display: grid !important; place-items: center !important; }
+    .header__phone { display: none !important; }
+    .site-header__inner { gap: 16px; }
+    .brand__name { max-width: 100%; }
+    .wrap { padding-left: 18px; padding-right: 18px; }
+}
+
+/* Smooth squeeze between desktop and the hamburger point */
+@media (min-width: 1025px) and (max-width: 1180px) {
+    .site-header__inner { gap: 16px; flex-wrap: nowrap; }
+    .brand { flex: 0 1 auto; min-width: 0; }
+    .brand__text, .brand__name { min-width: 0; }
+    .brand__name { font-size: 17px; max-width: 260px; }
+    .brand__tagline { font-size: 9px; letter-spacing: .16em; }
+    .site-nav { gap: 2px; flex: 0 1 auto; min-width: 0; }
+    .site-nav__link { padding: 8px 10px; font-size: 11.5px; }
+    .header__actions .btn--sm { padding: 10px 18px; }
+}
+
+/* Phones: compact row, brand truncates gracefully, CTA hidden under 480px */
+@media (max-width: 700px) {
+    .wrap { padding-left: 14px; padding-right: 14px; }
+    .site-header__inner { gap: 10px; flex-wrap: nowrap; }
+    .brand { gap: 10px; flex: 1 1 auto; min-width: 0; }
+    .brand__text { flex: 1 1 auto; min-width: 0; }
+    .brand__name { font-size: 15px; }
+    .brand__tagline { font-size: 8px; letter-spacing: .13em; }
+    .header__actions { flex: 0 0 auto; }
+}
+@media (max-width: 480px) {
+    .wrap { padding-left: 12px; padding-right: 12px; }
+    .header__actions .btn { display: none !important; }
+    .brand__name { font-size: 14.5px; }
+}
+@media (max-width: 360px) {
+    .brand__mark { width: 38px; height: 38px; flex-basis: 38px; }
+    .brand__name { font-size: 13.5px; }
+    .brand__tagline { font-size: 7px; letter-spacing: .1em; }
+}
+
+/* Large screens: give the row breathing room, name fully visible */
+@media (min-width: 1400px) {
+    .brand__name { max-width: 380px; font-size: 21px; }
+    .site-nav__link { font-size: 13px; padding: 10px 14px; }
+}
+
+/* ============================================================
+   v11 HEADER OVERLAP FIX — CONTACT must never sit on APPLY NOW.
+   Measured: brand (~370px) + 8 nav pills (~630px) + Apply (~140px)
+   + gaps/padding needs ~1220px. Below that the pills overflowed
+   their container (white-space:nowrap) and the last link painted
+   over the gold button. Fix: hamburger takes over below 1240px
+   (instead of 1024px), so desktop row only shows when it truly
+   fits. Between 1241-1450px the pills/brand tighten smoothly.
+   ============================================================ */
+@media (max-width: 1240px) {
+    .site-nav { display: none !important; }
+    .nav-toggle { display: grid !important; place-items: center !important; }
+    .header__phone { display: none !important; }
+    .site-header__inner { gap: 18px; }
+    .brand__name { max-width: 100%; }
+}
+@media (min-width: 1241px) and (max-width: 1450px) {
+    .site-header__inner { gap: 16px; flex-wrap: nowrap; }
+    .brand { flex: 0 1 auto; min-width: 0; }
+    .brand__name { font-size: 17.5px; max-width: 285px; }
+    .brand__tagline { font-size: 9.5px; letter-spacing: .18em; }
+    .site-nav { gap: 1px; flex: 0 0 auto; }
+    .site-nav__link { padding: 9px 10px; font-size: 11.5px; letter-spacing: .06em; }
+    .header__actions { flex: 0 0 auto; }
+    .header__actions .btn--sm { padding: 11px 20px; }
+}
+@media (min-width: 1451px) {
+    .brand__name { font-size: 20px; max-width: 340px; }
+    .site-nav { flex: 0 0 auto; }
+    .site-nav__link { font-size: 12.5px; padding: 10px 13px; }
+    .header__actions { flex: 0 0 auto; }
+}
+/* Safety net at every width: nav never paints over the actions */
+.header__actions { position: relative; z-index: 3; }
+.site-nav { position: relative; z-index: 2; }
+
+/* ============================================================
+   v12 BRAND WIDTH FIX — school name must NEVER truncate.
+   Bug: at 1600px the brand column shrank the name to ~23px
+   ("Al...") because flex-basis 0 + max-width caps from earlier
+   layers fought the nowrap text. Fix: brand is a fixed,
+   non-shrinking block at desktop widths; the nav absorbs the
+   squeeze (it already tightens via v11), never the brand.
+   ============================================================ */
+@media (min-width: 1241px) {
+    .brand { flex: 0 0 auto !important; min-width: 0; }
+    .brand__mark { flex: 0 0 auto; }
+    .brand__text { flex: 0 0 auto; width: max-content; }
+    .brand__name {
+        width: max-content !important;
+        max-width: none !important;
+        white-space: nowrap;
+        font-size: 20px;
+    }
+    .brand__tagline { width: max-content; white-space: nowrap; }
+    .site-nav { flex: 0 1 auto; min-width: 0; }
+}
+@media (max-width: 1240px) {
+    .brand { flex: 1 1 auto; min-width: 0; }
+    .brand__text { flex: 0 1 auto; min-width: 0; width: auto; }
+    .brand__name { width: auto; max-width: 100%; font-size: 16px; }
+}
+
+/* ============================================================
+   v13 RESULT SLIP ALIGNMENT — equal-height tiles, real table
+   columns, same-size badges, clean marks.
+   Problems fixed:
+   1. Tiles in a row had different heights -> wobbly edges.
+   2. .data-table was display:block (line ~2682) which broke the
+      column alignment; restored to a proper table inside a
+      horizontal scroll wrapper for small screens.
+   3. Marks showed "68.20 / -" with a stray dash; max mark now
+      muted and only rendered when present.
+   4. Result value (PASSED) was plain text; now a status pill.
+   ============================================================ */
+
+/* Equal-height tile rows everywhere (result/meta + contact) */
+.result-meta, .result-summary { align-items: stretch; }
+.result-meta .info-tile, .result-summary .info-tile {
+    height: 100%;
+    align-items: center;
+}
+.result-meta .info-tile > div, .result-summary .info-tile > div { min-width: 0; }
+.result-meta .info-tile i, .result-summary .info-tile i { flex: 0 0 42px; }
+.result-meta p, .result-summary p { overflow-wrap: anywhere; }
+.result-summary .info-tile--result p { color: #1f6b31; font-weight: 700; }
+.result-summary .info-tile--result.is-failed p { color: #97231f; }
+
+/* Real table: fixed column ratios, centered numeric/status cells */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; }
+.result-slip .data-table {
+    display: table !important;
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.result-slip .data-table thead, .result-slip .data-table tbody,
+.result-slip .data-table tr { display: table-row !important; width: auto !important; }
+.result-slip .data-table th, .result-slip .data-table td {
+    display: table-cell !important;
+    padding: 13px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line);
+}
+.result-slip .data-table tr:last-child td { border-bottom: 0; }
+.result-slip .data-table colgroup col:nth-child(1) { width: 7%; }
+.result-slip .data-table colgroup col:nth-child(2) { width: 33%; }
+.result-slip .data-table colgroup col:nth-child(3) { width: 24%; }
+.result-slip .data-table colgroup col:nth-child(4) { width: 16%; }
+.result-slip .data-table colgroup col:nth-child(5) { width: 20%; }
+.result-slip .data-table td:nth-child(1),
+.result-slip .data-table td:nth-child(3),
+.result-slip .data-table td:nth-child(4),
+.result-slip .data-table th:nth-child(1),
+.result-slip .data-table th:nth-child(3),
+.result-slip .data-table th:nth-child(4) { text-align: center; }
+.result-slip .data-table td:nth-child(5),
+.result-slip .data-table th:nth-child(5) { text-align: center; }
+.result-slip .data-table td:nth-child(2) { font-weight: 600; color: var(--ink-900); }
+.result-slip .data-table tbody tr:hover td { background: var(--cream-50); }
+.marks-max { color: var(--ink-400); font-size: 12.5px; font-weight: 500; }
+
+/* Uniform status pills */
+.result-slip .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 92px; padding: 5px 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: .08em;
+}
+
+/* Slip padding tightens on phones */
+@media (max-width: 700px) {
+    .result-slip__body { padding: 20px 16px 22px !important; }
+    .result-slip .data-table { min-width: 420px; }
+    .result-slip .data-table th, .result-slip .data-table td { padding: 11px 10px; font-size: 13px; }
+    .result-meta .info-tile, .result-summary .info-tile { padding: 16px 18px; }
+}
+@media (max-width: 480px) {
+    .result-meta, .result-summary { grid-template-columns: 1fr; }
+}
+
+/* v13b: summary tiles must match meta tiles exactly — the Result
+   pill row was slightly taller. Equalize by fixing tile content
+   line-height and letting the grid stretch rows. */
+.result-summary { align-items: stretch; }
+.result-summary .info-tile { display: flex; align-items: center; }
+.result-summary .info-tile p { line-height: 1.5; margin: 0; }
+.result-summary .info-tile .badge { vertical-align: middle; }
+.result-meta .info-tile p { line-height: 1.5; margin: 0; }
+
+/* v13c: pin every result tile to one height so meta + summary
+   rows line up perfectly at desktop widths. */
+@media (min-width: 701px) {
+    .result-meta .info-tile, .result-summary .info-tile {
+        min-height: 88px;
+        box-sizing: border-box;
+    }
+    .result-summary .info-tile p { line-height: 1.35; }
+    .result-summary .info-tile .badge { line-height: 1.35; }
+}
+
+/* v13d: badge pill makes its row ~5px taller; raise the shared
+   floor so meta and summary rows are identical. */
+@media (min-width: 701px) {
+    .result-meta .info-tile, .result-summary .info-tile { min-height: 96px; }
+}
+
+/* ============================================================
+   v14 RESULT SLIP = PURE TABLE LAYOUT — everything in tables.
+   User asked: no floating cards, everything inside one proper
+   aligned table structure (student info, marks, summary).
+   - .info-table / .summary-table are real <table>s (4 columns):
+     label | value | label | value, equal column widths.
+   - Marks table keeps v13 fixed columns.
+   - All three tables share the same borders/radius so the slip
+     reads as one continuous sheet.
+   ============================================================ */
+.result-slip .table-scroll { margin-bottom: 16px; }
+.result-slip .table-scroll:last-child { margin-bottom: 0; }
+.result-slip .info-table, .result-slip .summary-table {
+    display: table !important;
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.result-slip .info-table col:nth-child(1), .result-slip .summary-table col:nth-child(1) { width: 18%; }
+.result-slip .info-table col:nth-child(2), .result-slip .summary-table col:nth-child(2) { width: 32%; }
+.result-slip .info-table col:nth-child(3), .result-slip .summary-table col:nth-child(3) { width: 18%; }
+.result-slip .info-table col:nth-child(4), .result-slip .summary-table col:nth-child(4) { width: 32%; }
+.result-slip .info-table th, .result-slip .summary-table th {
+    text-align: left;
+    background: var(--cream-100);
+    color: var(--ink-700);
+    font-size: 11.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    vertical-align: middle;
+}
+.result-slip .info-table td, .result-slip .summary-table td {
+    text-align: left;
+    vertical-align: middle;
+    background: var(--white);
+}
+.result-slip .info-table tr:last-child td, .result-slip .summary-table tr:last-child td,
+.result-slip .info-table tr:last-child th, .result-slip .summary-table tr:last-child th { border-bottom: 0; }
+.info-label { display: inline-flex; align-items: center; gap: 8px; }
+.info-label i { color: var(--gold-600); font-size: 13px; }
+.info-value { font-size: 15px; font-weight: 600; color: var(--ink-900); overflow-wrap: anywhere; }
+.result-slip .summary-table .badge { min-width: 92px; }
+
+@media (max-width: 700px) {
+    .result-slip .info-table, .result-slip .summary-table { min-width: 420px; }
+    .result-slip .info-table th, .result-slip .summary-table th,
+    .result-slip .info-table td, .result-slip .summary-table td { padding: 11px 10px; }
+    .info-value { font-size: 14px; }
+}
+
+/* ============================================================
+   v15 RESULT SLIP — restore card layout (revert v14 tables).
+   Back to: student info cards (2x2) -> marks table -> summary
+   cards (2x2). Marks table columns get proper widths via
+   colgroup + fixed layout so SL/Subject/Total/Grade/Status
+   line up at every size. The v14 .info-table/.summary-table
+   rules below are intentionally overridden to restore cards.
+   ============================================================ */
+.result-slip .info-table, .result-slip .summary-table { min-width: 0; }
+.result-meta, .result-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+@media (max-width: 480px) {
+    .result-meta, .result-summary { grid-template-columns: 1fr; }
+}
+
+/* Marks table: proper fixed columns, centered numerics */
+.result-slip .data-table:not(.info-table):not(.summary-table) {
+    display: table !important;
+    width: 100%;
+    min-width: 480px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+.result-slip .data-table:not(.info-table):not(.summary-table) col:nth-child(1) { width: 8%; }
+.result-slip .data-table:not(.info-table):not(.summary-table) col:nth-child(2) { width: 32%; }
+.result-slip .data-table:not(.info-table):not(.summary-table) col:nth-child(3) { width: 24%; }
+.result-slip .data-table:not(.info-table):not(.summary-table) col:nth-child(4) { width: 16%; }
+.result-slip .data-table:not(.info-table):not(.summary-table) col:nth-child(5) { width: 20%; }
+.result-slip .data-table:not(.info-table):not(.summary-table) th,
+.result-slip .data-table:not(.info-table):not(.summary-table) td {
+    display: table-cell !important;
+    vertical-align: middle;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--line);
+}
+.result-slip .data-table:not(.info-table):not(.summary-table) tbody tr:last-child td { border-bottom: 0; }
+.result-slip .data-table:not(.info-table):not(.summary-table) th:nth-child(1),
+.result-slip .data-table:not(.info-table):not(.summary-table) td:nth-child(1),
+.result-slip .data-table:not(.info-table):not(.summary-table) th:nth-child(3),
+.result-slip .data-table:not(.info-table):not(.summary-table) td:nth-child(3),
+.result-slip .data-table:not(.info-table):not(.summary-table) th:nth-child(4),
+.result-slip .data-table:not(.info-table):not(.summary-table) td:nth-child(4),
+.result-slip .data-table:not(.info-table):not(.summary-table) th:nth-child(5),
+.result-slip .data-table:not(.info-table):not(.summary-table) td:nth-child(5) { text-align: center; }
+.result-slip .data-table:not(.info-table):not(.summary-table) td:nth-child(2) { font-weight: 600; color: var(--ink-900); text-align: left; }
+.result-slip .data-table:not(.info-table):not(.summary-table) tbody tr:hover td { background: var(--cream-50); }
+
+/* Equal-height cards, icons aligned */
+.result-meta .info-tile, .result-summary .info-tile {
+    height: 100%;
+    align-items: center;
+    min-height: 96px;
+    box-sizing: border-box;
+}
+.result-meta .info-tile p, .result-summary .info-tile p { line-height: 1.5; margin: 0; }
+.result-meta .info-tile > div, .result-summary .info-tile > div { min-width: 0; }
+.result-meta .info-tile i, .result-summary .info-tile i { flex: 0 0 42px; }
+.result-slip .badge { min-width: 92px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Marks cell: number + muted max, e.g. "68.20 / 100" */
+.marks-max { color: var(--ink-400); font-size: 12.5px; font-weight: 500; }
+
+/* Slip + table scroll on phones */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; }
+@media (max-width: 700px) {
+    .result-slip__body { padding: 20px 16px 22px !important; }
+    .result-slip .data-table:not(.info-table):not(.summary-table) { min-width: 420px; }
+    .result-slip .data-table:not(.info-table):not(.summary-table) th,
+    .result-slip .data-table:not(.info-table):not(.summary-table) td { padding: 11px 10px; font-size: 13px; }
+    .result-meta .info-tile, .result-summary .info-tile { min-height: 0; padding: 16px 18px; }
+}
+
+/* ============================================================
+   v16 RESULT MARKS TABLE — fix broken column alignment.
+   Root cause: the old mobile rule made thead/tbody/tr
+   display:table/width:100%, which splits header and body into
+   separate boxes, so header cells (43/87/70px) never lined up
+   with body cells (37/123/66px) or the colgroup (66/265/199px).
+   Fix scoped to the result slip only: one real table, fixed
+   layout, colgroup widths drive header AND body identically.
+   Card layout (student info + summary) stays untouched.
+   ============================================================ */
+.result-slip table.data-table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 480px;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+.result-slip table.data-table thead { display: table-header-group !important; width: auto !important; }
+.result-slip table.data-table tbody { display: table-row-group !important; width: auto !important; }
+.result-slip table.data-table tr { display: table-row !important; width: auto !important; }
+.result-slip table.data-table th,
+.result-slip table.data-table td { display: table-cell !important; }
+.result-slip table.data-table col:nth-child(1) { width: 8% !important; }
+.result-slip table.data-table col:nth-child(2) { width: 32% !important; }
+.result-slip table.data-table col:nth-child(3) { width: 24% !important; }
+.result-slip table.data-table col:nth-child(4) { width: 16% !important; }
+.result-slip table.data-table col:nth-child(5) { width: 20% !important; }
+@media (max-width: 700px) {
+    .result-slip table.data-table { min-width: 420px; }
+}
+
+/* ============================================================
+   v17 HEADER DESKTOP FIX — menu overlaps phone/Apply on big
+   screens. Measured: at 1600px Contact ended x1321 while the
+   phone block started x1073 (overlap 248px); same at 1920px.
+   Root cause: .site-nav was flex:0 1 auto + the inner is
+   space-between, so the nav shrank (links overflowed it, nowrap
+   pills painted over the actions). Wider .wrap caps at
+   >=1600px existed in earlier layers but min-width:1600 rule
+   had been overridden.
+   Fix (last layer, wins cascade):
+   - Desktop >=1241px: nav + actions NEVER shrink (flex:0 0 auto,
+     nowrap pills keep natural width).
+   - The row gets more room: .wrap widens to 1400px, then 1500px
+     at >=1800px, so brand+nav+phone+Apply always fit (~1270px
+     measured natural total).
+   - <=1240px unchanged: hamburger menu.
+   ============================================================ */
+@media (min-width: 1241px) {
+    .site-nav { flex: 0 0 auto !important; min-width: max-content !important; }
+    .site-nav__link { white-space: nowrap; }
+    .header__actions { flex: 0 0 auto !important; }
+    .brand { flex: 0 0 auto !important; }
+    .site-header__inner { gap: 20px; }
+}
+@media (min-width: 1241px) and (max-width: 1599px) {
+    :root { --wrap: 1240px; }
+    .site-nav__link { font-size: 11.5px; padding: 9px 10px; letter-spacing: .06em; }
+    .brand__name { font-size: 17.5px; }
+    .header__phone { display: none !important; }
+}
+@media (min-width: 1600px) {
+    :root { --wrap: 1400px; }
+}
+@media (min-width: 1800px) {
+    :root { --wrap: 1460px; }
+}
+
+/* ============================================================
+   v18 STREAMS (3 tabs) + AWARDS (admin-managed wall of honour)
+   - Tabs: pill buttons, active = navy; panels show/hide via
+     .is-active (JS) with a fade. Works without JS fallback:
+     first panel visible by default in markup.
+   - Computer Academy strip below the tabs.
+   - Awards: photo card with round initials fallback, category
+     groups, badge chip on the photo corner.
+   ============================================================ */
+
+/* ---------- Streams tabs ---------- */
+.streams__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+.streams__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-700);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .22s ease, color .22s ease, border-color .22s ease, transform .22s ease;
+}
+.streams__tab i { color: var(--gold-600); font-size: 14px; }
+.streams__tab:hover { border-color: var(--gold-500); transform: translateY(-1px); }
+.streams__tab.is-active {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+    border-color: var(--navy-900);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(6,18,35,.22);
+}
+.streams__tab.is-active i { color: var(--gold-300); }
+
+.streams__panel { display: none; }
+.streams__panel.is-active { display: block; animation: streamsFade .35s ease; }
+@keyframes streamsFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.streams__card {
+    display: flex;
+    gap: 26px;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 34px 36px;
+}
+.streams__icon {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    color: var(--gold-600);
+    background: var(--cream-100);
+    border: 1px solid var(--cream-200);
+}
+.streams__body { min-width: 0; flex: 1 1 auto; }
+.streams__body h3 {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin: 0 0 10px;
+}
+.streams__body > p { color: var(--ink-500); margin: 0 0 18px; max-width: 68ch; line-height: 1.65; }
+.streams__list { margin-bottom: 18px; }
+.streams__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: var(--cream-50);
+    border: 1px solid var(--cream-200);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--ink-700);
+    margin: 0;
+}
+.streams__note i { color: var(--gold-600); margin-top: 2px; }
+
+/* Computer Academy strip */
+.streams__academy {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 26px;
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    color: #fff;
+    box-shadow: var(--shadow-md);
+}
+.streams__academy-icon {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    color: var(--gold-300);
+    background: rgba(201,162,39,.16);
+    border: 1px solid rgba(201,162,39,.45);
+}
+.streams__academy h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    margin: 0 0 4px;
+    color: #fff;
+}
+.streams__academy p { margin: 0; color: rgba(255,255,255,.78); line-height: 1.6; max-width: 62ch; }
+.streams__academy .btn { flex: 0 0 auto; margin-left: auto; }
+
+/* ---------- Awards ---------- */
+.awards__group { margin-bottom: 44px; }
+.awards__group:last-child { margin-bottom: 0; }
+.awards__group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin: 0 0 20px;
+}
+.awards__group-title i { color: var(--gold-600); }
+.awards__single { max-width: 560px; margin: 0 auto; }
+
+.award {
+    overflow: hidden;
+    text-align: center;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+.award__photo {
+    position: relative;
+    background: linear-gradient(150deg, var(--navy-800), var(--navy-950));
+    padding: 26px 20px 0;
+    display: flex;
+    justify-content: center;
+}
+.award__photo img {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold-400, #d8b64a);
+    box-shadow: 0 12px 28px rgba(0,0,0,.35);
+    background: var(--white);
+}
+.award__initials {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--navy-900);
+    background: linear-gradient(150deg, #f3e5b8, var(--gold-300, #e8d29a));
+    border: 3px solid var(--gold-400, #d8b64a);
+    box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+.award__badge {
+    position: absolute;
+    right: calc(50% - 74px);
+    bottom: -14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    color: var(--navy-950);
+    background: var(--gold-400, #d8b64a);
+    border: 2px solid #fff;
+    box-shadow: 0 8px 18px rgba(6,18,35,.25);
+}
+.award__body { padding: 30px 22px 24px; flex: 1 1 auto; }
+.award__body h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    margin: 0 0 6px;
+}
+.award__subtitle { margin: 0 0 4px; font-weight: 600; color: var(--ink-700); font-size: 13.5px; }
+.award__period { margin: 0 0 8px; font-size: 12.5px; color: var(--gold-600); font-weight: 700; letter-spacing: .04em; }
+.award__desc { margin: 0; font-size: 13.5px; color: var(--ink-500); line-height: 1.6; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+    .streams__card { flex-direction: column; padding: 26px 22px; gap: 18px; }
+    .streams__icon { flex-basis: 52px; width: 52px; height: 52px; font-size: 22px; border-radius: 14px; }
+    .streams__academy { flex-direction: column; align-items: flex-start; padding: 24px 22px; }
+    .streams__academy .btn { margin-left: 0; }
+    .streams__tab { padding: 11px 18px; font-size: 12px; }
+    .award__photo img, .award__initials { width: 100px; height: 100px; }
+    .award__initials { font-size: 29px; }
+    .award__badge { right: calc(50% - 64px); }
+}
+@media (max-width: 400px) {
+    .streams__tabs { gap: 8px; }
+    .streams__tab { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ============================================================
+   v19 HEADER FIX (final) — kills the crowded/overlap layers above.
+   User report: on big screens Gallery was cut ("GAL...") and the
+   phone/Apply sat cramped against the menu.
+   Strategy: the desktop row shows ONLY when everything fits
+   comfortaly (>=1360px). Between 1025-1359px the hamburger takes
+   over (drawer still carries phone + Apply), so nothing ever
+   squeezes or overlaps. At >=1360px the brand keeps its full
+   name, pills are comfortable size, phone block visible, and the
+   wrap is wide enough that Contact never touches Apply Now.
+   Sections below in this file that hid the nav at 1240px etc. are
+   overridden here because this layer is LAST and uses !important.
+   ============================================================ */
+@media (min-width: 1360px) {
+    :root { --wrap: 1320px; }
+    .site-header__inner { gap: 24px !important; flex-wrap: nowrap !important; }
+    .brand { flex: 0 0 auto !important; min-width: 0; }
+    .brand__name { width: max-content !important; max-width: none !important; white-space: nowrap !important; font-size: 20px !important; overflow: visible !important; text-overflow: clip !important; }
+    .brand__tagline { width: max-content !important; white-space: nowrap !important; }
+    .site-nav { display: flex !important; flex: 0 0 auto !important; min-width: max-content !important; gap: 2px !important; }
+    .site-nav__link { white-space: nowrap !important; font-size: 12.5px !important; padding: 10px 13px !important; }
+    .nav-toggle { display: none !important; }
+    .header__actions { flex: 0 0 auto !important; min-width: max-content !important; gap: 16px !important; }
+    .header__phone { display: flex !important; }
+    .header__actions .btn--sm { padding: 12px 22px !important; white-space: nowrap !important; }
+}
+@media (min-width: 1600px) {
+    :root { --wrap: 1400px; }
+    .site-nav__link { font-size: 13px !important; padding: 10px 15px !important; }
+    .brand__name { font-size: 21px !important; }
+}
+@media (min-width: 1025px) and (max-width: 1359px) {
+    .site-nav { display: none !important; }
+    .nav-toggle { display: grid !important; place-items: center !important; }
+    .header__phone { display: none !important; }
+    .brand__name { width: auto !important; max-width: 100% !important; }
+}
+
+/* ============================================================
+   v20 AWARDS ROWS — Students row + Teachers row, 2 cards per row.
+   Row 1: Student of the Month | Student of the Year
+   Row 2: Teacher of the Month | Teacher of the Year
+   Cards equal height; on mobile they stack one per row.
+   ============================================================ */
+.awards__row { margin-bottom: 40px; }
+.awards__row:last-child { margin-bottom: 0; }
+.awards__row-title { justify-content: flex-start; }
+.awards__row-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+.awards__row-grid--single {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+}
+.awards__row-grid .award { height: 100%; margin: 0; width: 100%; }
+.award__category {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+    margin: 0 0 10px;
+}
+.award__category i { font-size: 12px; }
+@media (max-width: 640px) {
+    .awards__row-grid { grid-template-columns: 1fr; gap: 18px; }
+    .awards__row-grid--single { grid-template-columns: 1fr; }
+    .awards__row { margin-bottom: 30px; }
+}

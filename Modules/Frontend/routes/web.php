@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Frontend\Http\Controllers\WEB\AboutUsController;
 use Modules\Frontend\Http\Controllers\WEB\AcademicImageController;
+use Modules\Frontend\Http\Controllers\WEB\AwardController;
 use Modules\Frontend\Http\Controllers\WEB\AdmissionFormController;
 use Modules\Frontend\Http\Controllers\WEB\AdmissionFormFrontendController;
 use Modules\Frontend\Http\Controllers\WEB\BannerController;
@@ -25,6 +26,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::resource('gallery-images', AcademicImageController::class);
     Route::resource('mobile-app-sections', MobileAppSectionController::class);
     Route::resource('why-choose-us', WhyChooseUsController::class);
+    Route::resource('awards', AwardController::class);
     Route::resource('policies', PolicyController::class);
     Route::resource('ready-to-join-us', ReadyToJoinUsController::class);
     Route::resource('testimonials', TestimonialsController::class);
