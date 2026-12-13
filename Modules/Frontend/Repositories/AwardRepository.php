@@ -5,6 +5,7 @@ namespace Modules\Frontend\Repositories;
 use App\Abstracts\EntityRepository;
 use Exception;
 use Illuminate\Contracts\Pagination\Paginator;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\UploadedFile;
 use Modules\Frontend\Models\Award;
@@ -66,7 +67,7 @@ class AwardRepository extends EntityRepository
         return array_merge($defaultArgs, $filterData);
     }
 
-    protected function filterSearchQuery(Builder $query, string $searchedText): Builder
+    protected function filterSearchQuery(Builder|EloquentBuilder $query, string $searchedText): Builder|EloquentBuilder
     {
         $searchable = "%$searchedText%";
 

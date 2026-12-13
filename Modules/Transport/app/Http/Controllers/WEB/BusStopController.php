@@ -89,7 +89,7 @@ class BusStopController extends Controller
             $busRoutes = BusRoute::select('id', 'route_name')->get();
 
             return view(
-                'transport::bus-stop.edit',
+                'transport::bus_stop.edit',
                 compact('stop', 'busRoutes')
             );
         } catch (Exception $exception) {

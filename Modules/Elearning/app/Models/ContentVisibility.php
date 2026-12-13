@@ -11,6 +11,8 @@ class ContentVisibility extends Model
 
     protected $guarded = ['id'];
 
+    protected $table = 'content_visibility';
+
     public const TABLE_NAME = 'content_visibility';
 
     public function course()

@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Traits\HasPermissionWebTrait;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Modules\GoogleMeet\Services\GoogleMeetService;
+use Modules\Academic\Services\GoogleMeetService;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class GoogleMeetSettingController extends Controller

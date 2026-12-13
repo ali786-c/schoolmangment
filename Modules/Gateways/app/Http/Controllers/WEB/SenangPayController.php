@@ -59,7 +59,7 @@ class SenangPayController extends Controller
         $config = $this->config_values;
         session()->put('payment_id', $payment_data->id);
 
-        return view('Gateways::payment.senang-pay', compact('payment_data', 'payer', 'config'));
+        return view('gateways::payment.senang-pay', compact('payment_data', 'payer', 'config'));
     }
 
     public function return_senang_pay(Request $request): JsonResponse|Redirector|RedirectResponse|Application

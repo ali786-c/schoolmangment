@@ -10,17 +10,25 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Modules\Accounting\Http\Requests\AccountingFundCreateRequest;
 use Modules\Finance\Http\Requests\FeeSubHeadCreateRequest;
+use Modules\Finance\Services\FeeHeadService;
 use Modules\Finance\Services\FeeSubHeadService;
+use Modules\Finance\Services\WaiverService;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class FeeSubHeadController extends Controller
 {
-    public function __construct(private readonly FeeSubHeadService $feeSubHeadService) {}
+    public function __construct(
+        private readonly FeeSubHeadService $feeSubHeadService,
+        private readonly FeeHeadService $feeHeadService,
+        private readonly WaiverService $waiverService
+    ) {}
 
     public function index(): View|Factory
     {
         return view('finance::fees_page.index', [
+            'fee_heads' => $this->feeHeadService->getFeeHeads(),
             'fee_sub_heads' => $this->feeSubHeadService->getFeeSubHeads(),
+            'fee_waivers' => $this->waiverService->getWaivers(),
         ]);
     }
 

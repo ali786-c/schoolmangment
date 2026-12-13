@@ -58,8 +58,13 @@ final class RoleService implements RoleInterface
 
     public function getById(int $id): ?Role
     {
-        return $this->model::where('id', $id)
+        $role = $this->model::where('id', $id)
             ->where('institute_id', get_institute_id())
+            ->first();
+
+        // Global roles (for example the default Admin role) have no institute.
+        return $role ?? $this->model::where('id', $id)
+            ->whereNull('institute_id')
             ->first();
     }
 

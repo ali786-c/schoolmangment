@@ -109,6 +109,10 @@ class RoleController extends Controller
 
         $role = $this->service->getById($id);
 
+        if (! $role) {
+            return redirect('roles')->with('error', _lang('Role not found.'));
+        }
+
         return view('authentication::role.show', compact('role'));
     }
 

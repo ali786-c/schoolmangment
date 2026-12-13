@@ -66,7 +66,7 @@ class PvitController extends Controller
         }
         $config_val = $this->config_values;
 
-        return view('Gateways::payment.pvit', compact(['payment_data', 'config_val']));
+        return view('gateways::payment.pvit', compact(['payment_data', 'config_val']));
     }
 
     public function callBack(Request $request): Application|JsonResponse|Redirector|\Illuminate\Contracts\Foundation\Application|RedirectResponse
