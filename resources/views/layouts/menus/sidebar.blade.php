@@ -403,7 +403,7 @@
 
 @include('layouts.menus.partials.routine_module')
 
-@include('layouts.menus.partials.library_module')
+{{-- Hidden from Admin menu (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md): @include('layouts.menus.partials.library_module') --}}
 
 @include('layouts.menus.partials.exam_module')
 
@@ -618,6 +618,7 @@
     <!--end:Menu item-->
 @endif
 
+{{-- Hidden from Admin menu (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
 @if (
     $user->can('sms_notifications_templates') ||
         $user->can('sms_notifications_phone_book_category') ||
@@ -707,10 +708,10 @@
             @endif
 
             @if ($user->can('exam_module_exam_result'))
-                {{-- Exam Result SMS already exists on the Examination side (Exam Result ->
+                <!-- Exam Result SMS already exists on the Examination side (Exam Result ->
                     Send Result Notifications) but had no way to be found from the SMS
                     module (FEAT-009). Same page, same permission — just a second entry
-                    point. --}}
+                    point. -->
                 <!--begin:Menu item-->
                 <div class="menu-item">
                     <!--begin:Menu link-->
@@ -762,6 +763,7 @@
     </div>
     <!--end:Menu item-->
 @endif
+--}}
 
 @if (
     $user->can('assign_shift') ||
@@ -1141,15 +1143,15 @@
 
 @include('layouts.menus.partials.cms_module')
 
-@include('layouts.menus.partials.whatsapp_module')
+{{-- Hidden from Admin menu (code kept, do not delete): @include('layouts.menus.partials.whatsapp_module') --}}
 
-@include('layouts.menus.partials.hostel')
+{{-- Hidden from Admin menu (code kept, do not delete): @include('layouts.menus.partials.hostel') --}}
 
-@include('layouts.menus.partials.inventory')
+{{-- Hidden from Admin menu (code kept, do not delete): @include('layouts.menus.partials.inventory') --}}
 
-@include('layouts.menus.partials.transport')
+{{-- Hidden from Admin menu (code kept, do not delete): @include('layouts.menus.partials.transport') --}}
 
-@include('layouts.menus.partials.google_meet')
+{{-- Hidden from Admin menu (code kept, do not delete): @include('layouts.menus.partials.google_meet') --}}
 
 @if (
     $user->can('ai_chat_index') ||

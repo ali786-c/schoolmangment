@@ -11,8 +11,10 @@
             <option value="none" @selected($selectedChannel === 'none')>{{ _lang('Do not send') }}</option>
         @endunless
         <option value="sms" @selected($selectedChannel === 'sms')>{{ _lang('SMS') }}</option>
+        {{-- Hidden WhatsApp options (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
         <option value="whatsapp" @selected($selectedChannel === 'whatsapp')>{{ _lang('WhatsApp') }}</option>
         <option value="both" @selected($selectedChannel === 'both')>{{ _lang('SMS + WhatsApp') }}</option>
+        --}}
     </select>
     <input type="hidden" name="sms_status" value="0">
 </div>

@@ -41,11 +41,13 @@
                         <i class="fa-brands fa-youtube"></i>
                     </a>
                 @endif
+                {{-- Hidden from public theme (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                 @if (!empty($settings['whats_app_link']))
                     <a href="{{ $settings['whats_app_link'] }}" target="_blank" rel="noopener" aria-label="WhatsApp">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
                 @endif
+                --}}
                 @if (!empty($settings['linkedin_link']))
                     <a href="{{ $settings['linkedin_link'] }}" target="_blank" rel="noopener" aria-label="LinkedIn">
                         <i class="fa-brands fa-linkedin-in"></i>

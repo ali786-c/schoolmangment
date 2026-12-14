@@ -31,11 +31,13 @@
                             </a>
                         </li>
 
+                        {{-- Hidden from System Settings tabs (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                         <li class="nav-item">
                             <a class="nav-link" data-bs-toggle="tab" href="#sms">
                                 {{ _lang('SMS') }}
                             </a>
                         </li>
+                        --}}
 
                         <li class="nav-item">
                             <a class="nav-link" data-bs-toggle="tab" href="#socialMedia">
@@ -43,17 +45,21 @@
                             </a>
                         </li>
 
+                        {{-- Hidden from System Settings tabs (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                         <li class="nav-item">
                             <a class="nav-link" data-bs-toggle="tab" href="#zoom">
                                 {{ _lang('Zoom') }}
                             </a>
                         </li>
+                        --}}
 
+                        {{-- Hidden from System Settings tabs (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                         <li class="nav-item">
                             <a class="nav-link" data-bs-toggle="tab" href="#googleMeet">
                                 {{ _lang('Google Meet') }}
                             </a>
                         </li>
+                        --}}
 
                         <li class="nav-item">
                             <a class="nav-link" data-bs-toggle="tab" href="#appearance">
@@ -69,13 +75,19 @@
 
                         @include('systemconfiguration::general_settings.email')
 
+                        {{-- Hidden from System Settings tabs (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                         @include('systemconfiguration::general_settings.sms')
+                        --}}
 
                         @include('systemconfiguration::general_settings.social_media')
 
+                        {{-- Hidden from System Settings tabs (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                         @include('systemconfiguration::general_settings.zoom')
+                        --}}
 
+                        {{-- Hidden from System Settings tabs (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                         @include('systemconfiguration::general_settings.google_meet')
+                        --}}
 
                         @include('systemconfiguration::general_settings.appearance')
 

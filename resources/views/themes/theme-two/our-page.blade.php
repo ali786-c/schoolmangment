@@ -765,12 +765,14 @@
                         </a>
                     @endif
 
+                    {{-- Hidden from public theme (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                     @if (!empty($settings['whats_app_link']))
                         <a href="{{ $settings['whats_app_link'] }}" target="_blank"
                             class="primary-bg px-4 py-2 rounded-lg">
                             WhatsApp
                         </a>
                     @endif
+                    --}}
 
                 </div>
 

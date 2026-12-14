@@ -35,6 +35,7 @@
     <!--end:Menu link-->
 </div>
 
+{{-- Hidden from Student menu (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
 <div class="menu-item">
     <!--begin:Menu link-->
     <a class="menu-link {{ Request::is('student/zoom') || Request::is('student/zoom/*') ? 'active' : '' }}"
@@ -59,7 +60,9 @@
     </a>
     <!--end:Menu link-->
 </div>
+--}}
 
+{{-- Hidden from Student menu (code kept, do not delete):
 <div class="menu-item">
     <!--begin:Menu link-->
     <a class="menu-link {{ Request::is('student/google-meet') || Request::is('student/google-meet/*') ? 'active' : '' }}"
@@ -73,7 +76,9 @@
     </a>
     <!--end:Menu link-->
 </div>
+--}}
 
+{{-- Hidden from Student menu (code kept, do not delete):
 <div class="menu-item">
     <!--begin:Menu link-->
     <a class="menu-link {{ Request::is('student/hostel') || Request::is('student/hostel/*') ? 'active' : '' }}"
@@ -87,6 +92,7 @@
     </a>
     <!--end:Menu link-->
 </div>
+--}}
 
 <!--begin:Menu item-->
 <div data-kt-menu-trigger="click"
@@ -265,6 +271,7 @@
     </a>
 </div>
 
+{{-- Hidden from Student menu (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
 <div class="menu-item">
     <!--begin:Menu link-->
     <a class="menu-link {{ Request::is('student/library-history') ? 'active' : '' }}"
@@ -289,6 +296,7 @@
     </a>
     <!--end:Menu link-->
 </div>
+--}}
 
 <!--begin:Menu item-->
 <div data-kt-menu-trigger="click" class="menu-item menu-accordion">

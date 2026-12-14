@@ -122,6 +122,7 @@
 </div>
 <!--end:Menu item-->
 
+{{-- Hidden from Teacher menu (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
 <div class="menu-item">
     <!--begin:Menu link-->
     <a class="menu-link {{ Request::is('zoom') || Request::is('zoom/*') ? 'active' : '' }}"
@@ -146,7 +147,9 @@
     </a>
     <!--end:Menu link-->
 </div>
+--}}
 
+{{-- Hidden from Teacher menu (code kept, do not delete):
 <div class="menu-item">
     <!--begin:Menu link-->
     <a class="menu-link {{ Request::is('google-meet') || Request::is('google-meet/*') ? 'active' : '' }}"
@@ -160,6 +163,7 @@
     </a>
     <!--end:Menu link-->
 </div>
+--}}
 
 <div class="menu-item">
     <!--begin:Menu link-->

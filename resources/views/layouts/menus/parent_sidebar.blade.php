@@ -98,6 +98,7 @@
     </div>
 </div>
 
+{{-- Hidden from Parent menu (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
 <div class="menu-item">
     <a class="menu-link {{ request()->routeIs('parent.library') ? 'active' : '' }}"
         href="{{ route('parent.library') }}">
@@ -105,6 +106,7 @@
         <span class="menu-title">{{ _lang('Library') }}</span>
     </a>
 </div>
+--}}
 
 <div class="menu-item">
     <a class="menu-link {{ request()->routeIs('parent.behaviors') ? 'active' : '' }}"

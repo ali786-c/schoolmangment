@@ -43,12 +43,14 @@
                          </div>
                      </div>
 
+                     {{-- Hidden from Social Media settings (code kept, do not delete — see docs/HIDDEN_MENU_OPTIONS.md):
                      <div class="col-lg-6">
                          <div class="form-group">
                              <label class="control-label my-2">{{ _lang('What`s App Link') }}</label>
                              <textarea class="form-control" name="whats_app_link">{{ get_option('whats_app_link') }}</textarea>
                          </div>
                      </div>
+                     --}}
 
                      <div class="col-lg-6">
                          <div class="form-group">
