@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Student\Http\Controllers\WEB\AssignmentController;
 use Modules\Student\Http\Controllers\WEB\StudentDashboardController;
+use Modules\Student\Http\Controllers\WEB\StudentInvoiceController;
 
 Route::group(['middleware' => ['auth', 'student']], function () {
     Route::get('student/qr-attendance', [StudentDashboardController::class, 'qr_attendance']);
@@ -24,6 +25,10 @@ Route::group(['middleware' => ['auth', 'student']], function () {
     Route::get('student/payment-fee-info', [StudentDashboardController::class, 'getPaymentInfoStudent'])->name('student-payment-fee-info');
     Route::get('student/payment-details-info/{id}', [StudentDashboardController::class, 'getPaymentInfoDetails'])->name('payment-details-info');
     Route::get('student/unpaid-info', [StudentDashboardController::class, 'getUnpaidFeeInfoStudent'])->name('student-unpaid-info');
+
+    // Fee redesign: the student's own bills, with a printable invoice.
+    Route::get('student/invoices', [StudentInvoiceController::class, 'index'])->name('student-invoices');
+    Route::get('student/invoices/{id}', [StudentInvoiceController::class, 'show'])->name('student-invoice-show');
     Route::get('student/feedback', [StudentDashboardController::class, 'getStudentNotification']);
     Route::get('student/zoom', [StudentDashboardController::class, 'getStudentZoom']);
     Route::get('student/google-meet', [StudentDashboardController::class, 'getStudentGoogleMeet'])->name('student.google-meet');

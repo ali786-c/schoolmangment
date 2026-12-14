@@ -30,6 +30,8 @@ use Modules\Examination\Services\ResultCardService;
 use Modules\Examination\Services\ResultPublicationService;
 use Modules\Finance\Models\Fee;
 use Modules\Finance\Models\StudentCollectionDetailsSubHead;
+use Modules\Finance\Models\StudentInvoice;
+use Modules\Finance\Services\PortalFeePresenter;
 use Modules\Library\Models\BookIssue;
 use Modules\ParentModule\Models\ParentModel;
 use Modules\Student\Models\AssignmentSubmit;
@@ -578,53 +580,11 @@ class ParentModuleController extends Controller
         // Fetch student info
         $student = $studentSession->student;
 
-        // Total paid amount from student_collections
-        $collectionsQuery = DB::table('student_collections')
-            ->where('student_id', $studentId)
-            ->where('institute_id', get_institute_id())
-            ->where('branch_id', get_branch_id());
+        // Paid amount now comes from the invoice receipts, not student_collections.
+        $presenter = app(PortalFeePresenter::class);
 
-        if ($sessionId = get_option('academic_year')) {
-            $collectionsQuery->where('session_id', $sessionId);
-        }
-
-        $totalPaidAmount = $collectionsQuery->sum('total_paid');
-
-        // Collection history from student_collection_details
-        $collectionDetailsQuery = DB::table('student_collection_details as scd')
-            ->join('student_collections as sc', 'sc.id', '=', 'scd.student_collection_id')
-            ->leftJoin('fee_heads as fh', 'fh.id', '=', 'scd.fee_head_id')
-            ->select(
-                'sc.invoice_id',
-                'sc.invoice_date',
-                'fh.name as fee_head_name',
-                'scd.fee_and_fine_paid',
-                'scd.waiver',
-                'scd.fine_payable',
-                'scd.previous_due_paid'
-            )
-            ->where('sc.student_id', $studentId)
-            ->where('sc.institute_id', get_institute_id())
-            ->where('sc.branch_id', get_branch_id());
-
-        if ($sessionId = get_option('academic_year')) {
-            $collectionDetailsQuery->where('sc.session_id', $sessionId);
-        }
-
-        $collectionDetails = $collectionDetailsQuery
-            ->orderByDesc('sc.invoice_date')
-            ->get()
-            ->map(function ($row) {
-                return [
-                    'invoice_id' => $row->invoice_id,
-                    'invoice_date' => Carbon::parse($row->invoice_date)->format('d M, Y'),
-                    'fee_head_name' => $row->fee_head_name,
-                    'paid_amount' => number_format($row->fee_and_fine_paid, 2),
-                    'waiver' => number_format($row->waiver, 2),
-                    'fine_amount' => number_format($row->fine_payable, 2),
-                    'previous_due_paid' => number_format($row->previous_due_paid, 2),
-                ];
-            });
+        $invoices = $presenter->invoices($studentId);
+        $payments = $presenter->payments($studentId);
 
         // Response payload
         $data = [
@@ -634,8 +594,14 @@ class ParentModuleController extends Controller
                 'class_id' => $studentSession->class_id,
                 'section_id' => $studentSession->section_id,
             ],
-            'total_paid_amount' => number_format($totalPaidAmount, 2),
-            'collection_history' => $collectionDetails,
+            'total_paid_amount' => $presenter->money($presenter->totalPaid($studentId)),
+            'collection_history' => $presenter->legacyCollectionHistory($payments),
+            'invoices' => $presenter->invoicePayloads($invoices),
+            'payment_history' => $payments->map(fn ($payment) => [
+                'receipt_no' => $payment->receipt_no,
+                'payment_date' => $payment->payment_date?->toDateString(),
+                'amount' => round((float) $payment->amount, 2),
+            ])->values()->all(),
         ];
 
         return $this->responseSuccess($data, 'Student Payment Info fetched successfully.');
@@ -652,60 +618,17 @@ class ParentModuleController extends Controller
         }
 
         $student = $studentSession->student;
-        $sessionId = $studentSession->session_id;
-        $classId = $studentSession->class_id;
-        $sectionId = $studentSession->section_id;
 
-        // Fetch fee configurations for this class/section
-        $amountConfigs = Fee::with('feeHead.feeSubHeads')
-            ->where('class_id', $classId)
-            ->where('section_id', $sectionId)
-            ->get();
+        // Dues now come from the generated invoices, not fee heads + collections.
+        $presenter = app(PortalFeePresenter::class);
+        $invoices = $presenter->invoices(
+            $studentId,
+            (int) $studentSession->session_id,
+            [StudentInvoice::STATUS_UNPAID, StudentInvoice::STATUS_PARTIAL]
+        );
 
-        $feeHeadsData = [];
-        $totalDueAmount = 0;
-
-        foreach ($amountConfigs as $config) {
-            $feeHead = $config->feeHead;
-            $feeHeadId = $feeHead->id;
-            $subHeads = $feeHead->feeSubHeads;
-
-            foreach ($subHeads as $subHead) {
-                $collectionSub = StudentCollectionDetailsSubHead::where('student_id', $studentId)
-                    ->where('session_id', $sessionId)
-                    ->where('fee_head_id', $feeHeadId)
-                    ->where('sub_head_id', $subHead->id)
-                    ->first();
-
-                if (! $collectionSub || optional($collectionSub->collectionDetail)->total_paid == 0) {
-                    $payable = $this->getCollectionAmountsByFeeHeadAndSubHeads(
-                        $studentId,
-                        $feeHeadId,
-                        [$subHead->id]
-                    );
-
-                    // Initialize fee head entry if not already set
-                    if (! isset($feeHeadsData[$feeHeadId])) {
-                        $feeHeadsData[$feeHeadId] = [
-                            'fee_head_id' => $feeHeadId,
-                            'fee_head_name' => $feeHead->name,
-                            'sub_heads' => [],
-                        ];
-                    }
-
-                    $feeHeadsData[$feeHeadId]['sub_heads'][] = [
-                        'sub_head_id' => $subHead->id,
-                        'sub_head_name' => $subHead->name,
-                        'fee_and_fine_payable' => number_format($payable['fee_and_fine_payable'], 2),
-                    ];
-
-                    $totalDueAmount += $payable['fee_and_fine_payable'];
-                }
-            }
-        }
-
-        // Convert associative to indexed array
-        $feeHeadsData = array_values($feeHeadsData);
+        $feeHeadsData = $presenter->legacyFeeHeads($invoices);
+        $totalDueAmount = round($invoices->sum(fn ($invoice) => (float) $invoice->due_total), 2);
 
         // Build final student data structure
         $studentData = [
@@ -719,7 +642,8 @@ class ParentModuleController extends Controller
             'group_name' => $studentSession->group?->group_name ?? '',
             'student_category_id' => $student->student_category_id,
             'fee_heads' => $feeHeadsData,
-            'total_due_amount' => number_format($totalDueAmount, 2),
+            'invoices' => $presenter->invoicePayloads($invoices),
+            'total_due_amount' => $presenter->money($totalDueAmount),
         ];
 
         return $this->responseSuccess([

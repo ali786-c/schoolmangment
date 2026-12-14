@@ -61,7 +61,8 @@
                                     ['parent.attendance', 'fa-calendar-check', _lang('Attendance')],
                                     ['parent.class-routine', 'fa-table-cells', _lang('Class Routine')],
                                     ['parent.exam-results', 'fa-award', _lang('Exam Results')],
-                                    ['parent.fees.unpaid', 'fa-file-invoice-dollar', _lang('Unpaid Fees')],
+                                    ['parent.fees.invoices', 'fa-file-invoice-dollar', _lang('Fee Invoices')],
+                                    // HIDDEN (legacy fee page, route still works): ['parent.fees.unpaid', 'fa-file-invoice-dollar', _lang('Unpaid Fees')],
                                     ['parent.assignments', 'fa-file-pen', _lang('Assignments')],
                                     ['parent.library', 'fa-book-open-reader', _lang('Library')],
                                 ];

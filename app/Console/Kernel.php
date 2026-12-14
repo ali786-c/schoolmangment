@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Console\Commands\GenerateFeeInvoices;
 use App\Console\Commands\ProcessNotificationLogs;
 use App\Console\Commands\ProcessSmsLogs;
 use App\Console\Commands\ProcessWhatsAppLogs;
@@ -13,7 +14,7 @@ use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 class Kernel extends ConsoleKernel
 {
     /**
-     * The Artisan commands provided by your application.
+     * The Artisan commands provided by the application.
      *
      * @var array
      */
@@ -23,6 +24,7 @@ class Kernel extends ConsoleKernel
         ProcessNotificationLogs::class,
         SeedWhatsAppTemplatesCommand::class,
         ResetSystemData::class,
+        GenerateFeeInvoices::class,
     ];
 
     /**
@@ -34,6 +36,10 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('sms:process-logs')->everyMinute()->withoutOverlapping();
         $schedule->command('whatsapp:process-logs')->everyMinute()->withoutOverlapping();
+
+        // Monthly fee bills: run on the 1st of every month. Safe to run twice —
+        // a student who already has a bill for that month is skipped.
+        $schedule->command('fee:generate-invoices')->monthlyOn(1, '00:30')->withoutOverlapping();
 
         // `system:reset` runs migrate:fresh + full reseed — destroys all data.
         // Intentionally not scheduled. Run it manually (`php artisan system:reset`)

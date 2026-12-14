@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\ParentModule\Http\Controllers\WEB\ParentDashboardController;
+use Modules\ParentModule\Http\Controllers\WEB\ParentFeeInvoiceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,6 +36,8 @@ Route::middleware(['auth', 'parent'])
         Route::get('exam-results', 'examResults')->name('exam-results');
 
         // Fees.
+        Route::get('fees/invoices', [ParentFeeInvoiceController::class, 'index'])->name('fees.invoices');
+        Route::get('fees/invoices/{id}', [ParentFeeInvoiceController::class, 'show'])->name('fees.invoice');
         Route::get('fees/unpaid', 'feesUnpaid')->name('fees.unpaid');
         Route::get('fees/history', 'paymentHistory')->name('fees.history');
         Route::get('fees/attendance-fine', 'attendanceFine')->name('fees.attendance-fine');

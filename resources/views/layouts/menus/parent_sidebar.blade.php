@@ -74,6 +74,19 @@
         <span class="menu-arrow"></span>
     </span>
     <div class="menu-sub menu-sub-accordion">
+        {{-- New fee system: monthly bills with a printable invoice. --}}
+        <div class="menu-item">
+            <a class="menu-link {{ request()->routeIs('parent.fees.invoices') || request()->routeIs('parent.fees.invoice') ? 'active' : '' }}"
+                href="{{ route('parent.fees.invoices') }}">
+                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                <span class="menu-title">{{ _lang('Fee Invoices') }}</span>
+            </a>
+        </div>
+
+        {{-- HIDDEN on purpose (code kept, nothing deleted): legacy fee pages.
+             Routes still work: parent/fees/unpaid, parent/fees/history,
+             parent/fees/attendance-fine. Re-enable notes: docs/FEE_REDESIGN_HIDDEN.md
+
         <div class="menu-item">
             <a class="menu-link {{ request()->routeIs('parent.fees.unpaid') ? 'active' : '' }}"
                 href="{{ route('parent.fees.unpaid') }}">
@@ -95,6 +108,8 @@
                 <span class="menu-title">{{ _lang('Attendance Fine') }}</span>
             </a>
         </div>
+
+        --}}
     </div>
 </div>
 

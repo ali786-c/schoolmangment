@@ -4,10 +4,14 @@ use Illuminate\Support\Facades\Route;
 use Modules\Finance\Http\Controllers\WEB\AbsentFineController;
 use Modules\Finance\Http\Controllers\WEB\AmountConfigController;
 use Modules\Finance\Http\Controllers\WEB\DateConfigController;
+use Modules\Finance\Http\Controllers\WEB\FeeCollectionController;
 use Modules\Finance\Http\Controllers\WEB\FeeDateConfigController;
 use Modules\Finance\Http\Controllers\WEB\FeeHeadController;
+use Modules\Finance\Http\Controllers\WEB\FeeInvoiceController;
 use Modules\Finance\Http\Controllers\WEB\FeeManagementReportController;
+use Modules\Finance\Http\Controllers\WEB\FeeReportController;
 use Modules\Finance\Http\Controllers\WEB\FeesController;
+use Modules\Finance\Http\Controllers\WEB\FeeSetupController;
 use Modules\Finance\Http\Controllers\WEB\FeesMappingController;
 use Modules\Finance\Http\Controllers\WEB\FeeSubHeadController;
 use Modules\Finance\Http\Controllers\WEB\QuickCollectionController;
@@ -16,6 +20,46 @@ use Modules\Finance\Http\Controllers\WEB\WaiversController;
 
 // Fees Management
 Route::group(['middleware' => ['auth']], function () {
+    /*
+    |--------------------------------------------------------------------------
+    | New fee system (fee redesign)
+    |--------------------------------------------------------------------------
+    |
+    | Four screens: setup, invoices, collection, reports. The old routes below
+    | are kept exactly as they were so nothing breaks and old receipts stay
+    | reachable by URL; only the menu entries are hidden (see
+    | docs/FEE_REDESIGN_HIDDEN.md).
+    |
+    */
+    Route::get('fee-setup', [FeeSetupController::class, 'index'])->name('fee-setup.index');
+    Route::post('fee-setup/item', [FeeSetupController::class, 'storeItem'])->name('fee-setup.item.store');
+    Route::post('fee-setup/item/{id}', [FeeSetupController::class, 'updateItem'])->name('fee-setup.item.update');
+    Route::delete('fee-setup/item/{id}', [FeeSetupController::class, 'destroyItem'])->name('fee-setup.item.destroy');
+    Route::post('fee-setup/plan', [FeeSetupController::class, 'storePlan'])->name('fee-setup.plan.store');
+    Route::delete('fee-setup/plan/{id}', [FeeSetupController::class, 'destroyPlan'])->name('fee-setup.plan.destroy');
+    Route::get('fee-setup/plan/{id}/items', [FeeSetupController::class, 'planItems'])->name('fee-setup.plan-items');
+    Route::post('fee-setup/plan/{id}/items', [FeeSetupController::class, 'savePlanItems'])->name('fee-setup.plan-items.save');
+    Route::post('fee-setup/waiver', [FeeSetupController::class, 'storeWaiver'])->name('fee-setup.waiver.store');
+    Route::delete('fee-setup/waiver/{id}', [FeeSetupController::class, 'destroyWaiver'])->name('fee-setup.waiver.destroy');
+
+    Route::get('fee-invoices', [FeeInvoiceController::class, 'index'])->name('fee-invoices.index');
+    Route::post('fee-invoices/generate', [FeeInvoiceController::class, 'generate'])->name('fee-invoices.generate');
+    Route::get('fee-invoices/{id}', [FeeInvoiceController::class, 'show'])->name('fee-invoices.show');
+    Route::get('fee-invoices/{id}/print', [FeeInvoiceController::class, 'print'])->name('fee-invoices.print');
+    Route::post('fee-invoices/{id}/cancel', [FeeInvoiceController::class, 'cancel'])->name('fee-invoices.cancel');
+
+    Route::get('fee-collect', [FeeCollectionController::class, 'index'])->name('fee-collect.index');
+    Route::get('fee-collect/student/{studentId}', [FeeCollectionController::class, 'student'])->name('fee-collect.student');
+    Route::post('fee-collect', [FeeCollectionController::class, 'store'])->name('fee-collect.store');
+    Route::get('fee-collect/receipt/{paymentId}', [FeeCollectionController::class, 'receipt'])->name('fee-collect.receipt');
+
+    Route::get('fee-reports', [FeeReportController::class, 'index'])->name('fee-reports.index');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Legacy fee screens (hidden from the menu, routes unchanged)
+    |--------------------------------------------------------------------------
+    */
     Route::resource('fee-head', FeeHeadController::class);
     Route::post('fee-head-serial-update', [FeeHeadController::class, 'serialUpdate'])->name('fee-head-serial.update');
     Route::get('fee-head-delete/{id}', [FeeHeadController::class, 'feeHeadDelete'])->name('fee-head.delete');

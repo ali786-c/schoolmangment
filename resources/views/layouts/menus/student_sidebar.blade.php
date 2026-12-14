@@ -325,6 +325,23 @@
 
     <!--begin:Menu sub-->
     <div class="menu-sub menu-sub-accordion">
+        {{-- New fee system: the student's own bills with a printable invoice. --}}
+        <!--begin:Menu item-->
+        <div class="menu-item">
+            <a class="menu-link {{ Request::is('student/invoices') || Request::is('student/invoices/*') ? 'active' : '' }}"
+                href="{{ url('student/invoices') }}">
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">{{ _lang('My Fee Invoices') }}</span>
+            </a>
+        </div>
+        <!--end:Menu item-->
+
+        {{-- HIDDEN on purpose (code kept, nothing deleted): legacy unpaid/paid pages.
+             Routes still work: student/unpaid-info and student/payment-fee-info.
+             Re-enable notes: docs/FEE_REDESIGN_HIDDEN.md
+
         <!--begin:Menu item-->
         <div class="menu-item">
             <!--begin:Menu link-->
@@ -352,6 +369,8 @@
             <!--end:Menu link-->
         </div>
         <!--end:Menu item-->
+
+        --}}
     </div>
     <!--end:Menu sub-->
 </div>

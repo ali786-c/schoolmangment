@@ -28,6 +28,8 @@ use Modules\Academic\Services\StudentSessionService;
 use Modules\Academic\Services\UserService;
 use Modules\Finance\Models\Fee;
 use Modules\Finance\Models\StudentCollectionDetailsSubHead;
+use Modules\Finance\Models\StudentInvoice;
+use Modules\Finance\Services\PortalFeePresenter;
 use Modules\Library\Models\BookIssue;
 use Modules\Student\Http\Requests\ProfileUpdateRequest;
 use Modules\Teacher\Models\Behavior;
@@ -574,103 +576,65 @@ class StudentDashboardController extends Controller
         $studentId = $user->student->id;
         $student = $user->student;
 
-        // Fetch total paid amount for the current student
-        $totalPaidAmount = DB::table('student_collections')
-            ->where('student_id', $studentId)
-            ->sum('total_paid');
+        // Paid amount now comes from the invoice receipts, not student_collections.
+        $presenter = app(PortalFeePresenter::class);
+        $invoices = $presenter->invoices((int) $studentId);
+        $payments = $presenter->payments((int) $studentId);
 
         $data = [];
         $data['student'] = $student;
-        $data['total_paid_amount'] = $totalPaidAmount;
-
-        if (! $data) {
-            return $this->responseError([], _lang('Something went wrong. Payment Info not found.'));
-        }
+        $data['total_paid_amount'] = $presenter->money($presenter->totalPaid((int) $studentId));
+        $data['invoices'] = $presenter->invoicePayloads($invoices);
+        $data['payment_history'] = $payments->map(fn ($payment) => [
+            'receipt_no' => $payment->receipt_no,
+            'payment_date' => $payment->payment_date?->toDateString(),
+            'amount' => round((float) $payment->amount, 2),
+        ])->values()->all();
 
         return $this->responseSuccess($data, 'Student Payment Info fetch successfully.');
     }
 
     public function getUnpaidFeeInfoStudent(Request $request): JsonResponse
     {
-        $user = auth()->user();
-        $section = $user->student->studentSession->section_id;
-        $feeHeads = [];
+        $student = auth()->user()->student;
 
-        $students = Student::query()
-            ->select('users.*', 'student_sessions.roll', 'classes.class_name', 'sections.section_name', 'students.id as id', 'student_groups.group_name', 'students.student_category_id')
-            ->join('users', 'users.id', '=', 'students.user_id')
-            ->join('student_sessions', 'students.id', '=', 'student_sessions.student_id')
-            ->leftJoin('classes', 'classes.id', '=', 'student_sessions.class_id')
-            ->leftJoin('sections', 'sections.id', '=', 'student_sessions.section_id')
-            ->leftJoin('student_groups', 'student_sessions.group_id', '=', 'student_groups.id')
-            ->where('student_sessions.session_id', get_option('academic_year'))
-            ->where('student_sessions.institute_id', get_institute_id())
-            ->where('student_sessions.branch_id', get_branch_id())
-            ->where('users.user_type', 'Student')
-            ->where('student_sessions.section_id', $section)
-            ->orderBy('student_sessions.roll', 'ASC')
-            ->get();
-
-        $studentDatas = [];
-        foreach ($students as $s_key => $student) {
-            if ($student->id === $user->student->id) {
-                $id = $student->id;
-                $session = app(AcademicContextService::class)->studentSessionForStudent((int) $id);
-                $amountConfig = Fee::where('section_id', $session->section_id)
-                    ->where('class_id', $session->class_id)
-                    ->with('feeHead')
-                    ->get();
-
-                $total_due_amount = 0;
-                foreach ($amountConfig as $config) {
-                    $feeHeads[] = $config->feeHead;
-                    $feeHeads = array_unique($feeHeads);
-                }
-
-                // Check the fee subheads if already added and remove them from the feeHeads array.
-                foreach ($feeHeads as $key => $feeHead) {
-                    $feeSubHeads = $feeHead->feeSubHeads;
-                    $updatedFeeSubHeads = [];
-
-                    $amount = [];
-                    foreach ($feeSubHeads as $skey => $feeSubHead) {
-                        $studentCollectionDetailsSubHead = StudentCollectionDetailsSubHead::where('student_id', $id)
-                            ->where('session_id', $session->session_id)
-                            ->where('fee_head_id', $feeHead->id)
-                            ->where('sub_head_id', $feeSubHead->id)
-                            ->first();
-
-                        if (! $studentCollectionDetailsSubHead || $studentCollectionDetailsSubHead->collectionDetail->total_paid === 0) {
-                            array_push(
-                                $updatedFeeSubHeads,
-                                $feeSubHead
-                            );
-                            $payable_amount = $this->getCollectionAmountsByFeeHeadAndSubHeads(
-                                $id,
-                                $feeHead->id,
-                                (array) $feeSubHead->id
-                            );
-                            $amount[$feeSubHead->id] = $payable_amount;
-                            $total_due_amount += $payable_amount['fee_and_fine_payable'];
-                        }
-                    }
-
-                    $feeHeads[$key]->feeSubHeads = $updatedFeeSubHeads;
-                    $feeHeads[$key]->amount = $amount;
-                }
-                $studentDatas[$s_key] = $student;
-                $studentDatas[$s_key]['feeHeads'] = $feeHeads;
-                $studentDatas[$s_key]['total_due_amount'] = $total_due_amount;
-            }
+        if (! $student) {
+            return $this->responseError([], _lang('Something went wrong. Student not found.'), 404);
         }
 
-        $data = [];
-        $data['feeHeads'] = $feeHeads;
-        $data['student_Data'] = $studentDatas;
+        // Dues now come from the generated invoices, not fee heads + collections.
+        $presenter = app(PortalFeePresenter::class);
+        $invoices = $presenter->invoices(
+            (int) $student->id,
+            null,
+            [StudentInvoice::STATUS_UNPAID, StudentInvoice::STATUS_PARTIAL]
+        );
 
-        if (! $data) {
-            return $this->responseError([], _lang('Something went wrong. Unpaid Info not found.'));
-        }
+        $feeHeads = $presenter->legacyFeeHeads($invoices);
+        $totalDue = round($invoices->sum(fn ($invoice) => (float) $invoice->due_total), 2);
+
+        $studentSession = app(AcademicContextService::class)->studentSessionForStudent((int) $student->id);
+
+        $studentData = [
+            'id' => (int) $student->id,
+            'first_name' => $student->first_name,
+            'last_name' => $student->last_name,
+            'roll' => $studentSession?->roll,
+            'class_id' => $studentSession?->class_id,
+            'section_id' => $studentSession?->section_id,
+            'class_name' => $studentSession ? ClassModel::where('id', $studentSession->class_id)->value('class_name') : null,
+            'section_name' => $studentSession ? Section::where('id', $studentSession->section_id)->value('section_name') : null,
+            'feeHeads' => $feeHeads,
+            'invoices' => $presenter->invoicePayloads($invoices),
+            'total_due_amount' => $presenter->money($totalDue),
+        ];
+
+        $data = [
+            'feeHeads' => $feeHeads,
+            'student_Data' => [$studentData],
+            'invoices' => $studentData['invoices'],
+            'total_due_amount' => $studentData['total_due_amount'],
+        ];
 
         return $this->responseSuccess($data, 'Student Unpaid Info fetch successfully.');
     }
