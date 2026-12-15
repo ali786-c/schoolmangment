@@ -1,6 +1,10 @@
 # Hidden Menu Options — Complete Guide to Re-enable
 
-Last updated: 14 December 2026
+> **ZedgeHost School ERP** · Developed by **ZedgeHost**
+> This guide is maintained by ZedgeHost. If you hide or restore an option,
+> update this file in the same commit.
+
+Last updated: 15 December 2026
 
 ## Rule used everywhere
 

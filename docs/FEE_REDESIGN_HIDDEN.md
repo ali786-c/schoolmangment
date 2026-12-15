@@ -1,9 +1,13 @@
 # Fee redesign — what was hidden, and how to bring it back
 
+> **ZedgeHost School ERP** · Developed by **ZedgeHost**
+> This guide is maintained by ZedgeHost. If you change a hidden entry,
+> update this file in the same commit.
+
 This file explains the new fee system and lists **every menu entry that was
 hidden**. Nothing was deleted. All old routes still work if you type the URL.
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ---
 

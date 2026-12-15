@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mighty School – User Guide</title>
+<title>ZedgeHost School ERP – User Guide</title>
 <style>
   :root{
     --navy:#0f2744;
@@ -238,8 +238,8 @@
   <aside class="sidebar">
     <div class="brand">
       <span class="badge">User Guide</span>
-      <h1>Mighty School</h1>
-      <p>School Management System<br>Version 2.4</p>
+      <h1>ZedgeHost</h1>
+      <p>School ERP · User Guide<br>Version 2.4</p>
     </div>
     <nav>
       <div class="group">Start here</div>
@@ -295,12 +295,13 @@
     <div class="content">
 
       <header class="cover">
-        <div class="kicker">School Management System</div>
-        <h1>Mighty School User Guide</h1>
+        <div class="kicker">ZedgeHost · School Management System</div>
+        <h1>ZedgeHost School ERP User Guide</h1>
         <p>A complete step-by-step guide for the school office, principal, accountant, teachers, students, and parents.</p>
         <p>Every task is written in order. Follow the steps from top to bottom.</p>
         <div class="meta">
           <span><strong>For:</strong> School office and all users</span>
+          <span><strong>Developer:</strong> ZedgeHost</span>
           <span><strong>Version:</strong> 2.4</span>
           <span><strong>Last updated:</strong> December 2026</span>
         </div>
@@ -310,6 +311,8 @@
       <section class="doc" id="about">
         <h2>About this guide</h2>
         <p class="lead">This guide shows how to use the school system from the first login to the daily work.</p>
+
+        <p>This school system is developed by <strong>ZedgeHost</strong>. This guide is published by ZedgeHost.</p>
 
         <h3>What the system does</h3>
         <div class="cards">
@@ -422,7 +425,7 @@
               <tr><td><strong>Student Attendance</strong></td><td>Student Attendance, Exam Attendance, Exam Schedule, Attendance Report, Absent Fine.</td></tr>
               <tr><td><strong>QR Code Attendance</strong></td><td>QR Attendance (scanner page).</td></tr>
               <tr><td><strong>Academic Configuration</strong></td><td>Academic Session, Shift, Class, Sections, Groups, Periods, Subjects, Subject Config, Optional Subject Configs, Student Optional Subjects, Exam, Student Categories, Departments, Picklist, Principal Signature.</td></tr>
-              <tr><td><strong>Fees Management</strong></td><td>Fees StartUp, Fees Mapping, Amount Config, Date Config, Fine Waiver, Waiver, Waiver Config, Smart Collection, Paid Info, Unpaid Info.</td></tr>
+              <tr><td><strong>Fees Management</strong></td><td>Fee Setup, Fee Invoices, Collect Payment, Fee Reports. (Old entries such as Fees StartUp and Smart Collection are hidden; their pages still open by URL.)</td></tr>
               <tr><td><strong>Accounts Management</strong></td><td>Ledger, Fund, Category, Group, Payment, Receipt, Contra, Journal, Fund Transfer, Chart Of Accounts, and all accounting reports.</td></tr>
               <tr><td><strong>Payroll Management</strong></td><td>Payroll Start Up, Payroll Mapping, Payroll Assign, Salary Slip, Salary, Due, Advance, Return Advance Payment, Salary Statement, Payment Info.</td></tr>
               <tr><td><strong>Routine Management</strong></td><td>Syllabus, Assignments, Class Routine, Exam Routine, Admit &amp; Seat Plan.</td></tr>
@@ -464,7 +467,7 @@
               <tr><td>3</td><td>Create shift, class, sections, groups, periods</td><td>Academic Configuration → Shift / Class / Sections / Groups / Periods</td><td>Class structure ready</td></tr>
               <tr><td>4</td><td>Create subjects and subject config</td><td>Academic Configuration → Subjects → Subject Config</td><td>Subject list for each class</td></tr>
               <tr><td>5</td><td>Add teachers and staff</td><td>Staffs Information → Teachers List / Staffs List</td><td>Teacher accounts ready</td></tr>
-              <tr><td>6</td><td>Create fee heads and amounts</td><td>Fees Management → Fees StartUp → Amount Config / Date Config</td><td>Fee plan for each class</td></tr>
+              <tr><td>6</td><td>Create fee items and class amounts</td><td>Fees Management → Fee Setup → Fee Items / Class Plans</td><td>Fee plan for each class</td></tr>
               <tr><td>7</td><td>Assign teachers to classes and subjects</td><td>Administrator → Assign Class / Assign Subject</td><td>Teachers see their classes</td></tr>
               <tr><td>8</td><td>Add students</td><td>Students Information → Students List</td><td>Student records and logins</td></tr>
               <tr><td>9</td><td>Create exam and mark config</td><td>Exam Module → Exam StartUp → Mark Config</td><td>Marks entry ready</td></tr>
@@ -497,7 +500,7 @@
         <ol class="steps">
           <li><strong>Open the dashboard</strong><span class="path">Dashboard</span></li>
           <li><strong>Check today's attendance</strong>If a class shows low attendance, ask the class teacher to submit it.</li>
-          <li><strong>Check unpaid fees</strong>Open <span class="path">Fees Management → Unpaid Info</span> and note the defaulters.</li>
+          <li><strong>Check unpaid fees</strong>Open <span class="path">Fees Management → Fee Invoices</span> or <span class="path">Fee Reports</span> and note the defaulters.</li>
           <li><strong>Check new messages</strong>Open <span class="path">Administrator → Contact Message</span> for website enquiries.</li>
           <li><strong>Check notices</strong>Make sure the latest notice is correct and visible.</li>
         </ol>
@@ -864,26 +867,18 @@
 
         <h3>10.5 Collect a fee (daily work)</h3>
         <ol class="steps">
-          <li><strong>Open Smart Collection</strong><span class="path">Fees Management → Smart Collection</span></li>
-          <li><strong>Find the student</strong>Search by name, admission number, or roll number.</li>
-          <li><strong>Select the invoice</strong>The unpaid fee heads appear with the amount.</li>
-          <li><strong>Enter the payment</strong>Type the paid amount, select the payment method, and add a reference number if paid by bank.</li>
-          <li><strong>Add a discount if allowed</strong>Enter the waiver amount and the reason.</li>
-          <li><strong>Save and print</strong>Click <em>Collect</em> or <em>Pay</em>, then print the receipt.</li>
+          <li><strong>Open Collect Payment</strong><span class="path">Fees Management → Collect Payment</span></li>
+          <li><strong>Find the student</strong>Pick class and section, then open the student.</li>
+          <li><strong>Select the bills</strong>The unpaid invoices appear. Tick the bills the parent is paying now.</li>
+          <li><strong>Enter the payment</strong>Type the paid amount. The system writes which bill gets how much.</li>
+          <li><strong>Save</strong>Click <em>Save</em>. The receipt is ready to print.</li>
           <li><strong>Give the receipt</strong>The parent gets the printed receipt. The student's due amount updates at once.</li>
         </ol>
 
         <h3>10.6 Paid and unpaid lists</h3>
         <ul>
-          <li><span class="path">Fees Management → Paid Info</span>: who paid, how much, and when.</li>
-          <li><span class="path">Fees Management → Unpaid Info</span>: who has not paid. Use this list for reminders.</li>
-        </ul>
-
-        <h3>10.7 Waivers and fines</h3>
-        <ul>
-          <li><strong>Waiver Config</strong>: set discount rules, for example 10% for a second child.</li>
-          <li><strong>Waiver</strong>: apply a discount to one student.</li>
-          <li><strong>Fine Waiver</strong>: remove a late fine with a reason.</li>
+          <li><span class="path">Fees Management → Fee Reports</span>: total due, month-wise billing, and month-wise collection.</li>
+          <li><span class="path">Fees Management → Fee Invoices</span>: filter by class, month, and status to find who has not paid.</li>
         </ul>
         <div class="box warn">
           <span class="t">Money rules</span>
@@ -1335,6 +1330,17 @@
 
         <h3>19.3 Modules</h3>
         <p><span class="path">System → Modules</span> shows the installed modules. Turn a module on or off here. Turn off a module only when the school does not use it.</p>
+
+        <h3>19.4 Install on a fresh server (browser installer)</h3>
+        <p class="muted">For the person who sets up a new server. Open <span class="path">https://yourschool.com/install</span>. There is no purchase-code step in this build.</p>
+        <ol class="steps">
+          <li><strong>Welcome</strong>Press <em>Start</em> / <em>Next</em>.</li>
+          <li><strong>Requirements</strong>The system checks the PHP version and the needed PHP extensions. Fix any red item, then continue.</li>
+          <li><strong>Permissions</strong>The system checks that the storage folder, the cache folder, and the .env file can be written. Fix any red item on the server, then continue.</li>
+          <li><strong>Database</strong>Enter the database host, name, user, and password given by your hosting company. Press <em>Test / Save</em>.</li>
+          <li><strong>Install</strong>Press <em>Install</em> and wait. The system writes the .env file, makes the app key, imports the database, and links public files. Do not close the browser.</li>
+          <li><strong>Complete</strong>Log in with the admin email and password. Change the admin password the same day (section 5).</li>
+        </ol>
       </section>
 
       <!-- ============ AI ============ -->
@@ -1424,10 +1430,9 @@
 
         <h3>22.4 Fees and fines</h3>
         <ul>
-          <li><strong>My Invoice</strong>: all invoices for the session.</li>
-          <li><strong>Unpaid Invoice</strong>: amount you still have to pay.</li>
-          <li><strong>Paid Invoice</strong>: payment history and receipts.</li>
-          <li><strong>My Fine</strong>: attendance, quiz, and lab fines.</li>
+          <li><strong>My Fee Invoices</strong>: every bill for the session, with month, due date, total, paid, due, and status. Press <em>View</em> for the full invoice.</li>
+          <li><strong>Print / Save PDF</strong>: on the invoice page.</li>
+          <li><strong>My Fine</strong>: attendance, quiz, and lab fines, if the school uses them.</li>
         </ul>
 
         <h3>22.5 Exam and library</h3>
@@ -1471,10 +1476,10 @@
         <h3>23.3 Pay fees</h3>
         <ol class="steps">
           <li><strong>Open Fees</strong>See the total due for the session.</li>
-          <li><strong>Open Unpaid Invoice</strong>Check each fee head and the due date.</li>
+          <li><strong>Open Fees → Fee Invoices</strong>Check each bill and the due date for the selected child.</li>
           <li><strong>Pay online</strong>Click <em>Pay</em> and follow the payment page, if online payment is on.</li>
           <li><strong>Or pay at the office</strong>Get a printed receipt from the accountant.</li>
-          <li><strong>Check Payment History</strong>Make sure the payment appears. If not, show your receipt to the office.</li>
+          <li><strong>Check the invoice</strong>Make sure the bill shows <em>Paid</em>. If not, show your receipt to the office.</li>
         </ol>
         <div class="box note">
           <span class="t">Keep the receipt</span>
@@ -1488,23 +1493,22 @@
         <p class="lead">This is the full money flow, from setup to report. Use it at the start of every session.</p>
 
         <div class="flow">
-          <div class="node"><b>ONCE</b>Fee heads</div><span class="arrow">→</span>
-          <div class="node"><b>ONCE</b>Mapping</div><span class="arrow">→</span>
-          <div class="node"><b>ONCE</b>Amounts</div><span class="arrow">→</span>
-          <div class="node"><b>MONTHLY</b>Invoices</div><span class="arrow">→</span>
-          <div class="node"><b>DAILY</b>Collection</div><span class="arrow">→</span>
-          <div class="node"><b>MONTHLY</b>Reports</div>
+          <div class="node"><b>ONCE</b>Fee Setup</div><span class="arrow">→</span>
+          <div class="node"><b>ONCE</b>Class amounts</div><span class="arrow">→</span>
+          <div class="node"><b>MONTHLY</b>Generate invoices</div><span class="arrow">→</span>
+          <div class="node"><b>DAILY</b>Collect Payment</div><span class="arrow">→</span>
+          <div class="node"><b>MONTHLY</b>Fee Reports</div>
         </div>
 
         <ol class="steps">
-          <li><strong>Set the fee heads</strong>Fees StartUp: list every fee the school collects.</li>
-          <li><strong>Map to classes</strong>Fees Mapping: tick the heads for each class.</li>
-          <li><strong>Set the amount</strong>Amount Config: the amount for each class.</li>
-          <li><strong>Set the dates</strong>Date Config: due date and fine rule.</li>
-          <li><strong>Check one invoice</strong>Open a student profile and confirm the total.</li>
-          <li><strong>Collect at the counter</strong>Smart Collection: search, select, enter the amount, save, and print.</li>
-          <li><strong>Check the books</strong>Paid Info and the accounts ledger on the same day.</li>
-          <li><strong>Follow the defaulters</strong>Unpaid Info: call the parents before the fine date.</li>
+          <li><strong>Make the fee items</strong>Fee Setup → Fee Items: name, Monthly or One time, amount, due day, and fine.</li>
+          <li><strong>Set class amounts</strong>Fee Setup → Class Plans: press <em>Set amounts</em> and fill each class amount.</li>
+          <li><strong>Give waivers if needed</strong>Fee Setup → Student Waivers: per student, amount or percent.</li>
+          <li><strong>Generate the bills</strong>Fee Invoices → pick month and class → <em>Generate now</em>. (With server cron, bills are made on the 1st of the month.)</li>
+          <li><strong>Check one invoice</strong>Open a student bill and confirm the total.</li>
+          <li><strong>Collect at the counter</strong>Collect Payment: search the student, tick bills, enter the amount, save, and print the receipt.</li>
+          <li><strong>Check the books</strong>Fee Reports and the accounts ledger on the same day.</li>
+          <li><strong>Follow the defaulters</strong>Fee Invoices / Fee Reports: call the parents before the fine date.</li>
           <li><strong>Close the month</strong>Compare the collected total with the bank and cash.</li>
         </ol>
 
@@ -1545,11 +1549,11 @@
         <ol class="steps">
           <li><strong>Take a full backup</strong>Save it in two places. Name it with the old session year.</li>
           <li><strong>Finish the final result</strong>Grand Final Result and the final result cards.</li>
-          <li><strong>Collect the last dues</strong>Unpaid Info: clear or note the pending fees.</li>
+          <li><strong>Collect the last dues</strong>Fee Invoices / Fee Reports: clear or note the pending fees.</li>
           <li><strong>Close the accounts</strong>Print the final balance sheet and income statement.</li>
           <li><strong>Create the new session</strong>Academic Session: new name, dates, and active switch.</li>
           <li><strong>Promote the students</strong>Student Migration: old session to new session, with the new class.</li>
-          <li><strong>Update the fees</strong>Amount Config: new amounts for the new session.</li>
+          <li><strong>Update the fees</strong>Fee Setup: new items and class amounts for the new session.</li>
           <li><strong>Update the routine</strong>Class Routine and Exam Routine for the new session.</li>
           <li><strong>Add new admissions</strong>Admission Forms and Students List.</li>
           <li><strong>Check the panels</strong>Log in as one student, one teacher, and one parent. Confirm the new session data.</li>
@@ -1573,7 +1577,7 @@
               <tr><td><strong>Page is blank or slow</strong></td><td>Reload with Ctrl + F5. Clear the browser cache. Try a second browser.</td></tr>
               <tr><td><strong>Class or section is missing</strong></td><td>Check the active session first. Then check Sections under Academic Configuration.</td></tr>
               <tr><td><strong>Student is not in the list</strong></td><td>Check the class filter and the session. Empty filters show all students.</td></tr>
-              <tr><td><strong>Fee total is wrong</strong></td><td>Check Amount Config and Waiver. Then check the student's class and category.</td></tr>
+              <tr><td><strong>Fee total is wrong</strong></td><td>Check Fee Setup → Class Plans amounts and Student Waivers. Then check the student's class and category.</td></tr>
               <tr><td><strong>Receipt does not print</strong></td><td>Allow pop-ups for the site. Use a PDF download if the printer fails.</td></tr>
               <tr><td><strong>Teacher cannot enter marks</strong></td><td>Assign the subject to the teacher. See section 8.4.</td></tr>
               <tr><td><strong>Result shows a wrong grade</strong></td><td>Check Mark Config grade ranges and the total marks. Fix the config, then save the marks again.</td></tr>
@@ -1621,8 +1625,8 @@
             <tbody>
               <tr><td>Add a student</td><td>Students Information → Students List</td></tr>
               <tr><td>Mark today's attendance</td><td>Student Attendance → Student Attendance</td></tr>
-              <tr><td>Collect a fee</td><td>Fees Management → Smart Collection</td></tr>
-              <tr><td>See who has not paid</td><td>Fees Management → Unpaid Info</td></tr>
+              <tr><td>Collect a fee</td><td>Fees Management → Collect Payment</td></tr>
+              <tr><td>See who has not paid</td><td>Fees Management → Fee Invoices</td></tr>
               <tr><td>Enter exam marks</td><td>Exam Module → Mark Input</td></tr>
               <tr><td>Publish a result</td><td>Exam Module → Exam Result</td></tr>
               <tr><td>Print a certificate</td><td>Layout &amp; Certificates → [type]</td></tr>
@@ -1686,8 +1690,8 @@
       </section>
 
       <footer class="docfoot">
-        <p><strong>Mighty School – User Guide</strong> · Version 2.4 · December 2026</p>
-        <p>Prepared for school office use. Menu names match the system menus. Button names may differ slightly.</p>
+        <p><strong>ZedgeHost School ERP – User Guide</strong> · Version 2.4 · December 2026</p>
+        <p>Developed and published by <strong>ZedgeHost</strong>. Prepared for school office use. Menu names match the system menus. Button names may differ slightly.</p>
       </footer>
 
     </div>
