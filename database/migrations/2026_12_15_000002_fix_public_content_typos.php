@@ -19,7 +19,7 @@ return new class extends Migration
 
         if (Schema::hasTable('settings')) {
             DB::table('settings')
-                ->where('key', 'copyright_text')
+                ->where('name', 'copyright_text')
                 ->where('value', 'like', '%All Rights Reserved by%')
                 ->update(['value' => '&copy; ' . date('Y') . ' Al Islam Educational Complex. All rights reserved.']);
         }
