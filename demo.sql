@@ -7634,8 +7634,8 @@ CREATE TABLE `why_choose_us` (
 --
 
 INSERT INTO `why_choose_us` (`id`, `institute_id`, `branch_id`, `title`, `description`, `icon`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(1, 1, 1, 'Personalized Education', 'We tailor the learning experience to suit each student`s strengths and needs.', NULL, '2026-07-16 11:33:57', '2026-07-16 11:33:57', NULL),
-(2, 1, 1, 'Experienced Faculty', 'Our team of highly qualified teachers is dedicated to nurturing your child`s potential .', NULL, '2026-07-16 11:33:57', '2026-07-16 11:33:57', NULL),
+(1, 1, 1, 'Personalized Education', 'We tailor the learning experience to suit each student's strengths and needs.', NULL, '2026-07-16 11:33:57', '2026-07-16 11:33:57', NULL),
+(2, 1, 1, 'Experienced Faculty', 'Our team of highly qualified teachers is dedicated to nurturing your child's potential.', NULL, '2026-07-16 11:33:57', '2026-07-16 11:33:57', NULL),
 (3, 1, 1, 'State-of-the-Art Facilities', 'From smart classrooms to recreational areas, we offer the best resources for students to thrive.', NULL, '2026-07-16 11:33:57', '2026-07-16 11:33:57', NULL),
 (4, 1, 1, 'Holistic Development', 'Beyond academics, we focus on sports, arts, and personal growth to prepare students for the future.', NULL, '2026-07-16 11:33:57', '2026-07-16 11:33:57', NULL);
 
