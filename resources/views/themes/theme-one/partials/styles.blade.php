@@ -4,9 +4,10 @@
     Tailwind is intentionally not loaded here — the public theme ships its own
     self-contained stylesheet (public/assets/theme/site.css).
 --}}
-@include('partials.local-assets.head', ['font' => 'poppins', 'skipTailwind' => true])
+@include('partials.local-assets.head', ['font' => 'inter', 'skipTailwind' => true])
 
 <link rel="stylesheet" href="{{ asset('assets/theme/site.css') }}?v={{ @filemtime(public_path('assets/theme/site.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/theme/site-v2.css') }}?v={{ @filemtime(public_path('assets/theme/site-v2.css')) }}">
 
 @if ($hasLogo ?? false)
     <link rel="icon" type="image/png"
@@ -18,11 +19,11 @@
 <style>
     /* Serif display fallback: only used if a local serif font is present. */
     :root {
-        --brand-navy: #0b2138;
-        --brand-gold: #c9a227;
+        --brand-navy: #123524;
+        --brand-gold: #a9822f;
     }
 
     body {
-        font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
 </style>
