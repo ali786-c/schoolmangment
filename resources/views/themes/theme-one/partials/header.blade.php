@@ -76,8 +76,6 @@
         <nav class="site-nav" aria-label="Primary">
             <a href="{{ url('/') }}"
                 class="site-nav__link {{ request()->is('/') ? 'is-active' : '' }}">Home</a>
-            <a href="{{ url('/') }}#about" class="site-nav__link">About</a>
-            <a href="{{ url('/') }}#academics" class="site-nav__link">Academics</a>
 
             @if ($navPages->count())
                 <div class="has-dropdown">
@@ -93,13 +91,7 @@
             @endif
 
             <a href="{{ url('/') }}#events" class="site-nav__link">Events</a>
-            <a href="{{ route('academic-images') }}"
-                class="site-nav__link {{ request()->routeIs('academic-images') ? 'is-active' : '' }}">Gallery</a>
 
-            @if ($resultEnabled)
-                <a href="{{ route('result-page') }}"
-                    class="site-nav__link {{ request()->routeIs('result-page') ? 'is-active' : '' }}">Results</a>
-            @endif
 
             <a href="{{ route('contact') }}"
                 class="site-nav__link {{ request()->routeIs('contact') ? 'is-active' : '' }}">Contact</a>
@@ -143,22 +135,13 @@
     </div>
 
     <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'is-active' : '' }}">Home <i class="fa-solid fa-chevron-right"></i></a>
-    <a href="{{ url('/') }}#about">About Us <i class="fa-solid fa-chevron-right"></i></a>
-    <a href="{{ url('/') }}#academics">Academics <i class="fa-solid fa-chevron-right"></i></a>
-    <a href="{{ url('/') }}#faculty">Our Faculty <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ url('/') }}#events">Events <i class="fa-solid fa-chevron-right"></i></a>
-    <a href="{{ route('academic-images') }}" class="{{ request()->routeIs('academic-images') ? 'is-active' : '' }}">Gallery <i class="fa-solid fa-chevron-right"></i></a>
 
-    @if ($admissionEnabled)
-        <a href="{{ route('admission-form-page') }}">Admission <i class="fa-solid fa-chevron-right"></i></a>
-    @endif
 
-    @if ($resultEnabled)
-        <a href="{{ route('result-page') }}" class="{{ request()->routeIs('result-page') ? 'is-active' : '' }}">Exam Result <i class="fa-solid fa-chevron-right"></i></a>
-    @endif
 
     <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'is-active' : '' }}">Contact <i class="fa-solid fa-chevron-right"></i></a>
 
+    <span class="drawer__sub" style="font-weight:700;">School</span>
     @foreach ($navPages as $navPage)
         <a href="{{ route('website.page', $navPage->slug) }}" class="drawer__sub">{{ $navPage->title }}</a>
     @endforeach
