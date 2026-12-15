@@ -61,7 +61,6 @@ class InstallationState
         'start',
         'requirements',
         'permissions',
-        'license',
         'database',
         'installation',
     ];

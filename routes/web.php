@@ -15,14 +15,11 @@ Route::prefix('install')->middleware('checkInstallationStatus')->group(function 
     Route::get('requirements', [InstallController::class, 'requirements'])->name('install.requirements');
     // 3️⃣ Permissions Check
     Route::get('permissions', [InstallController::class, 'permissions'])->name('install.permissions');
-    // 4️⃣ Purchase Key / Envato Validation
-    Route::get('step-4', [InstallController::class, 'keyWorld'])->name('install.purchase_key');
-    Route::post('validate', [InstallController::class, 'validateInput'])->name('install.validate');
-    // 5️⃣ Database Setup
+    // 4️⃣ Database Setup
     Route::get('database', [InstallController::class, 'showDatabaseForm'])->name('install.database');
     Route::post('check-database', [InstallController::class, 'checkDatabase'])->name('install.check_database');
     Route::post('database/save', [InstallController::class, 'saveDatabase'])->name('install.database.save');
-    // 6️⃣ Installation / Migration & Seed
+    // 5️⃣ Installation / Migration & Seed
     Route::any('installation', [InstallController::class, 'installation'])->name('install.installation');
 });
 

@@ -112,7 +112,8 @@ class NoticeController extends Controller
         }
         $userNotice->delete();
 
-        foreach ($request->user_type as $user_type) {
+        $userTypes = is_string($request->user_type) ? json_decode($request->user_type, true) : $request->user_type;
+        foreach (is_array($userTypes) ? $userTypes : [] as $user_type) {
             $userNotice = new UserNotice;
             $userNotice->institute_id = get_institute_id();
             $userNotice->branch_id = get_branch_id();

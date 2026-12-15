@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Services\Installer\PurchaseKeyState;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -71,16 +70,10 @@ class SystemStatusService
         }
     }
 
-    public function purchaseKeyValid(): bool
-    {
-        return PurchaseKeyState::isValid();
-    }
-
     public function needsAttention(): bool
     {
         return $this->updateAvailable()
             || $this->hasPendingMigrations()
-            || ! $this->storageLinked()
-            || ! $this->purchaseKeyValid();
+            || ! $this->storageLinked();
     }
 }

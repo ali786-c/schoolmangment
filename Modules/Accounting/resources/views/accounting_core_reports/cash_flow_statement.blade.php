@@ -15,7 +15,7 @@
                                         <label class="control-label">{{ _lang('Year') }}</label>
                                         <select name="year" id="year" class="form-control select2">
                                             @for ($i = 2023; $i < 2030; $i++)
-                                                <option value="{{ $i }}">{{ $i }}</option>
+                                                <option value="{{ $i }}" {{ (int) request('year', now()->year) === $i ? 'selected' : '' }}>{{ $i }}</option>
                                             @endfor
                                         </select>
                                     </div>

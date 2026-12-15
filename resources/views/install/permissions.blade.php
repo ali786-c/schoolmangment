@@ -33,7 +33,7 @@
 
         <div class="flex items-center justify-end gap-3">
             @if ($next)
-                <a href="{{ route('install.purchase_key') }}"
+                <a href="{{ route('install.database') }}"
                     class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 transition-colors text-white text-sm font-semibold px-5 py-2.5 shadow-sm">
                     {{ _lang('install_next') }}
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">

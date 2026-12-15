@@ -3,7 +3,6 @@
         'start' => _lang('Welcome'),
         'requirements' => _lang('Requirements'),
         'permissions' => _lang('Permissions'),
-        'license' => _lang('Purchase Key'),
         'database' => _lang('Database'),
         'installation' => _lang('Install'),
         'complete' => _lang('Complete'),

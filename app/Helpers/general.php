@@ -2,7 +2,6 @@
 
 use App\Enums\VoucherType;
 use App\Services\DemoModeService;
-use App\Services\Installer\PurchaseKeyState;
 use App\Services\SmsService;
 use Carbon\Carbon;
 use Illuminate\Http\UploadedFile;
@@ -31,24 +30,6 @@ if (! function_exists('is_demo_mode')) {
             return app(DemoModeService::class)->enabled();
         } catch (Throwable) {
             return (bool) config('system.demo.enabled', config('app.demo_mode', false));
-        }
-    }
-}
-
-if (! function_exists('purchase_code_is_valid')) {
-    /**
-     * Whether this installation has a validated purchase key on record.
-     * Safe to call from middleware, services, controllers or jobs — never
-     * throws, never exposes the key itself. Protected functionality (the
-     * manual upgrade flow, update installs, etc.) should gate on this
-     * instead of re-checking storage/app/purchase_key.json directly.
-     */
-    function purchase_code_is_valid(): bool
-    {
-        try {
-            return PurchaseKeyState::isValid();
-        } catch (Throwable) {
-            return false;
         }
     }
 }

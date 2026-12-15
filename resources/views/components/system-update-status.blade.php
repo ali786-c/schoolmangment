@@ -14,8 +14,7 @@
         $updateAvailable = $status->updateAvailable();
         $migrationsPending = $status->hasPendingMigrations();
         $storageLinked = $status->storageLinked();
-        $licenseValid = $status->purchaseKeyValid();
-        $needsAttention = $updateAvailable || $migrationsPending || ! $storageLinked || ! $licenseValid;
+        $needsAttention = $updateAvailable || $migrationsPending || ! $storageLinked;
         $canManage = $needsAttention;
     }
 @endphp
@@ -63,10 +62,6 @@
                 {{ $storageLinked ? _lang('Storage linked') : _lang('Storage link missing') }}
             </li>
 
-            <li class="{{ $licenseValid ? 'sus-item--ok' : 'sus-item--warn' }}">
-                <i class="fa {{ $licenseValid ? 'fa-check' : 'fa-key' }}"></i>
-                {{ $licenseValid ? _lang('License valid') : _lang('Purchase key not validated') }}
-            </li>
         </ul>
 
         @if ($needsAttention)

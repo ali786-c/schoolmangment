@@ -8,12 +8,10 @@ use App\Services\Installer\EnvFileWriter;
 use App\Services\Installer\InstallationState;
 use App\Services\Installer\RequirementsChecker;
 use Exception;
-use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -66,23 +64,11 @@ class InstallController extends Controller
         return view('install.permissions', compact('permissions', 'next'));
     }
 
-    // 4️⃣ Purchase Key Step
-    public function keyWorld()
-    {
-        if (! InstallationState::canAccess('license')) {
-            return redirect()->route('install.permissions');
-        }
-
-        $next = InstallationState::hasCompleted('license');
-
-        return view('install.codeniche_file', compact('next'));
-    }
-
     // 5️⃣ Show Database Form
     public function showDatabaseForm()
     {
         if (! InstallationState::canAccess('database')) {
-            return redirect()->route('install.purchase_key');
+            return redirect()->route('install.permissions');
         }
 
         return view('install.database');
@@ -353,71 +339,6 @@ class InstallController extends Controller
         return view('install.complete');
     }
 
-    // 10️⃣ Purchase Key Validation
-    public function validateInput(Request $request)
-    {
-        if (! InstallationState::canAccess('license')) {
-            return response()->json(['status' => 'error', 'message' => 'Please complete the earlier steps first.'], 403);
-        }
-
-        $validator = Validator::make($request->all(), [
-            'purchase_key' => 'required|string|size:36',
-            'username' => 'required|string|max:255',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json(['status' => 'error', 'errors' => $validator->errors()]);
-        }
-
-        try {
-            $domainCheckUrl = config('install.codeniche.domain_register_check');
-
-            $response = Http::timeout(10)
-                ->connectTimeout(5)
-                ->retry(2, 500)
-                ->post($domainCheckUrl, [
-                    'purchase_key' => $request->purchase_key,
-                    'domain' => $request->getHost(),
-                    'username' => $request->username,
-                ]);
-
-            if ($response->successful()) {
-                $data = $response->json();
-                if (! is_array($data)) {
-                    throw new Exception('Malformed response from license server.');
-                }
-
-                $configPath = storage_path('app/purchase_key.json');
-                File::ensureDirectoryExists(dirname($configPath));
-                File::put($configPath, json_encode([
-                    'purchase_key' => $request->purchase_key,
-                    'username' => $request->username,
-                    'validated_at' => now()->toDateTimeString(),
-                    'domain' => $request->getHost(),
-                ], JSON_PRETTY_PRINT));
-
-                InstallationState::markStepComplete('license');
-
-                return response()->json(['status' => 'success', 'message' => $data['message'] ?? 'Domain validated']);
-            }
-
-            $body = $response->json();
-
-            return response()->json([
-                'status' => 'error',
-                'message' => (is_array($body) ? ($body['message'] ?? null) : null) ?? 'Validation failed',
-            ], $response->status());
-        } catch (ConnectionException $e) {
-            Log::warning('Installer: license server unreachable', ['error' => $e->getMessage()]);
-
-            return response()->json(['status' => 'error', 'message' => 'Could not reach the license server. Please check your internet connection and try again.'], 504);
-        } catch (Exception $e) {
-            Log::warning('Installer: license validation error', ['error' => $e->getMessage()]);
-
-            return response()->json(['status' => 'error', 'message' => 'Unexpected error, try again.'], 500);
-        }
-    }
-
     // 11️⃣ Delete Migrations & Seeders — intentionally unused/unrouted; kept only
     // for reference. Left disabled: irreversible and unnecessary once installs
     // are driven by demo.sql rather than migrations.
@@ -498,14 +419,12 @@ class InstallController extends Controller
     }
 
     /**
-     * Only an authenticated SAAS Admin may run the upgrade flow, and only once the
-     * purchase key has been validated at least once (see validateInput()).
+     * Only an authenticated SAAS Admin may run the upgrade flow.
      */
     private function authorizeUpgrade(): void
     {
         $user = auth()->user();
 
         abort_unless($user && $user->user_type === 'SAAS Admin', 403, 'Only a SAAS Admin can perform an upgrade.');
-        abort_unless(purchase_code_is_valid(), 403, 'Purchase key must be validated before upgrading.');
     }
 }
