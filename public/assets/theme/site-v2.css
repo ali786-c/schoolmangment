@@ -109,7 +109,12 @@ h1, h2, h3, h4, h5 {
     text-transform: uppercase;
     color: var(--ink-2);
 }
-.site-nav__link:hover, .site-nav__link.is-active { color: var(--green-900); }
+.site-nav__link:hover { color: var(--green-900); }
+.site-nav__link.is-active {
+    background: var(--green-900);
+    color: var(--paper);
+    border-radius: 3px;
+}
 .dropdown {
     border-radius: 3px;
     border: 1px solid var(--hairline);
