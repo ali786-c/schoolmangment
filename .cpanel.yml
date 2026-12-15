@@ -33,7 +33,8 @@ deployment:
     - /bin/cp -n .env.example $DEPLOYPATH/.env
     - sed -i s/^APP_ENV=.*/APP_ENV=production/ /home/alislamc/public_html/.env
     - sed -i s#^APP_URL=.*#APP_URL=https://alislamcomplex.com# /home/alislamc/public_html/.env
-    - cd /home/alislamc/public_html && /opt/cpanel/ea-php83/root/usr/bin/php /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction
+    - /usr/bin/curl -sS https://getcomposer.org/download/latest-stable/composer.phar -o /home/alislamc/public_html/composer.phar
+    - cd /home/alislamc/public_html && /opt/cpanel/ea-php83/root/usr/bin/php composer.phar install --no-dev --optimize-autoloader --no-interaction --ignore-platform-req=ext-sodium >> /home/alislamc/deploy.log 2>&1
     - cd /home/alislamc/public_html && /opt/cpanel/ea-php83/root/usr/bin/php artisan key:generate --force
     - /bin/chmod -R 775 /home/alislamc/public_html/storage
     - /bin/chmod -R 775 /home/alislamc/public_html/bootstrap/cache
