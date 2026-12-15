@@ -16,7 +16,7 @@
             <div class="flex items-center justify-between px-6 py-4 mx-auto max-w-7xl">
 
                 {{-- Logo --}}
-                @if (!empty($instituteImage?->header_logo_light_theme))
+                @if (!empty($instituteImage?->header_logo_light_theme) && file_exists(public_path('storage/institute_image_settings/' . $instituteImage->header_logo_light_theme)))
                     <a href="{{ url('/') }}" class="flex items-center gap-3">
                         <img src="{{ asset('storage/institute_image_settings/' . $instituteImage->header_logo_light_theme) }}"
                             alt="" class="w-auto shadow-2xl h-14 rounded-xl">

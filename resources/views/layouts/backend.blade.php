@@ -26,8 +26,10 @@
             ->first();
     @endphp
 
-    @if ($instituteImage)
+    @if ($instituteImage && !empty($instituteImage->favicon) && file_exists(public_path('storage/institute_image_settings/' . $instituteImage->favicon)))
         <link rel="shortcut icon" href="{{ asset('storage/institute_image_settings/' . $instituteImage->favicon) }}" />
+    @else
+        <link rel="shortcut icon" href="{{ get_logo() }}" />
     @endif
 
     <!--begin::Fonts-->
@@ -526,14 +528,14 @@
                         <a href="{{ route('dashboard') }}">
                             {{-- Light Theme Logo --}}
                             <img alt="Logo"
-                                src="{{ !empty($instituteImage?->header_logo_light_theme)
+                                src="{{ !empty($instituteImage?->header_logo_light_theme) && file_exists(public_path('storage/institute_image_settings/' . $instituteImage->header_logo_light_theme))
                                     ? asset('storage/institute_image_settings/' . $instituteImage->header_logo_light_theme)
                                     : asset('assets/media/logos/default.png') }}"
                                 class="h-25px app-sidebar-logo-default theme-light-show" />
 
                             {{-- Dark Theme Logo --}}
                             <img alt="Logo"
-                                src="{{ !empty($instituteImage?->header_logo_dark_theme)
+                                src="{{ !empty($instituteImage?->header_logo_dark_theme) && file_exists(public_path('storage/institute_image_settings/' . $instituteImage->header_logo_dark_theme))
                                     ? asset('storage/institute_image_settings/' . $instituteImage->header_logo_dark_theme)
                                     : asset('assets/media/logos/default-dark.svg') }}"
                                 class="h-25px app-sidebar-logo-default theme-dark-show" />
