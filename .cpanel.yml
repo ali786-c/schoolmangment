@@ -1,0 +1,13 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/alislamc/public_html/
+    - '/bin/cp -R app bootstrap config database docs lang Modules public resources routes scripts storage artisan composer.json composer.lock demo.sql index.php modules_statuses.json package.json package-lock.json postcss.config.js README.md server.php tailwind.config.js vite-module-loader.js vite.config.js .env.example .htaccess $DEPLOYPATH'
+    - 'if [ ! -f /home/alislamc/public_html/.env ]; then /bin/cp .env.example /home/alislamc/public_html/.env; fi'
+    - 'sed -i "s|^APP_ENV=.*|APP_ENV=production|" /home/alislamc/public_html/.env'
+    - 'sed -i "s|^APP_URL=.*|APP_URL=https://alislamcomplex.com|" /home/alislamc/public_html/.env'
+    - 'sed -i "s|^APP_NAME=.*|APP_NAME=\"Al Islam Complex\"|" /home/alislamc/public_html/.env'
+    - 'cd /home/alislamc/public_html && if [ -f /usr/local/bin/composer ]; then /opt/cpanel/ea-php83/root/usr/bin/php /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction; else /opt/cpanel/ea-php83/root/usr/bin/php -r "copy(''https://getcomposer.org/download/latest-stable/composer.phar'',''composer.phar'');" && /opt/cpanel/ea-php83/root/usr/bin/php composer.phar install --no-dev --optimize-autoloader --no-interaction; fi'
+    - 'if [ ! -f /home/alislamc/public_html/.key-generated ]; then cd /home/alislamc/public_html && /opt/cpanel/ea-php83/root/usr/bin/php artisan key:generate --force && /bin/touch /home/alislamc/public_html/.key-generated; fi'
+    - '/bin/chmod -R 775 /home/alislamc/public_html/storage /home/alislamc/public_html/bootstrap/cache'
+    - '/bin/chmod 600 /home/alislamc/public_html/.env'
