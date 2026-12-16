@@ -163,9 +163,9 @@ h1, h2, h3, h4, h5 {
     color: rgba(247, 243, 234, .82);
 }
 .hero::before, .hero::after { display: none; }
-.hero__bg { opacity: .22 !important; }
+.hero__bg { opacity: .55 !important; }
 .hero__bg::after {
-    background: linear-gradient(90deg, rgba(12,36,24,.96) 0%, rgba(12,36,24,.82) 55%, rgba(12,36,24,.55) 100%);
+    background: linear-gradient(90deg, rgba(12,36,24,.88) 0%, rgba(12,36,24,.62) 55%, rgba(12,36,24,.35) 100%);
 }
 .hero__inner { padding-top: 96px; padding-bottom: 96px; }
 .hero__eyebrow {
