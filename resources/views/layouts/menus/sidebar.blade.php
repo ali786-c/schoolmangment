@@ -1240,6 +1240,13 @@
 @endif
 
 <div class="menu-item">
+    <a class="menu-link" href="{{ url('/docs/USER_GUIDE.html') }}" target="_blank" rel="noopener">
+        <span class="menu-icon"><i class="fa-solid fa-book-open fs-2"></i></span>
+        <span class="menu-title">{{ _lang('User Guide') }}</span>
+    </a>
+</div>
+
+<div class="menu-item">
     <!--begin:Menu link-->
     <a class="menu-link" href="#"
         onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

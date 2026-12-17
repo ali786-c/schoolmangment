@@ -1,1701 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZedgeHost School ERP – User Guide</title>
+<title>ZedgeHost School System – User Guide</title>
 <style>
-  :root{
-    --navy:#0f2744;
-    --navy-2:#17395f;
-    --gold:#c9a227;
-    --gold-soft:#f6efd7;
-    --ink:#1f2937;
-    --muted:#5b6675;
-    --line:#e2e6ec;
-    --bg:#f6f7f9;
-    --white:#ffffff;
-    --green:#1f7a4d;
-    --green-soft:#e8f5ee;
-    --red:#a4302a;
-    --red-soft:#fbeceb;
-    --blue-soft:#eaf1fb;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    font-family:"Segoe UI",Roboto,Arial,sans-serif;
-    color:var(--ink);
-    background:var(--bg);
-    line-height:1.65;
-    font-size:15px;
-  }
-  a{color:var(--navy-2)}
-  .layout{display:flex;min-height:100vh;align-items:flex-start}
-
-  /* ---------- sidebar ---------- */
-  .sidebar{
-    width:290px;flex:0 0 290px;
-    background:var(--navy);
-    color:#dbe6f3;
-    position:sticky;top:0;
-    max-height:100vh;overflow-y:auto;
-    padding:0 0 40px;
-  }
-  .sidebar .brand{
-    padding:22px 22px 18px;
-    border-bottom:1px solid rgba(255,255,255,.12);
-  }
-  .sidebar .brand .badge{
-    display:inline-block;background:var(--gold);color:#1a1a1a;
-    font-weight:700;font-size:11px;letter-spacing:.12em;
-    padding:3px 9px;border-radius:3px;text-transform:uppercase;
-  }
-  .sidebar .brand h1{font-size:17px;margin:10px 0 2px;color:#fff;line-height:1.3}
-  .sidebar .brand p{margin:0;font-size:12px;color:#9fb4cc}
-  .sidebar nav{padding:14px 0}
-  .sidebar nav .group{
-    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-    color:#8aa4c1;padding:16px 22px 6px;font-weight:700;
-  }
-  .sidebar nav a{
-    display:block;color:#d5e2f0;text-decoration:none;
-    padding:7px 22px;font-size:13.6px;border-left:3px solid transparent;
-  }
-  .sidebar nav a:hover{background:rgba(255,255,255,.07);color:#fff}
-  .sidebar nav a.sub{padding-left:36px;font-size:13px;color:#b9cbe0}
-  .sidebar nav a.sub:hover{color:#fff}
-
-  /* ---------- main ---------- */
-  .main{flex:1 1 auto;min-width:0;padding:0 0 80px}
-  .topbar{
-    position:sticky;top:0;z-index:20;
-    display:flex;align-items:center;gap:14px;justify-content:flex-end;
-    padding:10px 34px;background:rgba(255,255,255,.94);
-    border-bottom:1px solid var(--line);
-    backdrop-filter:blur(6px);
-  }
-  .topbar .hint{font-size:12.5px;color:var(--muted);margin-right:auto}
-  button.print{
-    background:var(--navy);color:#fff;border:0;border-radius:6px;
-    padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;
-  }
-  button.print:hover{background:var(--navy-2)}
-  .content{max-width:980px;padding:26px 34px 0}
-
-  .cover{
-    background:linear-gradient(135deg,var(--navy),#1d4670);
-    color:#fff;border-radius:12px;padding:38px 40px;margin-bottom:34px;
-    border:1px solid rgba(255,255,255,.12);
-  }
-  .cover .kicker{
-    color:var(--gold);font-size:12px;letter-spacing:.18em;
-    text-transform:uppercase;font-weight:700;
-  }
-  .cover h1{font-size:34px;line-height:1.2;margin:12px 0 10px;color:#fff}
-  .cover p{color:#cfe0f2;max-width:640px;margin:0 0 8px}
-  .cover .meta{
-    margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 34px;
-    font-size:12.5px;color:#a9c2da;
-  }
-  .cover .meta strong{color:#fff;font-weight:600}
-
-  section.doc{
-    background:var(--white);border:1px solid var(--line);border-radius:10px;
-    padding:28px 32px 30px;margin-bottom:24px;
-  }
-  section.doc > h2{
-    font-size:23px;margin:0 0 4px;color:var(--navy);
-    padding-bottom:12px;border-bottom:2px solid var(--gold-soft);
-  }
-  section.doc > h2 .num{
-    display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;
-    background:var(--gold);color:#1a1a1a;border-radius:6px;font-size:15px;
-    margin-right:10px;font-weight:800;vertical-align:2px;
-  }
-  h3{font-size:17.5px;margin:26px 0 8px;color:var(--navy)}
-  h3:first-of-type{margin-top:14px}
-  h4{font-size:15px;margin:18px 0 6px;color:var(--navy-2)}
-  p{margin:0 0 12px}
-  ul,ol{margin:0 0 14px;padding-left:22px}
-  li{margin:0 0 6px}
-  small{color:var(--muted)}
-
-  .lead{font-size:16px;color:#2b3a4d}
-  .muted{color:var(--muted)}
-
-  /* steps */
-  ol.steps{list-style:none;counter-reset:s;padding-left:0;margin:14px 0 18px}
-  ol.steps > li{
-    counter-increment:s;position:relative;padding:0 0 16px 46px;margin:0;
-  }
-  ol.steps > li::before{
-    content:counter(s);
-    position:absolute;left:0;top:0;
-    width:29px;height:29px;line-height:29px;text-align:center;
-    background:var(--navy);color:#fff;border-radius:50%;
-    font-size:13px;font-weight:700;
-  }
-  ol.steps > li::after{
-    content:"";position:absolute;left:14px;top:31px;bottom:2px;width:1px;
-    background:var(--line);
-  }
-  ol.steps > li:last-child::after{display:none}
-  ol.steps > li:last-child{padding-bottom:0}
-  ol.steps strong{color:var(--navy);display:block;margin-bottom:2px}
-  ol.steps .path{
-    display:inline-block;font-family:Consolas,monospace;font-size:12.6px;
-    background:var(--bg);border:1px solid var(--line);border-radius:4px;
-    padding:1px 7px;margin:4px 0;color:#334155;
-  }
-
-  /* flow chain */
-  .flow{
-    display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0 20px;
-  }
-  .flow .node{
-    flex:1 1 150px;min-width:140px;
-    background:var(--blue-soft);border:1px solid #cfe0f5;border-radius:7px;
-    padding:10px 12px;font-size:13px;position:relative;
-  }
-  .flow .node b{display:block;color:var(--navy);font-size:12px;letter-spacing:.04em}
-  .flow .arrow{align-self:center;color:#94a3b8;font-weight:700;font-size:15px}
-
-  /* callouts */
-  .box{border-radius:7px;padding:13px 16px;margin:14px 0;font-size:14px;border:1px solid}
-  .box p:last-child{margin-bottom:0}
-  .box .t{font-weight:700;display:block;margin-bottom:3px}
-  .tip{background:var(--green-soft);border-color:#bfe3cf}
-  .tip .t{color:var(--green)}
-  .warn{background:var(--red-soft);border-color:#f3c9c5}
-  .warn .t{color:var(--red)}
-  .note{background:var(--gold-soft);border-color:#eadba8}
-  .note .t{color:#8a6d13}
-  .info{background:var(--blue-soft);border-color:#cfe0f5}
-  .info .t{color:var(--navy-2)}
-
-  /* table */
-  .tbl-wrap{overflow-x:auto;margin:14px 0 18px}
-  table{width:100%;border-collapse:collapse;font-size:13.6px}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  thead th{background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:.03em;font-weight:600}
-  tbody tr:nth-child(even){background:#fafbfc}
-  td strong{color:var(--navy)}
-
-  /* cards */
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
-  .card{
-    border:1px solid var(--line);border-left:4px solid var(--gold);
-    border-radius:7px;padding:14px 16px;background:#fff;
-  }
-  .card h4{margin:0 0 6px;font-size:14.5px}
-  .card p{margin:0;font-size:13.4px;color:var(--muted)}
-
-  .pill{
-    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;
-    padding:2px 8px;border-radius:20px;background:var(--gold-soft);color:#7a5f0f;
-    text-transform:uppercase;vertical-align:1px;
-  }
-  .pill.role{background:var(--blue-soft);color:var(--navy-2)}
-
-  footer.docfoot{
-    max-width:980px;margin:0 34px;padding:22px 0 10px;
-    border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
-  }
-
-  @media (max-width:900px){
-    .sidebar{display:none}
-    .content{padding:18px 16px 0}
-    .cover{padding:26px 22px}
-    .cover h1{font-size:26px}
-    section.doc{padding:20px 18px}
-    .topbar{padding:9px 16px}
-    footer.docfoot{margin:0 16px}
-  }
-
-  @media print{
-    body{background:#fff;font-size:11.5pt}
-    .sidebar,.topbar{display:none}
-    .main{padding:0}
-    .content{max-width:none;padding:0}
-    .cover{border-radius:0;background:#fff;color:#000;border:2px solid var(--navy);padding:22px}
-    .cover p,.cover .meta,.cover .kicker{color:#333}
-    .cover h1{color:var(--navy)}
-    section.doc{border:0;border-radius:0;padding:0;margin:0 0 16px;page-break-inside:auto}
-    section.doc > h2{page-break-after:avoid}
-    h3,h4{page-break-after:avoid}
-    ol.steps > li,.flow .node,.box,table{page-break-inside:avoid}
-    a{color:#000;text-decoration:none}
-    footer.docfoot{margin:0}
-  }
+:root{--green:#123524;--paper:#f7f3ea;--brass:#a9822f;--ink:#1c2420;--muted:#5b665f;--line:#ddd5c3}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+header{background:var(--green);color:#fff;padding:28px 20px}header h1{margin:0;font-family:Georgia,serif;font-size:30px}
+header p{margin:6px 0 0;color:#e8dfc8}header a{color:#f0d48a}
+.wrap{display:flex;max-width:1180px;margin:0 auto}
+nav{width:260px;flex:0 0 260px;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+nav a{display:block;color:var(--green);text-decoration:none;padding:6px 10px;border-radius:4px;font-size:14px}
+nav a:hover{background:#ece4d2}
+main{flex:1;padding:26px 28px 60px;min-width:0}
+section{background:#fff;border:1px solid var(--line);border-top:3px solid var(--brass);padding:22px 26px;margin-bottom:22px}
+h2{font-family:Georgia,serif;color:var(--green);margin:0 0 12px;font-size:24px}
+h3{color:var(--green);margin:20px 0 8px}
+ol li,ul li{margin-bottom:7px}
+.note{background:#fbf6e9;border-left:4px solid var(--brass);padding:12px 16px;margin:14px 0}
+.urdu{color:var(--muted);font-style:italic}
+b.btn{background:var(--green);color:#fff;padding:1px 8px;border-radius:3px;font-weight:600;white-space:nowrap}
+#search{width:100%;padding:12px 14px;border:1px solid var(--line);font-size:16px;margin-bottom:22px;background:#fff}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--green);color:#fff}
+.done{color:#1d7a3a;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:26px}
+@media(max-width:820px){.wrap{display:block}nav{position:static;width:auto;height:auto}main{padding:16px}}
 </style>
 </head>
 <body>
-<div class="layout">
-
-  <!-- ================= SIDEBAR ================= -->
-  <aside class="sidebar">
-    <div class="brand">
-      <span class="badge">User Guide</span>
-      <h1>ZedgeHost</h1>
-      <p>School ERP · User Guide<br>Version 2.4</p>
-    </div>
-    <nav>
-      <div class="group">Start here</div>
-      <a href="#about">About this guide</a>
-      <a href="#login">1. Login and first steps</a>
-      <a href="#roles">2. Roles and access</a>
-      <a href="#setup">3. First-time setup (flow)</a>
-
-      <div class="group">Admin guide</div>
-      <a href="#dashboard">4. Dashboard</a>
-      <a href="#settings">5. System settings</a>
-      <a href="#academic">6. Academic configuration</a>
-      <a href="#students">7. Students</a>
-      <a href="#staff">8. Teachers and staff</a>
-      <a href="#attendance">9. Attendance</a>
-      <a href="#fees">10. Fees</a>
-      <a href="#accounts">11. Accounts</a>
-      <a href="#payroll">12. Payroll</a>
-      <a href="#routine">13. Routine, syllabus, assignments</a>
-      <a href="#exam">14. Examination</a>
-      <a href="#certificates">15. Certificates and ID cards</a>
-      <a href="#admin-tools">16. Notices, events, messages</a>
-      <a href="#website">17. Website and CMS</a>
-      <a href="#users">18. Users, roles, branches</a>
-      <a href="#system">19. Backup and system update</a>
-      <a href="#ai">20. AI assistant</a>
-
-      <div class="group">Other panels</div>
-      <a href="#teacher-panel">21. Teacher panel</a>
-      <a href="#student-panel">22. Student panel</a>
-      <a href="#parent-panel">23. Parent panel</a>
-
-      <div class="group">Daily work</div>
-      <a href="#fee-flow">24. Fee collection flow</a>
-      <a href="#result-flow">25. Exam result flow</a>
-      <a href="#year-flow">26. New session flow</a>
-
-      <div class="group">Help</div>
-      <a href="#problems">27. Common problems</a>
-      <a href="#security">28. Safety rules</a>
-      <a href="#quickref">29. Quick reference</a>
-      <a href="#glossary">30. Glossary</a>
-    </nav>
-  </aside>
-
-  <!-- ================= MAIN ================= -->
-  <div class="main">
-    <div class="topbar">
-      <span class="hint">Tip: press Ctrl + P to print this guide or save it as a PDF.</span>
-      <button class="print" onclick="window.print()">Print / Save PDF</button>
-    </div>
-
-    <div class="content">
-
-      <header class="cover">
-        <div class="kicker">ZedgeHost · School Management System</div>
-        <h1>ZedgeHost School ERP User Guide</h1>
-        <p>A complete step-by-step guide for the school office, principal, accountant, teachers, students, and parents.</p>
-        <p>Every task is written in order. Follow the steps from top to bottom.</p>
-        <div class="meta">
-          <span><strong>For:</strong> School office and all users</span>
-          <span><strong>Developer:</strong> ZedgeHost</span>
-          <span><strong>Version:</strong> 2.4</span>
-          <span><strong>Last updated:</strong> December 2026</span>
-        </div>
-      </header>
-
-      <!-- ============ ABOUT ============ -->
-      <section class="doc" id="about">
-        <h2>About this guide</h2>
-        <p class="lead">This guide shows how to use the school system from the first login to the daily work.</p>
-
-        <p>This school system is developed by <strong>ZedgeHost</strong>. This guide is published by ZedgeHost.</p>
-
-        <h3>What the system does</h3>
-        <div class="cards">
-          <div class="card"><h4>Student records</h4><p>Admission, student list, migration, ID cards, and full student profile.</p></div>
-          <div class="card"><h4>Attendance</h4><p>Daily attendance, QR code attendance, exam attendance, and reports.</p></div>
-          <div class="card"><h4>Fees and accounts</h4><p>Fee setup, invoices, collection, waivers, ledger, and reports.</p></div>
-          <div class="card"><h4>Examination</h4><p>Marks input, result cards, tabulation sheet, and merit list.</p></div>
-          <div class="card"><h4>Staff and payroll</h4><p>Teacher and staff records, salary setup, salary slips, and statements.</p></div>
-          <div class="card"><h4>Website</h4><p>Public school website, admission forms, pages, banners, and gallery.</p></div>
-        </div>
-
-        <h3>How to read the steps</h3>
-        <p>Steps are numbered. Each step starts with the action, then the menu path.</p>
-        <p>A menu path looks like this: <span class="path">Menu → Sub-menu → Page</span></p>
-
-        <div class="box info">
-          <span class="t">About button names</span>
-          <p>Button names may be slightly different on your screen: <em>Add</em>, <em>Create</em>, or <em>New</em> usually mean the same thing. The menu names in this guide match the menus in the system.</p>
-        </div>
-
-        <div class="box note">
-          <span class="t">Some modules are switched off</span>
-          <p>This school setup does not show every module. If a menu is not in your panel, it is switched off for your school. All other steps work as written.</p>
-        </div>
-      </section>
-
-      <!-- ============ LOGIN ============ -->
-      <section class="doc" id="login">
-        <h2><span class="num">1</span>Login and first steps</h2>
-
-        <h3>What you need</h3>
-        <ul>
-          <li>A computer, laptop, or mobile phone.</li>
-          <li>A current web browser: Chrome, Edge, Firefox, or Safari.</li>
-          <li>The school website address, for example <span class="path">https://yourschool.com</span></li>
-          <li>Your email address and password.</li>
-        </ul>
-
-        <h3>Log in</h3>
-        <ol class="steps">
-          <li><strong>Open the browser</strong>Type the school website address in the address bar and press Enter.</li>
-          <li><strong>Open the login page</strong>Add <span class="path">/login</span> at the end of the address, or click <em>Login</em> on the website.</li>
-          <li><strong>Enter your details</strong>Type your email address and password.</li>
-          <li><strong>Click Login</strong>The system opens your own panel: Admin, Teacher, Student, or Parent.</li>
-        </ol>
-
-        <div class="box tip">
-          <span class="t">First login as the main admin</span>
-          <p>If the system was just installed, use the admin email and password given to you by your provider. Change the password on the same day. See section 5.</p>
-        </div>
-
-        <h3>If you forget your password</h3>
-        <ol class="steps">
-          <li><strong>Click “Forgot password”</strong>This link is on the login page.</li>
-          <li><strong>Enter your email</strong>The system sends a reset link to your email.</li>
-          <li><strong>Open the email</strong>Click the reset link inside the email.</li>
-          <li><strong>Set a new password</strong>Enter the new password twice and save.</li>
-          <li><strong>Log in again</strong>Use the new password.</li>
-        </ol>
-        <p class="muted">If the email does not arrive, check the spam folder. If it is still missing, ask the admin to reset your password from <span class="path">Users</span>.</p>
-
-        <h3>Your profile</h3>
-        <ol class="steps">
-          <li><strong>Open your account menu</strong>Click your name or photo in the top-right corner.</li>
-          <li><strong>Open the profile</strong>Click <em>Profile</em> or <em>My Profile</em>.</li>
-          <li><strong>Change your details</strong>You can change your name, phone number, photo, and password.</li>
-          <li><strong>Save</strong>Click <em>Save</em> or <em>Update</em>.</li>
-        </ol>
-
-        <div class="box warn">
-          <span class="t">Security</span>
-          <p>Do not share your password. Always click <em>Logout</em> on a shared computer.</p>
-        </div>
-      </section>
-
-      <!-- ============ ROLES ============ -->
-      <section class="doc" id="roles">
-        <h2><span class="num">2</span>Roles and access</h2>
-        <p class="lead">The system shows a different panel for each type of user. A user sees only the menus that the admin allows.</p>
-
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr><th style="width:16%">Role</th><th style="width:38%">What this user can do</th><th>Typical person</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Admin</strong></td><td>Full control: setup, students, staff, fees, accounts, payroll, exams, website, users, backup.</td><td>Principal, school office manager</td></tr>
-              <tr><td><strong>Staff</strong></td><td>Same panel as Admin, but limited to the permissions given to the role.</td><td>Accountant, receptionist, exam officer</td></tr>
-              <tr><td><strong>Teacher</strong></td><td>Attendance, marks input, results, assignments, syllabus, class routine, lessons.</td><td>Class teacher, subject teacher</td></tr>
-              <tr><td><strong>Student</strong></td><td>Own attendance, routine, subjects, assignments, exams, fees and fines.</td><td>Enrolled student</td></tr>
-              <tr><td><strong>Parent</strong></td><td>Own child: profile, attendance, results, fees, notices, behaviour.</td><td>Father, mother, guardian</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="box info">
-          <span class="t">Permissions, not job titles</span>
-          <p>An Admin or Staff user sees a menu only if the role has that permission. To give or remove a menu, change the role permissions. See section 18.</p>
-        </div>
-
-        <h3>Menu tree at a glance</h3>
-        <p>This is the full Admin menu, in order:</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:26%">Main menu</th><th>Pages inside</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Dashboard</strong></td><td>Summary of the school: counts, charts, quick links.</td></tr>
-              <tr><td><strong>Students Information</strong></td><td>Students List, Student Migration, Migration Pushback, Migrated List, All Students view list.</td></tr>
-              <tr><td><strong>Staffs Information</strong></td><td>Staff Attendance, Teachers List, Staffs List.</td></tr>
-              <tr><td><strong>Student Attendance</strong></td><td>Student Attendance, Exam Attendance, Exam Schedule, Attendance Report, Absent Fine.</td></tr>
-              <tr><td><strong>QR Code Attendance</strong></td><td>QR Attendance (scanner page).</td></tr>
-              <tr><td><strong>Academic Configuration</strong></td><td>Academic Session, Shift, Class, Sections, Groups, Periods, Subjects, Subject Config, Optional Subject Configs, Student Optional Subjects, Exam, Student Categories, Departments, Picklist, Principal Signature.</td></tr>
-              <tr><td><strong>Fees Management</strong></td><td>Fee Setup, Fee Invoices, Collect Payment, Fee Reports. (Old entries such as Fees StartUp and Smart Collection are hidden; their pages still open by URL.)</td></tr>
-              <tr><td><strong>Accounts Management</strong></td><td>Ledger, Fund, Category, Group, Payment, Receipt, Contra, Journal, Fund Transfer, Chart Of Accounts, and all accounting reports.</td></tr>
-              <tr><td><strong>Payroll Management</strong></td><td>Payroll Start Up, Payroll Mapping, Payroll Assign, Salary Slip, Salary, Due, Advance, Return Advance Payment, Salary Statement, Payment Info.</td></tr>
-              <tr><td><strong>Routine Management</strong></td><td>Syllabus, Assignments, Class Routine, Exam Routine, Admit &amp; Seat Plan.</td></tr>
-              <tr><td><strong>Exam Module</strong></td><td>Exam StartUp, Mark Config, Remarks Config, Mark Input, Exam Result, Grand Final Result, Tabulation / Broad Sheet, Merit List Sheet, Result Card Settings, Empty Mark Sheet, Assessment Domains, Domain Assessment Entry, Online Examination.</td></tr>
-              <tr><td><strong>Layout &amp; Certificates</strong></td><td>9 certificate types and Manage Templates.</td></tr>
-              <tr><td><strong>Administrator</strong></td><td>Assign Shift, Assign Subject, Assign Class, Notice, Events, Contact Message, User Activities, Student / Teacher / Staff ID Cards.</td></tr>
-              <tr><td><strong>Master Configuration</strong></td><td>CMS Management, System Settings, Custom Domain, roles, users, institutes, branches, Payment Gateways.</td></tr>
-              <tr><td><strong>System</strong></td><td>System Information, System Update, Update History, Modules, System Settings.</td></tr>
-              <tr><td><strong>AI Assistant</strong></td><td>Chat, Content Writer, Data Insights.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ============ SETUP ============ -->
-      <section class="doc" id="setup">
-        <h2><span class="num">3</span>First-time setup (flow)</h2>
-        <p class="lead">Do these steps once, before the school starts using the system. The order matters. Each step uses data from the step before it.</p>
-
-        <div class="flow">
-          <div class="node"><b>STEP 1</b>System settings</div><span class="arrow">→</span>
-          <div class="node"><b>STEP 2</b>Academic session</div><span class="arrow">→</span>
-          <div class="node"><b>STEP 3</b>Classes and sections</div><span class="arrow">→</span>
-          <div class="node"><b>STEP 4</b>Subjects</div><span class="arrow">→</span>
-          <div class="node"><b>STEP 5</b>Staff and teachers</div><span class="arrow">→</span>
-          <div class="node"><b>STEP 6</b>Fees</div><span class="arrow">→</span>
-          <div class="node"><b>STEP 7</b>Students</div><span class="arrow">→</span>
-          <div class="node"><b>STEP 8</b>Exam setup</div><span class="arrow">→</span>
-          <div class="node"><b>STEP 9</b>Check and go live</div>
-        </div>
-
-        <h3>Setup checklist</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:7%">#</th><th style="width:30%">Task</th><th style="width:33%">Menu path</th><th>Result</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td>School name, logo, contact, email</td><td>Master Configuration → System Settings</td><td>Correct name on invoices, results, and website</td></tr>
-              <tr><td>2</td><td>Create the academic session</td><td>Academic Configuration → Academic Session</td><td>Active session such as 2026–2027</td></tr>
-              <tr><td>3</td><td>Create shift, class, sections, groups, periods</td><td>Academic Configuration → Shift / Class / Sections / Groups / Periods</td><td>Class structure ready</td></tr>
-              <tr><td>4</td><td>Create subjects and subject config</td><td>Academic Configuration → Subjects → Subject Config</td><td>Subject list for each class</td></tr>
-              <tr><td>5</td><td>Add teachers and staff</td><td>Staffs Information → Teachers List / Staffs List</td><td>Teacher accounts ready</td></tr>
-              <tr><td>6</td><td>Create fee items and class amounts</td><td>Fees Management → Fee Setup → Fee Items / Class Plans</td><td>Fee plan for each class</td></tr>
-              <tr><td>7</td><td>Assign teachers to classes and subjects</td><td>Administrator → Assign Class / Assign Subject</td><td>Teachers see their classes</td></tr>
-              <tr><td>8</td><td>Add students</td><td>Students Information → Students List</td><td>Student records and logins</td></tr>
-              <tr><td>9</td><td>Create exam and mark config</td><td>Exam Module → Exam StartUp → Mark Config</td><td>Marks entry ready</td></tr>
-              <tr><td>10</td><td>Check one student, one invoice, one result</td><td>All panels</td><td>System ready for daily use</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="box tip">
-          <span class="t">Do setup in a quiet time</span>
-          <p>Do not let teachers and students log in during setup. They may see empty pages until the class and subject data is complete.</p>
-        </div>
-      </section>
-
-      <!-- ============ DASHBOARD ============ -->
-      <section class="doc" id="dashboard">
-        <h2><span class="num">4</span>Dashboard</h2>
-        <p class="lead">The dashboard is the first page after login. It shows the health of the school in one screen.</p>
-
-        <h3>What you see</h3>
-        <ul>
-          <li>Total students, teachers, and staff.</li>
-          <li>Today's attendance figures.</li>
-          <li>Fee collection for the current month or session.</li>
-          <li>Recent notices and events.</li>
-          <li>Charts for attendance and fees.</li>
-        </ul>
-
-        <h3>Daily check (2 minutes)</h3>
-        <ol class="steps">
-          <li><strong>Open the dashboard</strong><span class="path">Dashboard</span></li>
-          <li><strong>Check today's attendance</strong>If a class shows low attendance, ask the class teacher to submit it.</li>
-          <li><strong>Check unpaid fees</strong>Open <span class="path">Fees Management → Fee Invoices</span> or <span class="path">Fee Reports</span> and note the defaulters.</li>
-          <li><strong>Check new messages</strong>Open <span class="path">Administrator → Contact Message</span> for website enquiries.</li>
-          <li><strong>Check notices</strong>Make sure the latest notice is correct and visible.</li>
-        </ol>
-
-        <div class="box info">
-          <span class="t">Numbers look wrong?</span>
-          <p>Most dashboard numbers come from the active academic session. Check the session first. See section 6.</p>
-        </div>
-      </section>
-
-      <!-- ============ SETTINGS ============ -->
-      <section class="doc" id="settings">
-        <h2><span class="num">5</span>System settings</h2>
-        <p class="lead">Set the school identity and the email server here. Do this before you print any invoice or result card.</p>
-
-        <h3>Open the settings page</h3>
-        <p><span class="path">Master Configuration → System Settings</span></p>
-
-        <h3>General tab</h3>
-        <ol class="steps">
-          <li><strong>School name</strong>Type the full name exactly as it must appear on documents.</li>
-          <li><strong>Short name and slogan</strong>Used on the website and in the panel header.</li>
-          <li><strong>Logo and favicon</strong>Upload a clear PNG image. Use a light background for the logo.</li>
-          <li><strong>Address, phone, email</strong>These appear on invoices and result cards.</li>
-          <li><strong>Currency and time zone</strong>Select your country currency and the correct time zone.</li>
-          <li><strong>Session and language</strong>Set the default language and the date format.</li>
-          <li><strong>Save</strong>Click <em>Save</em> or <em>Update</em>.</li>
-        </ol>
-
-        <h3>Email tab</h3>
-        <p>Email is used for password reset and notifications. Ask your email provider for these values, then test with one email.</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:32%">Field</th><th>What to enter</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Mail driver</strong></td><td>SMTP</td></tr>
-              <tr><td><strong>Host</strong></td><td>Example: smtp.gmail.com</td></tr>
-              <tr><td><strong>Port</strong></td><td>587 for TLS, 465 for SSL</td></tr>
-              <tr><td><strong>Username</strong></td><td>Full email address</td></tr>
-              <tr><td><strong>Password</strong></td><td>Email password or app password</td></tr>
-              <tr><td><strong>Encryption</strong></td><td>TLS or SSL, same as the port</td></tr>
-              <tr><td><strong>From name and address</strong></td><td>The school name and school email</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="box warn">
-          <span class="t">Use an app password for Gmail</span>
-          <p>Gmail does not accept the normal password for SMTP. Turn on 2-step verification, then create an app password and use that.</p>
-        </div>
-
-        <h3>Social media and appearance</h3>
-        <ol class="steps">
-          <li><strong>Open the Social Media tab</strong>Add the Facebook, Instagram, and YouTube links of the school.</li>
-          <li><strong>Open the Appearance tab</strong>Set the panel colour, sidebar style, and logo size.</li>
-          <li><strong>Save</strong>Reload the page to see the result.</li>
-        </ol>
-
-        <div class="box tip">
-          <span class="t">Change the admin password now</span>
-          <p>If you still use the default password, change it at once: <span class="path">Profile → Change Password</span>.</p>
-        </div>
-      </section>
-
-      <!-- ============ ACADEMIC ============ -->
-      <section class="doc" id="academic">
-        <h2><span class="num">6</span>Academic configuration</h2>
-        <p class="lead">This section holds the class structure. Fees, attendance, exams, and routines all use this data. Set it up first.</p>
-
-        <h3>6.1 Academic session</h3>
-        <ol class="steps">
-          <li><strong>Open the page</strong><span class="path">Academic Configuration → Academic Session</span></li>
-          <li><strong>Click Add</strong>Click <em>Add Session</em> or <em>New</em>.</li>
-          <li><strong>Enter the session</strong>Example: <em>2026-2027</em>. Set the start and end date.</li>
-          <li><strong>Set it active</strong>Turn on the <em>Active</em> or <em>Current</em> switch.</li>
-          <li><strong>Save</strong>Only one session is active at a time.</li>
-        </ol>
-        <div class="box note">
-          <span class="t">Only one active session</span>
-          <p>The dashboard, fees, and exams show the active session. If you change the active session, all panels change to it.</p>
-        </div>
-
-        <h3>6.2 Shift</h3>
-        <ol class="steps">
-          <li><strong>Open Shift</strong><span class="path">Academic Configuration → Shift</span></li>
-          <li><strong>Add a shift</strong>Example: <em>Morning</em> and <em>Evening</em>, with start and end time.</li>
-          <li><strong>Save</strong>Repeat for each shift in the school.</li>
-        </ol>
-
-        <h3>6.3 Class</h3>
-        <ol class="steps">
-          <li><strong>Open Class</strong><span class="path">Academic Configuration → Class</span></li>
-          <li><strong>Click Add</strong>Type the class name, for example <em>Class 1</em>.</li>
-          <li><strong>Set the order</strong>Use the order or serial field to control the list order.</li>
-          <li><strong>Save</strong>Add every class from nursery to the highest class.</li>
-        </ol>
-
-        <h3>6.4 Sections and groups</h3>
-        <ol class="steps">
-          <li><strong>Open Sections</strong><span class="path">Academic Configuration → Sections</span></li>
-          <li><strong>Add a section</strong>Example: <em>A</em>, <em>B</em>, <em>Science</em>, <em>Commerce</em>.</li>
-          <li><strong>Attach to a class</strong>Select the class for this section.</li>
-          <li><strong>Repeat for Groups</strong><span class="path">Academic Configuration → Groups</span> if your school uses groups.</li>
-        </ol>
-
-        <h3>6.5 Periods</h3>
-        <ol class="steps">
-          <li><strong>Open Periods</strong><span class="path">Academic Configuration → Periods</span></li>
-          <li><strong>Add each period</strong>Example: Period 1, 08:00 to 08:45.</li>
-          <li><strong>Save</strong>These periods are used by the class routine.</li>
-        </ol>
-
-        <h3>6.6 Subjects and subject config</h3>
-        <ol class="steps">
-          <li><strong>Add subjects</strong><span class="path">Academic Configuration → Subjects</span> Type the name, code, and type.</li>
-          <li><strong>Open Subject Config</strong><span class="path">Academic Configuration → Subject Config</span></li>
-          <li><strong>Select class and section</strong>Choose the class, then tick the subjects for that class.</li>
-          <li><strong>Set marks</strong>Enter total marks, pass marks, and optional subject marks if needed.</li>
-          <li><strong>Save</strong>The subject list is now ready for marks input and results.</li>
-        </ol>
-
-        <h3>6.7 Optional subjects</h3>
-        <ol class="steps">
-          <li><strong>Open the config</strong><span class="path">Academic Configuration → Optional Subject Configs</span></li>
-          <li><strong>Set the rule</strong>Choose how many optional subjects a student must take.</li>
-          <li><strong>Assign to students</strong><span class="path">Academic Configuration → Student Optional Subjects</span></li>
-          <li><strong>Save</strong>Check the student's result card shows the chosen subjects.</li>
-        </ol>
-
-        <h3>6.8 Student categories, departments, picklist</h3>
-        <ul>
-          <li><strong>Student Categories</strong>: groups such as <em>General</em>, <em>Scholarship</em>, <em>Staff child</em>. Fee waivers use these.</li>
-          <li><strong>Departments</strong>: for staff and payroll grouping.</li>
-          <li><strong>Picklist</strong>: small choice lists used in forms, for example blood group or religion.</li>
-          <li><strong>Principal Signature</strong>: upload the signature image for result cards and certificates.</li>
-        </ul>
-      </section>
-
-      <!-- ============ STUDENTS ============ -->
-      <section class="doc" id="students">
-        <h2><span class="num">7</span>Students</h2>
-        <p class="lead">Student records are the centre of the system. Each student gets a profile, an ID, and a login.</p>
-
-        <h3>7.1 Add one student (step by step)</h3>
-        <ol class="steps">
-          <li><strong>Open the list</strong><span class="path">Students Information → Students List</span></li>
-          <li><strong>Click Add Student</strong>Click <em>Add</em> or <em>New Student</em>.</li>
-          <li><strong>Fill the admission part</strong>Admission number, admission date, class, section, shift, and roll number.</li>
-          <li><strong>Fill personal details</strong>Full name, date of birth, gender, blood group, religion, and category.</li>
-          <li><strong>Fill guardian details</strong>Father name, mother name, guardian phone, and guardian email.</li>
-          <li><strong>Fill address</strong>Present address and permanent address.</li>
-          <li><strong>Upload a photo</strong>Use a clear face photo. The photo appears on the ID card.</li>
-          <li><strong>Create the login</strong>Enter the student email and password, or let the system generate them.</li>
-          <li><strong>Save</strong>Click <em>Save</em>. The student now appears in the list.</li>
-          <li><strong>Check the profile</strong>Open the student row and confirm the class, section, and fee plan.</li>
-        </ol>
-
-        <div class="box tip">
-          <span class="t">Use a clear naming rule</span>
-          <p>Example: admission number <em>2026-001</em> and login <em>2026-001@yourschool.com</em>. This makes search and support easy.</p>
-        </div>
-
-        <h3>7.2 Add many students at once (bulk upload)</h3>
-        <p><strong>Where is it?</strong> The bulk upload page is not in the left menu. It opens from the student form page. There are two ways to reach it:</p>
-        <ul>
-          <li><strong>From the menu</strong>: <span class="path">Students Information → Students List</span>, then click <em>Add New Student</em> at the top right. On that page, click the button <em>CSV/Xlsx Upload File</em> at the top right again.</li>
-          <li><strong>By direct link</strong>: type <span class="path">/students-bulk-file-upload</span> after your school web address.</li>
-        </ul>
-        <ol class="steps">
-          <li><strong>Fill the four boxes</strong>Academic Year, Class, and Section are required. Group is optional. The system puts every row of your file into these values.</li>
-          <li><strong>Download the sample file</strong>The right side shows <em>Sample Excel Format</em>. Click it to get the sample with the correct columns.</li>
-          <li><strong>Fill the file</strong>Keep the column names exactly the same. One row for one student. Save the file as .xlsx or .csv.</li>
-          <li><strong>Upload</strong>Click the file box, select your file, then click <em>Submit</em>.</li>
-          <li><strong>Read the summary</strong>The top of the page shows three counts: <em>Imported</em>, <em>Skipped</em>, and <em>Failed</em>. A table lists each bad row with the row number and the reason.</li>
-          <li><strong>Fix and upload again</strong>Correct only the failed rows in a small file and upload it again.</li>
-        </ol>
-        <p>Each imported student gets a login and a QR code at once. Teacher bulk upload works the same way: <span class="path">Staffs Information → Teachers List</span> → <em>Add Teacher</em> → <em>CSV/Xlsx Upload File</em>.</p>
-        <div class="box warn">
-          <span class="t">Test with 5 rows first</span>
-          <p>Upload a small file first. Check the result in the student list. Then upload the full file.</p>
-        </div>
-
-        <h3>7.3 Student profile</h3>
-        <p>Click a student to open the profile. The profile has tabs for:</p>
-        <ul>
-          <li><strong>Basic information</strong>: personal and guardian data.</li>
-          <li><strong>Attendance</strong>: monthly attendance with percentage.</li>
-          <li><strong>Fees</strong>: invoices, paid amount, due amount, and fines.</li>
-          <li><strong>Exam</strong>: marks and result cards.</li>
-          <li><strong>Documents</strong>: uploaded papers.</li>
-          <li><strong>Login</strong>: reset the password or disable the login.</li>
-        </ul>
-
-        <h3>7.4 Edit, disable, or delete</h3>
-        <ul>
-          <li><strong>Edit</strong>: open the row and click <em>Edit</em>. Save your changes.</li>
-          <li><strong>Disable</strong>: turn off the login. Use this for a student who left but must stay in old records.</li>
-          <li><strong>Delete</strong>: use only for a wrong entry. Deleted records also remove attendance and fee links.</li>
-        </ul>
-
-        <h3>7.5 Migration and promotion</h3>
-        <ol class="steps">
-          <li><strong>Open migration</strong><span class="path">Students Information → Student Migration</span></li>
-          <li><strong>Select the session</strong>Choose the old and the new session.</li>
-          <li><strong>Select students</strong>Filter by class, then tick the students to move.</li>
-          <li><strong>Choose the new class</strong>Set the new class and section.</li>
-          <li><strong>Confirm</strong>Check the count, then click <em>Migrate</em>.</li>
-          <li><strong>Check the migrated list</strong><span class="path">Students Information → Migrated List</span></li>
-        </ol>
-        <p><strong>Migration Pushback</strong> reverses a migration made by mistake. Use it immediately after the mistake.</p>
-
-        <h3>7.6 All students view list</h3>
-        <p><span class="path">Students Information → All Students view list</span> shows a short one-page view of every student. Use it for quick checks and printing.</p>
-      </section>
-
-      <!-- ============ STAFF ============ -->
-      <section class="doc" id="staff">
-        <h2><span class="num">8</span>Teachers and staff</h2>
-
-        <h3>8.1 Add a teacher</h3>
-        <ol class="steps">
-          <li><strong>Open the list</strong><span class="path">Staffs Information → Teachers List</span></li>
-          <li><strong>Click Add</strong>Click <em>Add Teacher</em>.</li>
-          <li><strong>Enter personal details</strong>Name, gender, date of birth, phone, email, and address.</li>
-          <li><strong>Enter job details</strong>Employee ID, department, designation, joining date, and salary.</li>
-          <li><strong>Upload photo and documents</strong>Photo, CNIC or ID copy, and degree copies.</li>
-          <li><strong>Create the login</strong>Teacher email and password. The teacher uses this for the Teacher panel.</li>
-          <li><strong>Save</strong>Open the teacher profile and check the details.</li>
-        </ol>
-
-        <h3>8.2 Add a staff member</h3>
-        <p>Same steps as a teacher, but use <span class="path">Staffs Information → Staffs List</span>. Staff members can get Admin panel access with limited permissions.</p>
-
-        <h3>8.3 Staff attendance</h3>
-        <ol class="steps">
-          <li><strong>Open the page</strong><span class="path">Staffs Information → Staff Attendance</span></li>
-          <li><strong>Select date and department</strong>Choose today and the department.</li>
-          <li><strong>Mark each person</strong>Present, absent, late, or leave.</li>
-          <li><strong>Save</strong>Click <em>Save Attendance</em>.</li>
-        </ol>
-
-        <h3>8.4 Assign work to teachers</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:28%">Task</th><th style="width:38%">Menu path</th><th>What it does</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Assign Class</strong></td><td>Administrator → Assign Class</td><td>Makes a teacher the class teacher of a section.</td></tr>
-              <tr><td><strong>Assign Subject</strong></td><td>Administrator → Assign Subject</td><td>Gives a teacher one or more subjects for a class.</td></tr>
-              <tr><td><strong>Assign Shift</strong></td><td>Administrator → Assign Shift</td><td>Links a teacher to a shift.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="box tip">
-          <span class="t">Do this before the exam</span>
-          <p>A teacher can enter marks only for the subjects assigned to them. Assign subjects before marks input starts.</p>
-        </div>
-      </section>
-
-      <!-- ============ ATTENDANCE ============ -->
-      <section class="doc" id="attendance">
-        <h2><span class="num">9</span>Attendance</h2>
-
-        <h3>9.1 Daily student attendance</h3>
-        <ol class="steps">
-          <li><strong>Open the page</strong><span class="path">Student Attendance → Student Attendance</span></li>
-          <li><strong>Select class and section</strong>Choose the class, section, and date.</li>
-          <li><strong>Load the list</strong>The student list appears with present and absent buttons.</li>
-          <li><strong>Mark the students</strong>Click <em>Present</em> or <em>Absent</em> for each student. Use <em>Mark all present</em> to save time.</li>
-          <li><strong>Add remarks</strong>Optional: add a short note for absent students.</li>
-          <li><strong>Save</strong>Click <em>Save</em> or <em>Submit</em>.</li>
-          <li><strong>Check the report</strong>Open the attendance report and confirm the numbers.</li>
-        </ol>
-        <div class="box warn">
-          <span class="t">Do not mark the same day twice</span>
-          <p>If attendance is already saved for a day, edit the saved record. Do not create a second entry.</p>
-        </div>
-
-        <h3>9.2 Attendance by QR code</h3>
-        <ol class="steps">
-          <li><strong>Print student ID cards</strong><span class="path">Administrator → Student ID Cards</span> Each card has a QR code.</li>
-          <li><strong>Open the scanner</strong><span class="path">QR Code Attendance → QR Attendance</span></li>
-          <li><strong>Allow the camera</strong>Click <em>Allow</em> when the browser asks for camera access.</li>
-          <li><strong>Scan the card</strong>Hold the student card in front of the camera.</li>
-          <li><strong>Check the message</strong>The screen shows the student name and "present".</li>
-        </ol>
-        <div class="box note">
-          <span class="t">Camera does not work?</span>
-          <p>The scanner page must use HTTPS (or localhost). On a phone, use Chrome or Safari and allow camera access.</p>
-        </div>
-
-        <h3>9.3 Exam attendance and schedule</h3>
-        <ul>
-          <li><span class="path">Student Attendance → Exam Attendance</span> marks who came to the exam.</li>
-          <li><span class="path">Student Attendance → Exam Schedule</span> sets the date, time, and room for each exam.</li>
-        </ul>
-
-        <h3>9.4 Reports and absent fine</h3>
-        <ol class="steps">
-          <li><strong>Open the report</strong><span class="path">Student Attendance → Attendance Report</span></li>
-          <li><strong>Set the date range</strong>Choose from-date and to-date, class, and section.</li>
-          <li><strong>View or print</strong>Check the percentage, then print or export.</li>
-          <li><strong>Absent Fine</strong><span class="path">Student Attendance → Absent Fine</span> shows the fine for absent days, if the school uses fines.</li>
-        </ol>
-      </section>
-
-      <!-- ============ FEES ============ -->
-      <section class="doc" id="fees">
-        <h2><span class="num">10</span>Fees</h2>
-        <p class="lead">The fee module has two parts: setup (once) and collection (every day). Set up first.</p>
-
-        <div class="box warn">
-          <strong>The fee menu changed.</strong> It now has four entries: <b>Fee Setup</b>, <b>Fee Invoices</b>, <b>Collect Payment</b>, and <b>Fee Reports</b>.
-          The old entries (<em>Fees StartUp, Fees Mapping, Amount Config, Date Config, Fine Waiver, Waiver, Waiver Config, Smart Collection, Paid Info, Unpaid Info</em>) are hidden from the menu.
-          Nothing was deleted. Their pages still open by URL if you need old data.
-          Read sections 10.6 to 10.9 below for the new steps. Section 10.1 to 10.5 describe the old screens and are kept for reference only.
-          Developers: how to bring a hidden entry back is in <span class="path">docs/FEE_REDESIGN_HIDDEN.md</span>.
-        </div>
-
-        <h3>10.1 Old setup flow (screens now hidden — reference only)</h3>
-        <div class="flow">
-          <div class="node"><b>1</b>Fees StartUp</div><span class="arrow">→</span>
-          <div class="node"><b>2</b>Fees Mapping</div><span class="arrow">→</span>
-          <div class="node"><b>3</b>Amount Config</div><span class="arrow">→</span>
-          <div class="node"><b>4</b>Date Config</div><span class="arrow">→</span>
-          <div class="node"><b>5</b>Collect fees</div>
-        </div>
-
-        <h3>10.2 What each setup screen does</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:26%">Screen</th><th>Purpose</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Fees StartUp</strong><br><span class="path">Fees Management → Fees StartUp</span></td><td>Makes the name lists. It has three tabs. <b>Fee Head</b>: the big groups, for example Tuition Fee or Exam Fee. <b>Fee Sub Head</b>: the single items inside a head, for example Monthly Tuition or Admission Fee. <b>Fee Waiver</b>: the discount names, for example Sibling Discount. Each tab needs only a <em>Name</em> and a <em>Serial</em>. The serial sets the print order.</td></tr>
-              <tr><td><strong>Fees Mapping</strong><br><span class="path">Fees Management → Fees Mapping</span></td><td>Joins a Fee Head to its Sub Heads, a Ledger, and a Fund. This is the link to Accounts. The second tab, <b>Fee fine mapping</b>, joins a Fee Head to the Ledger and Fund used for fines.</td></tr>
-              <tr><td><strong>Amount Config</strong><br><span class="path">Fees Management → Amount Config</span></td><td>Sets the money. Choose Class, Group, Student Category, and Fee Head. Then type Fee Amount, Fine Amount, and Fund. The table below the form shows every saved amount.</td></tr>
-              <tr><td><strong>Date Config</strong><br><span class="path">Fees Management → Date Config</span></td><td>Sets the calendar. Choose Academic Year and Fee Head, then click <em>Search</em>. The sub heads of that head appear with two date boxes: <b>Fee Payable Date</b> and <b>Fine Active Date</b>. Click Save. Saved dates show in the list below, and you can edit or delete them.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>10.3 There is no monthly or yearly selector</h3>
-        <p>The fee setup has no box named <em>type: monthly, one-time, yearly</em>. The period comes from the <strong>name</strong> of the Fee Sub Head. Make one sub head for each period:</p>
-        <ul>
-          <li><strong>Monthly</strong>: <em>Monthly Tuition Fee</em>. In Date Config set the payable date to the 5th of the month.</li>
-          <li><strong>One-time</strong>: <em>Admission Fee</em> or <em>Security Deposit</em>. Set one payable date in the session.</li>
-          <li><strong>Yearly</strong>: <em>Annual Charges</em> or <em>Exam Fee</em>. Set the payable date to the start of the year or to the exam date.</li>
-        </ul>
-        <div class="box tip">
-          <span class="t">Start each name with its period</span>
-          <p>Then the parent, the receipt, and the reports all show the period. The staff also finds the item fast in a long list.</p>
-        </div>
-
-        <h3>10.4 Fee setup, step by step</h3>
-        <ol class="steps">
-          <li><strong>Add the heads</strong>Open <span class="path">Fees Management → Fees StartUp</span>. Be on the <em>Fee Head</em> tab. Type a name and a serial. Click Save. Repeat for each big group.</li>
-          <li><strong>Add the sub heads</strong>Click the <em>Fee Sub Head</em> tab. Add each single item. Put the period in the name.</li>
-          <li><strong>Add the waiver names</strong>Click the <em>Fee Waiver</em> tab. Add each discount name the school gives.</li>
-          <li><strong>Set the order</strong>Change the serial numbers in any tab, then click <em>Serial Update</em>. This order is used on the receipts.</li>
-          <li><strong>Map the head</strong>Open <span class="path">Fees Management → Fees Mapping</span>. Pick a Fee Head, tick its Sub Heads, pick the Ledger and the Fund. Click Save. Repeat for each head.</li>
-          <li><strong>Map the fines</strong>Click the <em>Fee fine mapping</em> tab. Pick the Fee Head, the Ledger, and the Fund for fines. Click Save.</li>
-          <li><strong>Set the amounts</strong>Open <span class="path">Fees Management → Amount Config</span>. Pick Class, Group, Category, and Fee Head. Type the Fee Amount and the Fine Amount, pick the Fund, and click Save. Check the new row in the table.</li>
-          <li><strong>Set the dates</strong>Open <span class="path">Fees Management → Date Config</span>. Pick the year and the head, click Search, fill both dates, and click Save.</li>
-        </ol>
-        <p>After these steps the system can make invoices and the staff can collect fees. Do this setup again only when a fee name, amount, or date changes.</p>
-
-        <h3>10.5 Collect a fee (daily work)</h3>
-        <ol class="steps">
-          <li><strong>Open Collect Payment</strong><span class="path">Fees Management → Collect Payment</span></li>
-          <li><strong>Find the student</strong>Pick class and section, then open the student.</li>
-          <li><strong>Select the bills</strong>The unpaid invoices appear. Tick the bills the parent is paying now.</li>
-          <li><strong>Enter the payment</strong>Type the paid amount. The system writes which bill gets how much.</li>
-          <li><strong>Save</strong>Click <em>Save</em>. The receipt is ready to print.</li>
-          <li><strong>Give the receipt</strong>The parent gets the printed receipt. The student's due amount updates at once.</li>
-        </ol>
-
-        <h3>10.6 Paid and unpaid lists</h3>
-        <ul>
-          <li><span class="path">Fees Management → Fee Reports</span>: total due, month-wise billing, and month-wise collection.</li>
-          <li><span class="path">Fees Management → Fee Invoices</span>: filter by class, month, and status to find who has not paid.</li>
-        </ul>
-        <div class="box warn">
-          <span class="t">Money rules</span>
-          <p>Only trained staff should give waivers. Keep a written reason for every waiver and fine removal. The system records the user name.</p>
-        </div>
-
-        <h3>10.6 New Fee Setup screen</h3>
-        <p><span class="path">Fees Management → Fee Setup</span> has three tabs. Do them in order.</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:26%">Tab</th><th>What to do</th></tr></thead>
-            <tbody>
-              <tr><td><strong>1. Fee Items</strong></td><td>Make each charge. Type the name, pick <b>Monthly</b> or <b>One time</b>, type the amount, the due day (for example 10), and the fine. Press <em>Save fee item</em>. Tip: make one item for each month, so each month can have its own amount.</td></tr>
-              <tr><td><strong>2. Class Plans</strong></td><td>Make one plan for each class. Pick the class, and leave Section, Group and Category empty to cover the whole class. Then press <em>Set amounts</em> and fill the amount for each item. Leave an amount empty to skip that item. Press <em>Save amounts</em>.</td></tr>
-              <tr><td><strong>3. Student Waivers</strong></td><td>Give a discount. Pick the student, pick one item or <em>All items</em>, choose Amount or Percent, type the value and a reason. Press <em>Save waiver</em>.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>10.7 New Fee Invoices screen</h3>
-        <ol class="steps">
-          <li><strong>Generate the bills</strong>Open <span class="path">Fees Management → Fee Invoices</span>. Pick the month. Pick one class or leave <em>All classes</em>. Press <em>Generate now</em>. Every student of the plan gets one bill for that month.</li>
-          <li><strong>One-time bills</strong>Tick <em>Also bill one-time items</em> to add admission, exam and other one-time charges to the same run.</li>
-          <li><strong>Check the list</strong>Use Month, Class, Status and Student ID to filter. The right side shows the invoice count, the total due and the total paid.</li>
-          <li><strong>Open a bill</strong>Press <em>View</em>. You see the items, the waiver, the fine, the paid amount and the balance. Press <em>Print / Save PDF</em> to print or save.</li>
-          <li><strong>Cancel a bill</strong>A bill with no payment can be cancelled. A bill with any payment cannot.</li>
-        </ol>
-        <div class="box info"><span class="t">Automatic billing</span><p>The system can make the bills by itself on the 1st of every month. It never makes the same bill twice for the same student. If the server is not set up for that, press <em>Generate now</em> each month.</p></div>
-
-        <h3>10.8 New Collect Payment screen</h3>
-        <ol class="steps">
-          <li><strong>Find the student</strong><span class="path">Fees Management → Collect Payment</span>. Pick Class and Section, then press <em>Show students</em>. The total due shows for each student.</li>
-          <li><strong>Open the student</strong>Press <em>Collect</em>. Every unpaid bill is listed with month, due date and balance.</li>
-          <li><strong>Tick the bills</strong>Tick the bills the parent is paying. The selected due appears under the amount box.</li>
-          <li><strong>Take the money</strong>Type the amount received, the date, and <em>Paid by</em> (Cash, Bank). Press <em>Save payment and print receipt</em>.</li>
-          <li><strong>Give the receipt</strong>The receipt shows which month was paid and how much. Press <em>Print receipt</em>.</li>
-        </ol>
-        <div class="box note"><span class="t">Amount limit</span><p>The amount cannot be more than the total due of the ticked bills. The system refuses it, so a wrong big number cannot be saved.</p></div>
-
-        <h3>10.9 New Fee Reports screen</h3>
-        <p><span class="path">Fees Management → Fee Reports</span> shows four things: total due, the number of unpaid bills, month-wise billing, and month-wise collection. The Due list at the bottom shows every unpaid bill; type a month such as <em>2026-12</em> and press <em>Filter</em>.</p>
-
-        <h3>10.10 What the student and parent see</h3>
-        <ul>
-          <li><strong>Student panel</strong><span class="path">My Invoice → My Fee Invoices</span> lists every bill with month, due date, total, paid, due and a status badge. Press <em>View</em> to see the full invoice, then <em>Print / Save PDF</em>.</li>
-          <li><strong>Parent panel</strong><span class="path">Fees → Fee Invoices</span> shows the same list for the selected child.</li>
-          <li>The old <em>Unpaid Invoice</em> and <em>Paid Invoice</em> pages are hidden from the menu but still work by URL. They show old receipts only.</li>
-        </ul>
-      </section>
-
-      <!-- ============ ACCOUNTS ============ -->
-      <section class="doc" id="accounts">
-        <h2><span class="num">11</span>Accounts</h2>
-        <p class="lead">The accounts module keeps the school ledger. Fee collection can post to the ledger automatically.</p>
-
-        <h3>11.1 First setup</h3>
-        <ol class="steps">
-          <li><strong>Create funds</strong><span class="path">Accounts Management → Fund</span> For example <em>General Fund</em>.</li>
-          <li><strong>Create categories</strong><span class="path">Accounts Management → Category</span> Income and expense heads.</li>
-          <li><strong>Create groups</strong><span class="path">Accounts Management → Group</span> Group the heads for reports.</li>
-          <li><strong>Check the chart of accounts</strong><span class="path">Accounts Management → Chart Of Accounts</span></li>
-        </ol>
-
-        <h3>11.2 Daily entries</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:24%">Entry</th><th style="width:32%">Menu path</th><th>When to use</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Payment</strong></td><td>Accounts Management → Payment</td><td>Money paid out, for example a bill.</td></tr>
-              <tr><td><strong>Receipt</strong></td><td>Accounts Management → Receipt</td><td>Money received, for example a donation.</td></tr>
-              <tr><td><strong>Contra</strong></td><td>Accounts Management → Contra</td><td>Cash to bank or bank to cash.</td></tr>
-              <tr><td><strong>Journal</strong></td><td>Accounts Management → Journal</td><td>Adjustment entries.</td></tr>
-              <tr><td><strong>Fund Transfer</strong></td><td>Accounts Management → Fund Transfer</td><td>Move money between funds.</td></tr>
-              <tr><td><strong>Ledger</strong></td><td>Accounts Management → Ledger</td><td>See all entries for one account.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>11.3 Reports</h3>
-        <p>Open <span class="path">Accounts Management → Accounting Reports</span> and choose the report:</p>
-        <ul>
-          <li><strong>Balance Sheet</strong>: assets and liabilities on a date.</li>
-          <li><strong>Trial Balance</strong>: debit and credit totals. They must match.</li>
-          <li><strong>Income Statement</strong>: income minus expense for a period.</li>
-          <li><strong>Cash Flow Statement</strong>: money in and out.</li>
-          <li><strong>Cash Book</strong> and <strong>Ledger Book</strong>: detailed books.</li>
-          <li><strong>Cash Summary</strong>: day-wise cash position.</li>
-        </ul>
-        <div class="box note">
-          <span class="t">Trial balance does not match?</span>
-          <p>Check the last entries for a missing debit or credit line. Do not force a balance with a fake entry. Ask the accountant to find the real cause.</p>
-        </div>
-      </section>
-
-      <!-- ============ PAYROLL ============ -->
-      <section class="doc" id="payroll">
-        <h2><span class="num">12</span>Payroll</h2>
-
-        <h3>12.1 Setup</h3>
-        <ol class="steps">
-          <li><strong>Open Payroll Start Up</strong><span class="path">Payroll Management → Payroll Start Up</span> Add salary heads: basic, house rent, allowance, tax, and deduction.</li>
-          <li><strong>Open Payroll Mapping</strong><span class="path">Payroll Management → Payroll Mapping</span> Link each head to a staff department or designation.</li>
-          <li><strong>Open Payroll Assign</strong><span class="path">Payroll Management → Payroll Assign</span> Set the salary for each staff member.</li>
-        </ol>
-
-        <h3>12.2 Monthly salary</h3>
-        <ol class="steps">
-          <li><strong>Select the month</strong><span class="path">Payroll Management → Salary</span></li>
-          <li><strong>Generate the salary</strong>Click <em>Generate</em>. The system calculates the amount from the assigned salary and attendance.</li>
-          <li><strong>Check the list</strong>Open one staff row and check the heads and the total.</li>
-          <li><strong>Pay the salary</strong>Click <em>Pay</em> and select the payment method.</li>
-          <li><strong>Print the slip</strong><span class="path">Payroll Management → Salary Slip</span> Print or send the slip.</li>
-          <li><strong>Check the statement</strong><span class="path">Payroll Management → Salary Statement</span> for the month total.</li>
-        </ol>
-
-        <h3>12.3 Advance and due</h3>
-        <ul>
-          <li><strong>Advance</strong>: give money before the salary date.</li>
-          <li><strong>Return Advance Payment</strong>: record a repayment.</li>
-          <li><strong>Due</strong>: see unpaid salary amounts.</li>
-          <li><strong>Payment Info</strong>: see all salary payments.</li>
-        </ul>
-      </section>
-
-      <!-- ============ ROUTINE ============ -->
-      <section class="doc" id="routine">
-        <h2><span class="num">13</span>Routine, syllabus, assignments</h2>
-
-        <h3>13.1 Syllabus</h3>
-        <ol class="steps">
-          <li><strong>Open Syllabus</strong><span class="path">Routine Management → Syllabus</span></li>
-          <li><strong>Select class and subject</strong>Choose the class, section, and subject.</li>
-          <li><strong>Write the plan</strong>Add chapter names and dates.</li>
-          <li><strong>Upload the file</strong>Attach a PDF if you have one.</li>
-          <li><strong>Save</strong>Students and teachers can now see the syllabus.</li>
-        </ol>
-
-        <h3>13.2 Assignments</h3>
-        <ol class="steps">
-          <li><strong>Open Assignments</strong><span class="path">Routine Management → Assignments</span></li>
-          <li><strong>Click Add</strong>Select class, section, and subject.</li>
-          <li><strong>Enter details</strong>Title, instructions, total marks, and submission date.</li>
-          <li><strong>Attach a file</strong>Optional: add a worksheet.</li>
-          <li><strong>Save</strong>Students see it in the Student panel.</li>
-          <li><strong>Check submissions</strong>Open the assignment to see who submitted.</li>
-        </ol>
-
-        <h3>13.3 Class routine</h3>
-        <ol class="steps">
-          <li><strong>Open Class Routine</strong><span class="path">Routine Management → Class Routine</span></li>
-          <li><strong>Select class and section</strong>Choose the class, section, and shift.</li>
-          <li><strong>Fill the grid</strong>For each period, select the subject and teacher.</li>
-          <li><strong>Save</strong>The routine appears in the student, teacher, and parent panels.</li>
-          <li><strong>Print</strong>Use the print button to put a copy on the wall.</li>
-        </ol>
-
-        <h3>13.4 Exam routine and admit card</h3>
-        <ol class="steps">
-          <li><strong>Open Exam Routine</strong><span class="path">Routine Management → Exam Routine</span></li>
-          <li><strong>Set date and time</strong>For each subject, set the date, start time, and room.</li>
-          <li><strong>Save</strong>Students can see the schedule.</li>
-          <li><strong>Open Admit &amp; Seat Plan</strong><span class="path">Routine Management → Admit &amp; Seat Plan</span></li>
-          <li><strong>Print admit cards</strong>Select class and section, then print a card for each student.</li>
-        </ol>
-      </section>
-
-      <!-- ============ EXAM ============ -->
-      <section class="doc" id="exam">
-        <h2><span class="num">14</span>Examination</h2>
-        <p class="lead">Follow this order for every exam. A step needs the step before it.</p>
-
-        <div class="flow">
-          <div class="node"><b>1</b>Exam StartUp</div><span class="arrow">→</span>
-          <div class="node"><b>2</b>Mark Config</div><span class="arrow">→</span>
-          <div class="node"><b>3</b>Mark Input</div><span class="arrow">→</span>
-          <div class="node"><b>4</b>Exam Result</div><span class="arrow">→</span>
-          <div class="node"><b>5</b>Tabulation</div><span class="arrow">→</span>
-          <div class="node"><b>6</b>Merit List</div>
-        </div>
-
-        <h3>14.1 Create an exam</h3>
-        <ol class="steps">
-          <li><strong>Open Exam StartUp</strong><span class="path">Exam Module → Exam StartUp</span></li>
-          <li><strong>Click Add Exam</strong>Type the name, for example <em>Half Yearly 2026</em>.</li>
-          <li><strong>Set the session and dates</strong>Choose the academic session and the exam dates.</li>
-          <li><strong>Select classes</strong>Tick the classes that take this exam.</li>
-          <li><strong>Save</strong>The exam appears in the exam list.</li>
-        </ol>
-
-        <h3>14.2 Mark configuration</h3>
-        <ol class="steps">
-          <li><strong>Open Mark Config</strong><span class="path">Exam Module → Mark Config</span></li>
-          <li><strong>Select exam and class</strong>Choose the exam, class, and subject.</li>
-          <li><strong>Set marks</strong>Total marks, pass marks, written marks, and practical marks.</li>
-          <li><strong>Set grade rules</strong>Add the grade range, for example 80–100 = A+.</li>
-          <li><strong>Save</strong>Repeat for each subject.</li>
-        </ol>
-        <p>Use <span class="path">Exam Module → Remarks Config</span> to set the comment list for result cards.</p>
-
-        <h3>14.3 Marks input</h3>
-        <ol class="steps">
-          <li><strong>Open Mark Input</strong><span class="path">Exam Module → Mark Input</span></li>
-          <li><strong>Select exam, class, section, subject</strong>The student list appears.</li>
-          <li><strong>Type the marks</strong>Enter marks for each student. Leave blank for an absent student, or mark absent.</li>
-          <li><strong>Check the total</strong>The system adds written and practical marks.</li>
-          <li><strong>Save</strong>Click <em>Save</em>. Marks are saved for this subject only.</li>
-          <li><strong>Repeat</strong>Do the same for each subject and section.</li>
-        </ol>
-        <div class="box warn">
-          <span class="t">Teacher access</span>
-          <p>A teacher can enter marks only for assigned subjects. If a subject is missing, assign the subject first. See section 8.4.</p>
-        </div>
-
-        <h3>14.4 Result</h3>
-        <ol class="steps">
-          <li><strong>Open Exam Result</strong><span class="path">Exam Module → Exam Result</span></li>
-          <li><strong>Select exam, class, section</strong>The result table appears.</li>
-          <li><strong>Check each row</strong>Confirm total marks, grade, and pass or fail.</li>
-          <li><strong>Publish</strong>Click <em>Publish</em> so students and parents can see the result.</li>
-          <li><strong>Print result cards</strong>Use <em>Print</em> for one student or the full section.</li>
-        </ol>
-
-        <h3>14.5 Tabulation and merit list</h3>
-        <ul>
-          <li><span class="path">Exam Module → Tabulation / Broad Sheet</span>: all subjects in one wide sheet. Use it for the exam committee.</li>
-          <li><span class="path">Exam Module → Grand Final Result</span>: combined result of all exams in the session.</li>
-          <li><span class="path">Exam Module → Merit List Sheet</span>: students ranked by marks.</li>
-          <li><span class="path">Exam Module → Empty Mark Sheet</span>: blank sheet for manual work.</li>
-        </ul>
-
-        <h3>14.6 Result card settings</h3>
-        <ol class="steps">
-          <li><strong>Open Result Card Settings</strong><span class="path">Exam Module → Result Card Settings</span></li>
-          <li><strong>Choose the layout</strong>Select the school header, logo, and signature.</li>
-          <li><strong>Choose the fields</strong>Tick attendance, remarks, grade, and position.</li>
-          <li><strong>Save and preview</strong>Print one card and check the alignment.</li>
-        </ol>
-
-        <h3>14.7 Online examination and assessment</h3>
-        <ul>
-          <li><strong>Online Examination</strong>: create a quiz or test that students take in the Student panel.</li>
-          <li><strong>Assessment Domains</strong> and <strong>Domain Assessment Entry</strong>: for skill-based grading, for example reading or behaviour.</li>
-        </ul>
-      </section>
-
-      <!-- ============ CERTIFICATES ============ -->
-      <section class="doc" id="certificates">
-        <h2><span class="num">15</span>Certificates and ID cards</h2>
-
-        <h3>15.1 Print a certificate</h3>
-        <ol class="steps">
-          <li><strong>Choose the certificate type</strong><span class="path">Layout &amp; Certificates → [certificate name]</span></li>
-          <li><strong>Select the student</strong>Search by name or admission number.</li>
-          <li><strong>Check the details</strong>Verify name, class, section, and date.</li>
-          <li><strong>Print or download</strong>Click <em>Print</em> or <em>Download PDF</em>.</li>
-        </ol>
-
-        <p>Available types:</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:34%">Certificate</th><th>Common use</th></tr></thead>
-            <tbody>
-              <tr><td>General Recommendation Letter</td><td>General reference for a student.</td></tr>
-              <tr><td>Testimonial</td><td>Character and study testimonial.</td></tr>
-              <tr><td>Attendance Certificate</td><td>Proof of attendance for a period.</td></tr>
-              <tr><td>HSC Recommendation Letter</td><td>For college admission.</td></tr>
-              <tr><td>Transfer Certificate</td><td>When a student leaves the school.</td></tr>
-              <tr><td>Abroad Letter</td><td>For visa or foreign admission.</td></tr>
-              <tr><td>Character Certificate</td><td>Good conduct proof.</td></tr>
-              <tr><td>Study Certificate</td><td>Proof that the student studies here.</td></tr>
-              <tr><td>Bonafide Certificate</td><td>Proof of current enrolment.</td></tr>
-              <tr><td>Migration Certificate</td><td>For board or university migration.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>15.2 Edit a certificate template</h3>
-        <ol class="steps">
-          <li><strong>Open Manage Templates</strong><span class="path">Layout &amp; Certificates → Manage Templates</span></li>
-          <li><strong>Select the template</strong>Choose the certificate you want to change.</li>
-          <li><strong>Edit the text</strong>Change the title, body text, and signature line.</li>
-          <li><strong>Save and test</strong>Print one certificate and check the layout.</li>
-        </ol>
-        <div class="box tip">
-          <span class="t">Use the principal signature</span>
-          <p>Upload it once at <span class="path">Academic Configuration → Principal Signature</span>. It then appears on certificates and result cards.</p>
-        </div>
-
-        <h3>15.3 Student ID cards and the QR code</h3>
-        <p><strong>Where is it?</strong> <span class="path">Administrator → Student ID Cards</span></p>
-        <ol class="steps">
-          <li><strong>Pick the class</strong><em>Class</em> is required. The preview shows only this class.</li>
-          <li><strong>Narrow the list</strong>Pick a <em>Group</em> or a <em>Section</em> to print for one group or one section. Leave both empty to print the whole class.</li>
-          <li><strong>Set the validity date</strong><em>Card Validity Date</em> is required. This date prints on each card as <em>Valid until</em>.</li>
-          <li><strong>Click Search</strong>A new browser tab opens with the card preview. The top line shows how many cards are in it.</li>
-          <li><strong>Choose the side</strong>Click <em>Front</em>, <em>Back</em>, or <em>Both</em>.</li>
-          <li><strong>Print or save</strong>Click <em>Print</em> for the printer, or <em>Download PDF</em> to keep the file.</li>
-        </ol>
-        <p>Each student card has the photo, class, section, group, roll number, blood group, date of birth, guardian phone, registration number, the principal signature, and a QR code. The QR code is on the front and on the back.</p>
-        <div class="box tip">
-          <span class="t">Where to see one student's QR code</span>
-          <p>Three places show the same code. In the student list, the column <em>QR Code</em>. In the Student panel, the menu <span class="path">QR Attendance</span> with the title <em>My Attendance QR Code</em>. And on the printed ID card. The system makes the code by itself when you add or edit a student.</p>
-        </div>
-        <p><strong>Teacher ID Cards</strong> and <strong>Staff ID Cards</strong> use the same steps. For teachers, the first box is <em>Department</em> in place of Class.</p>
-      </section>
-
-      <!-- ============ ADMIN TOOLS ============ -->
-      <section class="doc" id="admin-tools">
-        <h2><span class="num">16</span>Notices, events, messages</h2>
-
-        <h3>16.1 Notice</h3>
-        <ol class="steps">
-          <li><strong>Open Notice</strong><span class="path">Administrator → Notice</span></li>
-          <li><strong>Click Add</strong>Type the title and the full notice text.</li>
-          <li><strong>Set the audience</strong>Choose students, teachers, parents, or all.</li>
-          <li><strong>Set the date</strong>Choose the publish date and the end date.</li>
-          <li><strong>Save</strong>The notice appears on the dashboard and in the panels.</li>
-        </ol>
-
-        <h3>16.2 Events</h3>
-        <p><span class="path">Administrator → Events</span> adds school events with a title, date, time, and place. Events show in the parent and student panels and on the website.</p>
-
-        <h3>16.3 Contact messages</h3>
-        <ol class="steps">
-          <li><strong>Open Contact Message</strong><span class="path">Administrator → Contact Message</span></li>
-          <li><strong>Open a message</strong>Click the row to read the full message.</li>
-          <li><strong>Reply or note</strong>Reply by phone or email. Add a short note if needed.</li>
-          <li><strong>Delete old messages</strong>Remove messages that are handled.</li>
-        </ol>
-
-        <h3>16.4 User activities</h3>
-        <p><span class="path">Administrator → User Activities</span> shows who logged in and what they changed. Use it to find the cause of a wrong entry.</p>
-      </section>
-
-      <!-- ============ WEBSITE ============ -->
-      <section class="doc" id="website">
-        <h2><span class="num">17</span>Website and CMS</h2>
-        <p class="lead">The public website is part of the system. You can change the pages without a web developer.</p>
-
-        <h3>17.1 What you can change</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:30%">Menu</th><th>What it controls</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Pages</strong></td><td>Extra pages such as rules or facilities.</td></tr>
-              <tr><td><strong>Banners</strong></td><td>Large images at the top of the home page.</td></tr>
-              <tr><td><strong>About Us</strong></td><td>The school story and mission.</td></tr>
-              <tr><td><strong>Faqs</strong></td><td>Common questions and answers.</td></tr>
-              <tr><td><strong>Gallery Images</strong></td><td>Photo gallery.</td></tr>
-              <tr><td><strong>Why Choose Us</strong></td><td>Short points about the school.</td></tr>
-              <tr><td><strong>Awards</strong></td><td>School awards and certificates.</td></tr>
-              <tr><td><strong>Policies</strong></td><td>Privacy, terms, refund, and cookies pages.</td></tr>
-              <tr><td><strong>Ready to Join Us</strong></td><td>The admission call-to-action block.</td></tr>
-              <tr><td><strong>Testimonials</strong></td><td>Parent and student comments.</td></tr>
-              <tr><td><strong>Image Setting</strong></td><td>Fixed images such as the campus photo.</td></tr>
-              <tr><td><strong>Mobile App Sections</strong></td><td>Content shown in the mobile app.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>17.2 Change a website page</h3>
-        <ol class="steps">
-          <li><strong>Open the menu</strong>For example <span class="path">Master Configuration → CMS Management → About Us</span></li>
-          <li><strong>Click Edit</strong>Change the text or upload a new image.</li>
-          <li><strong>Save</strong>Click <em>Update</em>.</li>
-          <li><strong>Check the website</strong>Open the public site in a new tab and press Ctrl + F5 to clear the cache.</li>
-        </ol>
-
-        <h3>17.3 Admission forms</h3>
-        <ol class="steps">
-          <li><strong>Open Admission Forms</strong><span class="path">CMS Management → Admission Forms</span></li>
-          <li><strong>Read the form</strong>Open a new form and check the details.</li>
-          <li><strong>Approve or reject</strong>Click <em>Approve</em> to create a student record, or <em>Reject</em> with a reason.</li>
-          <li><strong>Follow up</strong>Call the parent and complete the admission in the Students List.</li>
-        </ol>
-
-        <div class="box note">
-          <span class="t">Image size</span>
-          <p>Use JPG or PNG under 2 MB. For banners, use a wide image. A very large image makes the website slow.</p>
-        </div>
-      </section>
-
-      <!-- ============ USERS ============ -->
-      <section class="doc" id="users">
-        <h2><span class="num">18</span>Users, roles, branches</h2>
-
-        <h3>18.1 Add a user</h3>
-        <ol class="steps">
-          <li><strong>Open Users</strong><span class="path">Master Configuration → users</span></li>
-          <li><strong>Click Add</strong>Type the name, email, and phone number.</li>
-          <li><strong>Select the role</strong>Choose Admin, Staff, Teacher, Student, or Parent.</li>
-          <li><strong>Set the password</strong>Give a strong password and ask the user to change it after the first login.</li>
-          <li><strong>Save</strong>The user can now log in.</li>
-        </ol>
-
-        <h3>18.2 Create a role with limited access</h3>
-        <ol class="steps">
-          <li><strong>Open roles</strong><span class="path">Master Configuration → roles</span></li>
-          <li><strong>Click Add</strong>Type a role name, for example <em>Accountant</em>.</li>
-          <li><strong>Tick permissions</strong>Tick only the menus this role needs. For an accountant, tick Fees and Accounts.</li>
-          <li><strong>Save</strong>Open the role to check the permission list.</li>
-          <li><strong>Assign the role</strong>Open the user and select this role.</li>
-        </ol>
-        <div class="box tip">
-          <span class="t">Small permissions are safer</span>
-          <p>Give each person only the menus they need for the job. This limits mistakes and protects student data.</p>
-        </div>
-
-        <h3>18.3 Branches</h3>
-        <ol class="steps">
-          <li><strong>Open branches</strong><span class="path">Master Configuration → branches</span></li>
-          <li><strong>Add a branch</strong>Type the branch name, code, address, and contact.</li>
-          <li><strong>Assign users</strong>Link the branch admin to the branch.</li>
-          <li><strong>Save</strong>Data of each branch stays separate.</li>
-        </ol>
-
-        <h3>18.4 Payment gateways</h3>
-        <p><span class="path">Master Configuration → Payment Gateways</span> turns online fee payment on or off. Enter the keys from your payment provider. Keep the test mode on until one test payment works.</p>
-
-        <h3>18.5 Institutes and custom domain</h3>
-        <p>For a multi-branch or multi-school setup, use <span class="path">institutes</span> to create each school and <span class="path">Custom Domain</span> to link its own web address.</p>
-      </section>
-
-      <!-- ============ SYSTEM ============ -->
-      <section class="doc" id="system">
-        <h2><span class="num">19</span>Backup and system update</h2>
-
-        <h3>19.1 Take a backup</h3>
-        <ol class="steps">
-          <li><strong>Open System</strong><span class="path">System → System Information</span> Check the version and the server status.</li>
-          <li><strong>Download the database backup</strong>Use the backup option in the panel, or ask your host for a backup.</li>
-          <li><strong>Save it in two places</strong>One copy on the school computer, one copy on cloud storage.</li>
-          <li><strong>Write the date</strong>Name the file with the date, for example <em>backup-2026-12-14.zip</em>.</li>
-        </ol>
-        <div class="box warn">
-          <span class="t">Backup before every update</span>
-          <p>Never update the system without a fresh backup. Also take a backup before a bulk upload or a migration.</p>
-        </div>
-
-        <h3>19.2 Update the system</h3>
-        <ol class="steps">
-          <li><strong>Take a backup</strong>See the steps above.</li>
-          <li><strong>Open System Update</strong><span class="path">System → System Update</span></li>
-          <li><strong>Upload the update file</strong>Use the file given by your provider.</li>
-          <li><strong>Start the update</strong>Do not close the browser during the update.</li>
-          <li><strong>Check the version</strong><span class="path">System → Update History</span></li>
-          <li><strong>Test key pages</strong>Login, student list, one invoice, and one result card.</li>
-        </ol>
-
-        <h3>19.3 Modules</h3>
-        <p><span class="path">System → Modules</span> shows the installed modules. Turn a module on or off here. Turn off a module only when the school does not use it.</p>
-
-        <h3>19.4 Install on a fresh server (browser installer)</h3>
-        <p class="muted">For the person who sets up a new server. Open <span class="path">https://yourschool.com/install</span>. There is no purchase-code step in this build.</p>
-        <ol class="steps">
-          <li><strong>Welcome</strong>Press <em>Start</em> / <em>Next</em>.</li>
-          <li><strong>Requirements</strong>The system checks the PHP version and the needed PHP extensions. Fix any red item, then continue.</li>
-          <li><strong>Permissions</strong>The system checks that the storage folder, the cache folder, and the .env file can be written. Fix any red item on the server, then continue.</li>
-          <li><strong>Database</strong>Enter the database host, name, user, and password given by your hosting company. Press <em>Test / Save</em>.</li>
-          <li><strong>Install</strong>Press <em>Install</em> and wait. The system writes the .env file, makes the app key, imports the database, and links public files. Do not close the browser.</li>
-          <li><strong>Complete</strong>Log in with the admin email and password. Change the admin password the same day (section 5).</li>
-        </ol>
-      </section>
-
-      <!-- ============ AI ============ -->
-      <section class="doc" id="ai">
-        <h2><span class="num">20</span>AI assistant</h2>
-        <p class="lead">The AI tools help with writing and with data questions. They do not replace school records.</p>
-        <ul>
-          <li><strong>Chat</strong>: ask a question in plain language.</li>
-          <li><strong>Content Writer</strong>: write a notice, email, or website text.</li>
-          <li><strong>Data Insights</strong>: ask for a summary of school data.</li>
-        </ul>
-        <div class="box warn">
-          <span class="t">Check every AI answer</span>
-          <p>AI text can be wrong. Read it before you send it to parents. Do not enter private student data in the chat.</p>
-        </div>
-      </section>
-
-      <!-- ============ TEACHER ============ -->
-      <section class="doc" id="teacher-panel">
-        <h2><span class="num">21</span>Teacher panel</h2>
-        <p class="lead">The teacher logs in with the school email and password. The teacher sees only assigned classes and subjects.</p>
-
-        <h3>21.1 Daily attendance</h3>
-        <ol class="steps">
-          <li><strong>Open Student Attendance</strong><span class="path">Dashboard → Student Attendance</span></li>
-          <li><strong>Select class and section</strong>Use the class where you are the class teacher.</li>
-          <li><strong>Mark the students</strong>Click present or absent for each student.</li>
-          <li><strong>Save</strong>Check the total before you save.</li>
-        </ol>
-
-        <h3>21.2 Marks input</h3>
-        <ol class="steps">
-          <li><strong>Open Exam Module → Mark Input</strong>Select the exam, class, section, and your subject.</li>
-          <li><strong>Type the marks</strong>Enter the marks for each student.</li>
-          <li><strong>Save</strong>Tell the exam officer when the subject is complete.</li>
-        </ol>
-
-        <h3>21.3 Class work</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:30%">Menu</th><th>Use</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Assignment</strong></td><td>Create homework and check submissions.</td></tr>
-              <tr><td><strong>Syllabus</strong></td><td>See and update the subject plan.</td></tr>
-              <tr><td><strong>Class Schedule</strong></td><td>See your periods for the week.</td></tr>
-              <tr><td><strong>Resources</strong></td><td>Share files and links with students.</td></tr>
-              <tr><td><strong>Class Lessons</strong></td><td>Record lesson topics and notes.</td></tr>
-              <tr><td><strong>Prayers</strong></td><td>Record prayer attendance or progress.</td></tr>
-              <tr><td><strong>Behaviors</strong></td><td>Add behaviour notes for a student.</td></tr>
-              <tr><td><strong>Gamification</strong></td><td>Give points for class participation.</td></tr>
-              <tr><td><strong>Attendance Report</strong></td><td>Check attendance for your class.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="box tip">
-          <span class="t">Class teacher duty</span>
-          <p>Mark attendance before the first period. Empty attendance blocks the daily report and the parent view.</p>
-        </div>
-      </section>
-
-      <!-- ============ STUDENT ============ -->
-      <section class="doc" id="student-panel">
-        <h2><span class="num">22</span>Student panel</h2>
-
-        <h3>22.1 See your day</h3>
-        <ol class="steps">
-          <li><strong>Log in</strong>Use your student email and password.</li>
-          <li><strong>Open the dashboard</strong>Check today's classes, notices, and pending work.</li>
-          <li><strong>Open Class Routine</strong>See the periods and rooms for the week.</li>
-          <li><strong>Open Subjects</strong>See your subject list and teachers.</li>
-        </ol>
-
-        <h3>22.2 Assignments</h3>
-        <ol class="steps">
-          <li><strong>Open My Assignment</strong>See the list with due dates.</li>
-          <li><strong>Open one assignment</strong>Read the instructions and download the file.</li>
-          <li><strong>Open Assignment Submit</strong>Upload your file before the due date.</li>
-          <li><strong>Check the status</strong>The page shows submitted or pending.</li>
-        </ol>
-
-        <h3>22.3 Attendance and QR</h3>
-        <ol class="steps">
-          <li><strong>Open QR Attendance</strong>Allow camera access.</li>
-          <li><strong>Scan the class QR</strong>Your attendance is marked for today.</li>
-          <li><strong>Check your attendance</strong>If it is missing, tell your class teacher the same day.</li>
-        </ol>
-
-        <h3>22.4 Fees and fines</h3>
-        <ul>
-          <li><strong>My Fee Invoices</strong>: every bill for the session, with month, due date, total, paid, due, and status. Press <em>View</em> for the full invoice.</li>
-          <li><strong>Print / Save PDF</strong>: on the invoice page.</li>
-          <li><strong>My Fine</strong>: attendance, quiz, and lab fines, if the school uses them.</li>
-        </ul>
-
-        <h3>22.5 Exam and library</h3>
-        <ul>
-          <li><strong>Exam Routine</strong>: date and time for each paper.</li>
-          <li><strong>Online Examination</strong>: take a test set by the teacher.</li>
-          <li><strong>Library History</strong>: books issued and returned. <small>(Shown only if the school turns the library module on.)</small></li>
-        </ul>
-
-        <h3>22.6 Feedback</h3>
-        <p><span class="path">Teachers Feedback</span> lets you rate a class and write a comment. Keep it respectful. The school reads it.</p>
-      </section>
-
-      <!-- ============ PARENT ============ -->
-      <section class="doc" id="parent-panel">
-        <h2><span class="num">23</span>Parent panel</h2>
-
-        <h3>23.1 First login</h3>
-        <ol class="steps">
-          <li><strong>Log in</strong>Use the email and password given by the school office.</li>
-          <li><strong>Open Child Profile</strong>Check the name, class, section, and photo.</li>
-          <li><strong>Report a mistake</strong>If any detail is wrong, contact the school office. Do not create a new record.</li>
-        </ol>
-
-        <h3>23.2 Check progress</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:30%">Menu</th><th>What you see</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Attendance</strong></td><td>Present and absent days with the percentage.</td></tr>
-              <tr><td><strong>Class Routine</strong> / <strong>Exam Routine</strong></td><td>Daily class plan and exam dates.</td></tr>
-              <tr><td><strong>Exam Results</strong></td><td>Marks, grade, and result card.</td></tr>
-              <tr><td><strong>Subjects</strong></td><td>Subject list and teachers.</td></tr>
-              <tr><td><strong>Assignments</strong></td><td>Homework and due dates.</td></tr>
-              <tr><td><strong>Behaviour</strong></td><td>Teacher notes about conduct.</td></tr>
-              <tr><td><strong>Notice Board</strong> / <strong>Events</strong></td><td>School news and event dates.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>23.3 Pay fees</h3>
-        <ol class="steps">
-          <li><strong>Open Fees</strong>See the total due for the session.</li>
-          <li><strong>Open Fees → Fee Invoices</strong>Check each bill and the due date for the selected child.</li>
-          <li><strong>Pay online</strong>Click <em>Pay</em> and follow the payment page, if online payment is on.</li>
-          <li><strong>Or pay at the office</strong>Get a printed receipt from the accountant.</li>
-          <li><strong>Check the invoice</strong>Make sure the bill shows <em>Paid</em>. If not, show your receipt to the office.</li>
-        </ol>
-        <div class="box note">
-          <span class="t">Keep the receipt</span>
-          <p>Always keep the printed or digital receipt. It is the proof of payment.</p>
-        </div>
-      </section>
-
-      <!-- ============ FEE FLOW ============ -->
-      <section class="doc" id="fee-flow">
-        <h2><span class="num">24</span>Fee collection flow (end to end)</h2>
-        <p class="lead">This is the full money flow, from setup to report. Use it at the start of every session.</p>
-
-        <div class="flow">
-          <div class="node"><b>ONCE</b>Fee Setup</div><span class="arrow">→</span>
-          <div class="node"><b>ONCE</b>Class amounts</div><span class="arrow">→</span>
-          <div class="node"><b>MONTHLY</b>Generate invoices</div><span class="arrow">→</span>
-          <div class="node"><b>DAILY</b>Collect Payment</div><span class="arrow">→</span>
-          <div class="node"><b>MONTHLY</b>Fee Reports</div>
-        </div>
-
-        <ol class="steps">
-          <li><strong>Make the fee items</strong>Fee Setup → Fee Items: name, Monthly or One time, amount, due day, and fine.</li>
-          <li><strong>Set class amounts</strong>Fee Setup → Class Plans: press <em>Set amounts</em> and fill each class amount.</li>
-          <li><strong>Give waivers if needed</strong>Fee Setup → Student Waivers: per student, amount or percent.</li>
-          <li><strong>Generate the bills</strong>Fee Invoices → pick month and class → <em>Generate now</em>. (With server cron, bills are made on the 1st of the month.)</li>
-          <li><strong>Check one invoice</strong>Open a student bill and confirm the total.</li>
-          <li><strong>Collect at the counter</strong>Collect Payment: search the student, tick bills, enter the amount, save, and print the receipt.</li>
-          <li><strong>Check the books</strong>Fee Reports and the accounts ledger on the same day.</li>
-          <li><strong>Follow the defaulters</strong>Fee Invoices / Fee Reports: call the parents before the fine date.</li>
-          <li><strong>Close the month</strong>Compare the collected total with the bank and cash.</li>
-        </ol>
-
-        <div class="box tip">
-          <span class="t">Close the cash box every day</span>
-          <p>At the end of the day, count the cash and match it with the day's collection. Write down any difference at once.</p>
-        </div>
-      </section>
-
-      <!-- ============ RESULT FLOW ============ -->
-      <section class="doc" id="result-flow">
-        <h2><span class="num">25</span>Exam result flow (end to end)</h2>
-        <p class="lead">One wrong step here means wrong results. Follow the order and check the count at each step.</p>
-
-        <ol class="steps">
-          <li><strong>Make the exam</strong>Exam StartUp: name, session, dates, and classes.</li>
-          <li><strong>Set the marks</strong>Mark Config: total, pass, written, and practical marks per subject.</li>
-          <li><strong>Check the subject list</strong>Subject Config must match the exam subjects. Fix it before marks input.</li>
-          <li><strong>Assign teachers</strong>Assign Subject: one teacher for each subject and section.</li>
-          <li><strong>Enter the marks</strong>Mark Input: teacher or exam officer. Save each subject.</li>
-          <li><strong>Check the progress</strong>Open Exam Result and look for missing marks.</li>
-          <li><strong>Fix the gaps</strong>Contact the teacher and complete the marks that are blank.</li>
-          <li><strong>Check the result</strong>Open one student and add the marks by hand. Compare with the screen.</li>
-          <li><strong>Publish</strong>Click <em>Publish</em> only when every subject is complete.</li>
-          <li><strong>Print and file</strong>Print the result cards and the tabulation sheet. Keep one copy in the office.</li>
-        </ol>
-        <div class="box warn">
-          <span class="t">Do not publish early</span>
-          <p>Parents see the result at once. If a mark is missing after publish, the parent sees a wrong grade.</p>
-        </div>
-      </section>
-
-      <!-- ============ YEAR FLOW ============ -->
-      <section class="doc" id="year-flow">
-        <h2><span class="num">26</span>New session flow</h2>
-        <p class="lead">Do this once a year, at the end of the session.</p>
-
-        <ol class="steps">
-          <li><strong>Take a full backup</strong>Save it in two places. Name it with the old session year.</li>
-          <li><strong>Finish the final result</strong>Grand Final Result and the final result cards.</li>
-          <li><strong>Collect the last dues</strong>Fee Invoices / Fee Reports: clear or note the pending fees.</li>
-          <li><strong>Close the accounts</strong>Print the final balance sheet and income statement.</li>
-          <li><strong>Create the new session</strong>Academic Session: new name, dates, and active switch.</li>
-          <li><strong>Promote the students</strong>Student Migration: old session to new session, with the new class.</li>
-          <li><strong>Update the fees</strong>Fee Setup: new items and class amounts for the new session.</li>
-          <li><strong>Update the routine</strong>Class Routine and Exam Routine for the new session.</li>
-          <li><strong>Add new admissions</strong>Admission Forms and Students List.</li>
-          <li><strong>Check the panels</strong>Log in as one student, one teacher, and one parent. Confirm the new session data.</li>
-        </ol>
-
-        <div class="box info">
-          <span class="t">Keep the old session</span>
-          <p>Do not delete the old session. Old results and receipts stay linked to it. Keep it inactive.</p>
-        </div>
-      </section>
-
-      <!-- ============ PROBLEMS ============ -->
-      <section class="doc" id="problems">
-        <h2><span class="num">27</span>Common problems and fixes</h2>
-
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:34%">Problem</th><th>What to do</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Login does not work</strong></td><td>Check the email spelling. Use “Forgot password”. If the email does not arrive, ask the admin to reset it in Users.</td></tr>
-              <tr><td><strong>Page is blank or slow</strong></td><td>Reload with Ctrl + F5. Clear the browser cache. Try a second browser.</td></tr>
-              <tr><td><strong>Class or section is missing</strong></td><td>Check the active session first. Then check Sections under Academic Configuration.</td></tr>
-              <tr><td><strong>Student is not in the list</strong></td><td>Check the class filter and the session. Empty filters show all students.</td></tr>
-              <tr><td><strong>Fee total is wrong</strong></td><td>Check Fee Setup → Class Plans amounts and Student Waivers. Then check the student's class and category.</td></tr>
-              <tr><td><strong>Receipt does not print</strong></td><td>Allow pop-ups for the site. Use a PDF download if the printer fails.</td></tr>
-              <tr><td><strong>Teacher cannot enter marks</strong></td><td>Assign the subject to the teacher. See section 8.4.</td></tr>
-              <tr><td><strong>Result shows a wrong grade</strong></td><td>Check Mark Config grade ranges and the total marks. Fix the config, then save the marks again.</td></tr>
-              <tr><td><strong>Attendance is not saved</strong></td><td>Check the date. A saved day must be edited, not added again.</td></tr>
-              <tr><td><strong>QR scanner does not open</strong></td><td>Use HTTPS and allow camera access. Test on a second phone.</td></tr>
-              <tr><td><strong>Email is not sent</strong></td><td>Check the Email tab in System Settings. Use an app password for Gmail.</td></tr>
-              <tr><td><strong>Photo or logo does not show</strong></td><td>Upload a JPG or PNG under 2 MB. Clear the cache after upload.</td></tr>
-              <tr><td><strong>Menu is missing</strong></td><td>The role permission is off, or the module is off. Ask the admin. See section 18.</td></tr>
-              <tr><td><strong>Numbers on the dashboard look old</strong></td><td>The page is cached. Reload with Ctrl + F5. Check the active session.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="box info">
-          <span class="t">Before you call support</span>
-          <p>Write down three things: the page address, the exact error text, and what you did just before the error. A screenshot helps a lot.</p>
-        </div>
-      </section>
-
-      <!-- ============ SECURITY ============ -->
-      <section class="doc" id="security">
-        <h2><span class="num">28</span>Safety rules</h2>
-        <ul>
-          <li><strong>Use strong passwords</strong>: at least 8 characters with letters, numbers, and a symbol. Never use <em>123456</em>.</li>
-          <li><strong>Change the default admin password</strong> on the first day.</li>
-          <li><strong>One user, one account</strong>. Do not share a login between staff members.</li>
-          <li><strong>Log out</strong> when you leave the computer, especially at the fee counter.</li>
-          <li><strong>Take a backup every week</strong>. Keep one copy outside the school.</li>
-          <li><strong>Limit permissions</strong>. Give each role only the menus it needs.</li>
-          <li><strong>Do not delete records</strong> to fix a mistake. Edit them, or disable the login.</li>
-          <li><strong>Keep student data private</strong>. Do not send full student lists on personal WhatsApp or email.</li>
-          <li><strong>Use HTTPS</strong> for the school site. Do not log in on a public Wi-Fi without it.</li>
-          <li><strong>Keep the phone number and email</strong> of the school IT contact in the office.</li>
-        </ul>
-      </section>
-
-      <!-- ============ QUICK REF ============ -->
-      <section class="doc" id="quickref">
-        <h2><span class="num">29</span>Quick reference</h2>
-
-        <h3>Most used pages</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:46%">Task</th><th>Where to go</th></tr></thead>
-            <tbody>
-              <tr><td>Add a student</td><td>Students Information → Students List</td></tr>
-              <tr><td>Mark today's attendance</td><td>Student Attendance → Student Attendance</td></tr>
-              <tr><td>Collect a fee</td><td>Fees Management → Collect Payment</td></tr>
-              <tr><td>See who has not paid</td><td>Fees Management → Fee Invoices</td></tr>
-              <tr><td>Enter exam marks</td><td>Exam Module → Mark Input</td></tr>
-              <tr><td>Publish a result</td><td>Exam Module → Exam Result</td></tr>
-              <tr><td>Print a certificate</td><td>Layout &amp; Certificates → [type]</td></tr>
-              <tr><td>Post a notice</td><td>Administrator → Notice</td></tr>
-              <tr><td>Add a user</td><td>Master Configuration → users</td></tr>
-              <tr><td>Change the school logo</td><td>Master Configuration → System Settings</td></tr>
-              <tr><td>See the website forms</td><td>CMS Management → Admission Forms</td></tr>
-              <tr><td>Take a backup</td><td>System → System Information</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Setup order, one line</h3>
-        <p><strong>Settings → Session → Class and Section → Subjects → Staff → Fees → Students → Exam → Check.</strong></p>
-
-        <h3>Daily order for the office</h3>
-        <p><strong>Attendance check → Fee collection → Receipts and cash count → New messages → Notices → Backup at week end.</strong></p>
-
-        <h3>Do not do these</h3>
-        <ul>
-          <li>Do not delete the active session.</li>
-          <li>Do not publish a result before all marks are in.</li>
-          <li>Do not share the admin password.</li>
-          <li>Do not update the system without a backup.</li>
-          <li>Do not add the same student twice. Search first.</li>
-        </ul>
-      </section>
-
-      <!-- ============ GLOSSARY ============ -->
-      <section class="doc" id="glossary">
-        <h2><span class="num">30</span>Glossary</h2>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th style="width:26%">Word</th><th>Meaning</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Session</strong></td><td>One school year, for example 2026–2027. Only one session is active.</td></tr>
-              <tr><td><strong>Shift</strong></td><td>A timing group, for example morning or evening.</td></tr>
-              <tr><td><strong>Section</strong></td><td>A part of a class, for example Class 5 – A.</td></tr>
-              <tr><td><strong>Subject Config</strong></td><td>The subject list and marks for one class.</td></tr>
-              <tr><td><strong>Fee head</strong></td><td>One fee type, for example tuition or exam fee.</td></tr>
-              <tr><td><strong>Invoice</strong></td><td>The bill for one student for a period.</td></tr>
-              <tr><td><strong>Waiver</strong></td><td>A discount on a fee.</td></tr>
-              <tr><td><strong>Ledger</strong></td><td>The list of all money entries for one account.</td></tr>
-              <tr><td><strong>Mark Config</strong></td><td>Total marks, pass marks, and grade rules for a subject.</td></tr>
-              <tr><td><strong>Tabulation sheet</strong></td><td>One wide sheet with the marks of all subjects.</td></tr>
-              <tr><td><strong>Merit list</strong></td><td>Students ranked by marks.</td></tr>
-              <tr><td><strong>Migration</strong></td><td>Moving a student to the next class or the next session.</td></tr>
-              <tr><td><strong>Role</strong></td><td>A set of permissions, for example Accountant.</td></tr>
-              <tr><td><strong>Permission</strong></td><td>One right, for example “view fees”.</td></tr>
-              <tr><td><strong>Branch</strong></td><td>A separate campus of the same school.</td></tr>
-              <tr><td><strong>CMS</strong></td><td>The part that edits the public website.</td></tr>
-              <tr><td><strong>Backup</strong></td><td>A copy of the data that you can restore later.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="box tip">
-          <span class="t">End of guide</span>
-          <p>Keep this file with the school office. Print it and put one copy near the fee counter and one copy in the principal's office.</p>
-        </div>
-      </section>
-
-      <footer class="docfoot">
-        <p><strong>ZedgeHost School ERP – User Guide</strong> · Version 2.4 · December 2026</p>
-        <p>Developed and published by <strong>ZedgeHost</strong>. Prepared for school office use. Menu names match the system menus. Button names may differ slightly.</p>
-      </footer>
-
-    </div>
-  </div>
+<header>
+<h1>ZedgeHost School System – User Guide</h1>
+<p>Simple guide for school staff. No computer knowledge needed. Powered by <a href="https://zedgehost.com">ZedgeHost</a>.</p>
+</header>
+<div class="wrap">
+<nav>
+<a href="#start">1. Start Here</a>
+<a href="#login">2. Login</a>
+<a href="#daily">3. Daily Work</a>
+<a href="#setup">4. First Setup</a>
+<a href="#students">5. Students</a>
+<a href="#staff">6. Teachers and Staff</a>
+<a href="#attendance">7. Attendance</a>
+<a href="#fees">8. Fees</a>
+<a href="#exam">9. Exams and Results</a>
+<a href="#routine">10. Timetable</a>
+<a href="#website">11. School Website</a>
+<a href="#accounts">12. Accounts and Payroll</a>
+<a href="#roles">13. Who Can Do What</a>
+<a href="#problems">14. Common Problems</a>
+<a href="#security">15. Safety Rules</a>
+</nav>
+<main>
+<input id="search" type="text" placeholder="Search the guide… type a word like fee, attendance, result" onkeyup="filterGuide()">
+
+<section id="start">
+<h2>1. Start Here</h2>
+<p>This system manages your whole school: students, teachers, attendance, fees, exams, results and your school website. Everything is in one place.</p>
+<h3>First day checklist</h3>
+<ol>
+<li><span class="done">Done</span> – School name, address, phone and email are already set.</li>
+<li><span class="done">Done</span> – Classes Play Group to Class 10 are already made, each with Section A.</li>
+<li><span class="done">Done</span> – Subjects English, Urdu, Mathematics, Islamiyat, General Science and Computer are already added.</li>
+<li><span class="done">Done</span> – Email (SMTP) is already set. The system can send mail.</li>
+<li>Add your teachers. See section 6.</li>
+<li>Add your students. See section 5.</li>
+<li>Set your fee amounts. See section 8.</li>
+<li>Change the admin password. See section 15.</li>
+</ol>
+<div class="note"><span class="urdu">Roman Urdu note: Pehle teacher add karo, phir student, phir fee set karo. Isi order mein kaam asan hoga.</span></div>
+</section>
+
+<section id="login">
+<h2>2. Login</h2>
+<ol>
+<li>Open your school website and go to <b>/login</b> after your website address.</li>
+<li>Type your email and password.</li>
+<li>Click <b class="btn">Login</b>.</li>
+</ol>
+<h3>Forgot your password?</h3>
+<ol>
+<li>On the login page, click <b>Forgot Password</b>.</li>
+<li>Type your email and submit.</li>
+<li>Open your email inbox. Click the reset link and set a new password.</li>
+</ol>
+<div class="note">If the email does not come in 5 minutes, check the Spam folder first.</div>
+</section>
+
+<section id="daily">
+<h2>3. Daily Work</h2>
+<p>These are the jobs you will do every day. Each one takes only a few minutes.</p>
+<h3>Mark attendance</h3>
+<ol>
+<li>Open <b>Student Attendance</b> in the left menu.</li>
+<li>Select the class and section.</li>
+<li>Mark each student Present or Absent.</li>
+<li>Click <b class="btn">Save</b>.</li>
+</ol>
+<h3>Collect fee</h3>
+<ol>
+<li>Open <b>Fees Management → Collect Payment</b>.</li>
+<li>Search the student by name or roll number.</li>
+<li>Check the amount, select Cash or Bank, and click <b class="btn">Collect</b>.</li>
+<li>Print or download the receipt and give it to the parent.</li>
+</ol>
+<h3>Add a notice</h3>
+<ol>
+<li>Open <b>Administrator → Notices</b>.</li>
+<li>Click <b class="btn">Add New</b>, write the title and message.</li>
+<li>Select who should see it and click <b class="btn">Save</b>.</li>
+</ol>
+</section>
+
+<section id="setup">
+<h2>4. First Setup</h2>
+<h3>School information</h3>
+<ol>
+<li>Open <b>Master Configuration → General Settings</b>.</li>
+<li>Check school name, address, phone and email.</li>
+<li>Click <b class="btn">Save</b>.</li>
+</ol>
+<h3>Classes and sections</h3>
+<p>Classes Play Group to Class 10 are already made. To add a new section, for example Section B:</p>
+<ol>
+<li>Open <b>Academic Configuration → Sections</b>.</li>
+<li>Click <b class="btn">Add New</b>, select the class, write B, and save.</li>
+</ol>
+<h3>Subjects</h3>
+<p>Core subjects are already added for Class 1 to 10. To add another subject:</p>
+<ol>
+<li>Open <b>Academic Configuration → Subjects</b>.</li>
+<li>Click <b class="btn">Add New</b>, write the subject name and code, select the class, and save.</li>
+</ol>
+<h3>Academic year</h3>
+<p>The current session 2026-2027 is already selected. When the new session starts, open <b>Academic Configuration → Academic Session</b> and select the new year.</p>
+</section>
+
+<section id="students">
+<h2>5. Students</h2>
+<h3>Add one student</h3>
+<ol>
+<li>Open <b>Students Information → Add Student</b>.</li>
+<li>Write the student name, father name, date of birth and phone number.</li>
+<li>Select class and section.</li>
+<li>Click <b class="btn">Save</b>. The student is now in the system.</li>
+</ol>
+<h3>Add many students at once</h3>
+<ol>
+<li>Open <b>Students Information → Bulk Upload</b>.</li>
+<li>Download the sample Excel file.</li>
+<li>Fill the file with your students and upload it.</li>
+</ol>
+<h3>Promote students to the next class</h3>
+<ol>
+<li>Open <b>Students Information → Student Migration</b>.</li>
+<li>Select the old class and the new class.</li>
+<li>Select the students and click <b class="btn">Migrate</b>.</li>
+</ol>
+<div class="note"><span class="urdu">Roman Urdu note: Student add karne se pehle us ki class lazmi select karo, warna student list mein nazar nahi aayega.</span></div>
+</section>
+
+<section id="staff">
+<h2>6. Teachers and Staff</h2>
+<h3>Add a teacher</h3>
+<ol>
+<li>Open <b>Staffs Information → Teachers</b>.</li>
+<li>Click <b class="btn">Add New</b>.</li>
+<li>Write name, email, phone and subject.</li>
+<li>Set a password for the teacher and click <b class="btn">Save</b>.</li>
+</ol>
+<h3>Add other staff</h3>
+<p>For office staff, accountant or librarian, open <b>Staffs Information → Staffs</b> and follow the same steps. Select the correct role so each person sees only their own work.</p>
+<h3>Give a teacher a class</h3>
+<ol>
+<li>Open <b>Academic Configuration → Assign Subject</b> or class teacher settings.</li>
+<li>Select teacher, class and subject, then save.</li>
+</ol>
+</section>
+
+<section id="attendance">
+<h2>7. Attendance</h2>
+<ol>
+<li>Open <b>Student Attendance</b>.</li>
+<li>Select date, class and section.</li>
+<li>Mark Present or Absent for every student.</li>
+<li>Click <b class="btn">Save</b>.</li>
+</ol>
+<p>To see old attendance, open the attendance report and select the month. QR code attendance is also available if your school uses student cards with QR codes.</p>
+<div class="note">Mark attendance in the morning. If you forget a day, you can still select that old date and fill it.</div>
+</section>
+
+<section id="fees">
+<h2>8. Fees</h2>
+<h3>Set fee amounts</h3>
+<ol>
+<li>Open <b>Fees Management</b> and go to the fee setup screens.</li>
+<li>Create fee heads like Tuition Fee, Admission Fee, Exam Fee.</li>
+<li>Set the amount for each class.</li>
+<li>Click <b class="btn">Save</b>.</li>
+</ol>
+<h3>Collect fee</h3>
+<ol>
+<li>Open <b>Fees Management → Collect Payment</b>.</li>
+<li>Search the student, check the amount, and collect.</li>
+<li>Give the printed receipt to the parent.</li>
+</ol>
+<h3>Who has not paid?</h3>
+<p>Open the fee reports and select the class and month. The list shows paid and unpaid students.</p>
+<div class="note"><span class="urdu">Roman Urdu note: Fee ki raqam school khud set karega. Pehle amount set karo, phir fee collect karo.</span></div>
+</section>
+
+<section id="exam">
+<h2>9. Exams and Results</h2>
+<h3>Create an exam</h3>
+<ol>
+<li>Open <b>Academic Configuration → Exams</b>.</li>
+<li>Click <b class="btn">Add New</b>, write the exam name, for example First Term, and save.</li>
+</ol>
+<h3>Enter marks</h3>
+<ol>
+<li>Open <b>Exam Module → Mark Input</b>.</li>
+<li>Select exam, class and subject.</li>
+<li>Type marks for every student and click <b class="btn">Save</b>.</li>
+</ol>
+<h3>Make result cards</h3>
+<ol>
+<li>Open <b>Exam Module → Result</b>.</li>
+<li>Select exam and class.</li>
+<li>Print result cards for the whole class or one student.</li>
+</ol>
+<p>Admit cards and seat plans are also in the Exam Module. Select the exam and class, then print.</p>
+</section>
+
+<section id="routine">
+<h2>10. Timetable</h2>
+<ol>
+<li>Open <b>Routine Management</b>.</li>
+<li>Select class and section.</li>
+<li>For each period, select subject and teacher.</li>
+<li>Click <b class="btn">Save</b>. You can print the timetable for the classroom wall.</li>
+</ol>
+</section>
+
+<section id="website">
+<h2>11. School Website</h2>
+<p>Your public website shows admissions, events, principal message and contact details. To change website content:</p>
+<ol>
+<li>Open <b>CMS Management</b> in the left menu.</li>
+<li>Select the part you want to change, for example Banner, About Us, FAQs or Events.</li>
+<li>Edit the text or photo and click <b class="btn">Save</b>.</li>
+<li>Open your website and refresh to see the change.</li>
+</ol>
+<div class="note">Keep photos small. A photo under 200 KB opens fast on mobile. Very big photos make the website slow.</div>
+</section>
+
+<section id="accounts">
+<h2>12. Accounts and Payroll</h2>
+<h3>Daily income and expense</h3>
+<ol>
+<li>Open <b>Accounts Management</b>.</li>
+<li>Add income or expense with date, amount and reason.</li>
+<li>Reports show daily, monthly and yearly totals.</li>
+</ol>
+<h3>Staff salary</h3>
+<ol>
+<li>Open <b>Payroll Management</b>.</li>
+<li>Set salary for each teacher and staff member.</li>
+<li>Every month, generate salary and print salary slips.</li>
+</ol>
+</section>
+
+<section id="roles">
+<h2>13. Who Can Do What</h2>
+<table>
+<tr><th>Role</th><th>Main work</th></tr>
+<tr><td>Admin</td><td>Everything. School settings, users, all modules.</td></tr>
+<tr><td>Teacher</td><td>Attendance, marks, own classes.</td></tr>
+<tr><td>Accountant</td><td>Fees, accounts, payroll reports.</td></tr>
+<tr><td>Librarian</td><td>Library books issue and return.</td></tr>
+<tr><td>Student</td><td>Own result, timetable and notices.</td></tr>
+<tr><td>Parent</td><td>Child result, attendance and fee status.</td></tr>
+</table>
+<p>Give every person their own login. Never share the admin password with everyone.</p>
+</section>
+
+<section id="problems">
+<h2>14. Common Problems</h2>
+<h3>Class list is empty</h3>
+<p>First check that classes exist in <b>Academic Configuration → Classes</b>. Then check the academic session is the current year. Refresh the page.</p>
+<h3>Student is not in the list</h3>
+<p>Check you selected the correct class and section filter. Also check the student was saved in the current session.</p>
+<h3>Email is not going</h3>
+<p>Check the receiver Spam folder. If still no mail, contact support. Do not change SMTP settings yourself.</p>
+<h3>Website photo is slow</h3>
+<p>The photo is too big. Upload a smaller photo, under 200 KB.</p>
+<h3>I forgot the admin password</h3>
+<p>Use Forgot Password on the login page. The reset link comes to the admin email.</p>
+</section>
+
+<section id="security">
+<h2>15. Safety Rules</h2>
+<ol>
+<li>Change the default admin password on the first day.</li>
+<li>Use a strong password. Mix letters and numbers.</li>
+<li>Give each staff member their own login.</li>
+<li>When a staff member leaves, disable their account the same day.</li>
+<li>Never share passwords on WhatsApp groups.</li>
+</ol>
+</section>
+
+</main>
 </div>
+<footer>Powered by <a href="https://zedgehost.com">ZedgeHost</a> · Need help? Visit <a href="https://zedgehost.com">zedgehost.com</a></footer>
+<script>
+function filterGuide(){
+  var q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('main section').forEach(function(s){
+    s.style.display=s.textContent.toLowerCase().includes(q)?'':'none';
+  });
+}
+</script>
 </body>
 </html>
