@@ -369,3 +369,26 @@ input:focus, select:focus, textarea:focus {
 .pillar p{margin:5px 0 0;color:#e8f0ea;font-size:14px}
 @media(max-width:1100px){.hero-pillars{grid-template-columns:160px 1fr 1fr}.hero-pillars .hero-person:last-child{display:none}}
 @media(max-width:820px){.hero-pillars{grid-template-columns:1fr 1fr;padding:36px 0}.hero-main{grid-column:1/-1;order:-1}.hero-pillars-card{grid-column:1/-1}.hero-pillars .hero-person:last-child{display:block}.hero-main h1{font-size:32px}}
+
+/* Mobile optimization */
+@media(max-width:820px){
+  .hero-pillars{grid-template-columns:1fr 1fr;gap:16px;padding:30px 0}
+  .hero-main{grid-column:1/-1;order:-1;text-align:center}
+  .hero-bismillah{font-size:24px}
+  .hero-main h1{font-size:29px}
+  .hero-main .hero__lede{font-size:15px}
+  .hero-main .hero__actions{justify-content:center;flex-wrap:wrap}
+  .hero-person img{aspect-ratio:4/5;border-radius:14px}
+  .hero-person figcaption b{font-size:14px}
+  .hero-pillars-card{grid-column:1/-1;padding:18px}
+  .hero-pillars-card__head{flex-direction:column}
+  .pillar{padding:12px 14px}
+  img{max-width:100%;height:auto}
+  .wrap{padding-left:16px;padding-right:16px}
+}
+@media(max-width:480px){
+  .hero-main h1{font-size:25px}
+  .hero-person figcaption b{font-size:13px}
+  .hero-person a{font-size:13px}
+  .hero-main .btn{flex:1 1 100%;text-align:center}
+}
