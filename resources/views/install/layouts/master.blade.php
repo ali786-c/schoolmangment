@@ -38,7 +38,7 @@
                 <div class="flex items-center gap-3">
                     <img src="{{ get_logo() }}" alt="Logo" class="h-9 w-9 rounded-lg object-cover">
                     <div>
-                        <div class="text-sm font-semibold text-slate-900">{{ config('app.name', 'Mighty School') }}</div>
+                        <div class="text-sm font-semibold text-slate-900">{{ config('app.name', 'ZedgeHost') }}</div>
                         <div class="text-xs text-slate-500">{{ _lang('Installation Wizard') }}</div>
                     </div>
                 </div>
@@ -85,7 +85,7 @@
         </main>
 
         <footer class="py-6 text-center text-xs text-slate-400">
-            &copy; {{ date('Y') }} {{ config('app.name', 'Mighty School') }}. {{ _lang('All rights reserved.') }}
+            &copy; {{ date('Y') }} {{ config('app.name', 'ZedgeHost') }}. {{ _lang('All rights reserved.') }}
         </footer>
     </div>
 

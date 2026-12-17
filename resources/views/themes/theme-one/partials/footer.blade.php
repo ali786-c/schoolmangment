@@ -128,6 +128,7 @@
                 {!! $settings['copyright_text'] ?? '&copy; ' . date('Y') . ' ' . e($siteName) . '. All rights reserved.' !!}
             </span>
             <span>
+                Powered by <a href="https://zedgehost.com" target="_blank" rel="noopener">ZedgeHost</a> ·
                 <a href="{{ route('privacy-policy') }}">Privacy</a> ·
                 <a href="{{ route('terms-conditions') }}">Terms</a> ·
                 <a href="{{ route('refund-policy') }}">Refunds</a>

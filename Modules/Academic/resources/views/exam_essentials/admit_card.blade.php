@@ -409,7 +409,7 @@
                             </div>
                         </div>
 
-                        <div class="footer-credit">Powered by: CodeNicheBD</div>
+                        <div class="footer-credit">Powered by: <a href="https://zedgehost.com">ZedgeHost</a></div>
                     </div>
                     <!-- Single Admit-Card End -->
                 </div>

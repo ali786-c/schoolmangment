@@ -6,7 +6,7 @@
 @section('container')
     <div class="p-6 sm:p-10">
         <h1 class="text-2xl font-bold text-slate-900 mb-1">{{ _lang('Welcome to the Installation Wizard') }}</h1>
-        <p class="text-sm text-slate-500 mb-6">{{ config('app.name', 'Mighty School') }} {{ _lang('Software Installation') }}</p>
+        <p class="text-sm text-slate-500 mb-6">{{ config('app.name', 'ZedgeHost') }} {{ _lang('Software Installation') }}</p>
 
         <p class="text-sm text-slate-600 leading-relaxed mb-4">
             {{ _lang('Please proceed step by step with proper data according to the instructions.') }}
