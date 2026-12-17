@@ -1,109 +1,72 @@
 @php
-    // Banner images that actually exist on disk — never render a broken <img>.
     $heroSlides = collect($data['banners'] ?? [])->filter(function ($banner) {
         return $banner->image && file_exists(public_path('storage/banners/' . $banner->image));
     });
-
-    $heroTitle = trim((string) ($settings['hero_title'] ?? ''));
-    $heroLede = trim((string) ($settings['hero_subtitle'] ?? ''));
-    $heroBadge = trim((string) ($settings['hero_badge'] ?? ''));
 @endphp
 
-<section class="hero" data-hero-slider>
+<section class="hero hero--pillars" data-hero-slider>
     @foreach ($heroSlides as $i => $slide)
         <div class="hero__bg" data-hero-slide
             style="background-image:url('{{ asset('storage/banners/' . $slide->image) }}'); opacity: {{ $i === 0 ? '.3' : '0' }}; transition: opacity .8s ease;">
         </div>
     @endforeach
 
-    <div class="wrap hero__inner">
-        <div class="hero__content">
-            <span class="hero__eyebrow">
-                <i class="fa-solid fa-graduation-cap"></i>
-                {{ $heroBadge ?: 'Admissions Open ' . date('Y') . '–' . (date('Y') + 1) }}
-            </span>
+    <div class="wrap hero-pillars">
+        <figure class="hero-person">
+            <img src="{{ asset('assets/theme/principal.webp') }}" alt="Principal Miss Azra Israr Mughal">
+            <figcaption>
+                <span class="hero-person__role">Principal</span>
+                <b>Miss Azra Israr Mughal</b>
+                <a href="tel:03325146697">0332-5146697</a>
+            </figcaption>
+        </figure>
 
-            @if ($heroTitle)
-                <h1>{!! $heroTitle !!}</h1>
-            @else
-                <h1>Building Character,<br>Delivering <em>Academic Excellence</em></h1>
-            @endif
-
+        <div class="hero-main">
+            <div class="hero-bismillah" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+            <h1>Nurturing Minds with <em>Faith, Knowledge</em> &amp; Modern Skills</h1>
             <p class="hero__lede">
-                {{ $heroLede ?: $siteName . ' nurtures confident, disciplined learners from Play Group to Matric — through strong academics, Islamic values and individual attention in the heart of Sharifabad, Islamabad.' }}
+                Welcome to <b>AL ISLAM EDUCATIONAL COMPLEX</b> — an integrated center of excellence uniting a complete
+                <b class="gold">English Medium School</b>, a dedicated <b class="gold">Girls' Madrisa</b>,
+                and an evening <b class="gold">Academic &amp; Computer Training Academy</b>.
             </p>
-
             <div class="hero__actions">
                 @if ($admissionEnabled)
-                    <a href="{{ route('admission-form-page') }}" class="btn btn--gold">
-                        <i class="fa-solid fa-pen-to-square"></i> Apply for Admission
-                    </a>
+                    <a href="{{ route('admission-form-page') }}" class="btn btn--gold">Online Admission</a>
                 @endif
-                <a href="{{ url('/') }}#academics" class="btn btn--outline">
-                    <i class="fa-solid fa-book-open"></i> Our Programmes
-                </a>
-            </div>
-
-            @if ($heroSlides->count() > 1)
-                <div class="hero__slider-nav">
-                    @foreach ($heroSlides as $i => $slide)
-                        <button type="button" class="hero__dot {{ $i === 0 ? 'is-active' : '' }}"
-                            data-hero-dot aria-label="Banner {{ $i + 1 }}"></button>
-                    @endforeach
-                </div>
-            @endif
-
-            <div class="hero__trust">
-                <span><i class="fa-solid fa-shield-halved"></i> Safe, disciplined campus</span>
-                <span><i class="fa-solid fa-mosque"></i> Islamic values &amp; character</span>
-                <span><i class="fa-solid fa-phone"></i> Office {{ $siteOfficeHours }}</span>
+                <a href="{{ route('contact') }}" class="btn btn--teal">Generate Fee Challan</a>
+                <a href="{{ route('result-page') }}" class="btn btn--outline">Check Results</a>
             </div>
         </div>
 
-        {{-- School details card — real contact info, not decorative --}}
-        <aside class="hero__card">
-            <img class="hero__crest" src="{{ $crestUrl }}" alt="{{ $siteName }} crest">
-
-            <h3>{{ $siteName }}</h3>
-            <p>Play Group to Matric · Sharifabad, Islamabad</p>
-
-            <div class="hero__facts">
-                @if ($sitePrincipal)
-                    <div class="hero__fact">
-                        <i class="fa-solid fa-user-tie"></i>
-                        <div>
-                            <b>Principal</b>
-                            <span>{{ $sitePrincipal }}</span>
-                        </div>
-                    </div>
-                @endif
-
-                @if ($siteOrganizer)
-                    <div class="hero__fact">
-                        <i class="fa-solid fa-user-shield"></i>
-                        <div>
-                            <b>Organizer</b>
-                            <span>{{ $siteOrganizer }}</span>
-                        </div>
-                    </div>
-                @endif
-
-                <div class="hero__fact">
-                    <i class="fa-regular fa-clock"></i>
-                    <div>
-                        <b>Office Hours</b>
-                        <span>{{ $siteOfficeHours }}</span>
-                    </div>
+        <aside class="hero-pillars-card">
+            <div class="hero-pillars-card__head">
+                <div>
+                    <h3>Three Pillars of Education</h3>
+                    <p>Under One Disciplined Campus</p>
                 </div>
-
-                <div class="hero__fact">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <div>
-                        <b>Address</b>
-                        <span>{{ $siteAddress }}</span>
-                    </div>
-                </div>
+                <span>Morning &amp; Evening</span>
+            </div>
+            <div class="pillar">
+                <b>1. English Medium School</b>
+                <p>Play Group to 5th (Co-Education) • 6th to 10th (Only for Girls)</p>
+            </div>
+            <div class="pillar">
+                <b>2. Girls' Madrisa Wing (Exclusively Girls)</b>
+                <p>Nazra, Hifz, Aama, Khasa, Aliya &amp; Almiya (Awal &amp; Doyam)</p>
+            </div>
+            <div class="pillar">
+                <b>3. Coaching &amp; IT Academy</b>
+                <p>Up to Matric Full Coaching • 3-Month Computer Course (Male &amp; Female)</p>
             </div>
         </aside>
+
+        <figure class="hero-person">
+            <img src="{{ asset('assets/theme/organizer.webp') }}" alt="Organizer Israr Mughal">
+            <figcaption>
+                <span class="hero-person__role">Organizer</span>
+                <b>Israr Mughal</b>
+                <a href="tel:03134072805">0313-4072805</a>
+            </figcaption>
+        </figure>
     </div>
 </section>
