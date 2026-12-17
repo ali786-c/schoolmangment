@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -124,26 +123,6 @@ return new class extends Migration
             }
         }
 
-        // Demo users matching the login page demo buttons
-        if (Schema::hasTable('users')) {
-            $demoUsers = [
-                ['Accountant', 'accountant@gmail.com', 'Accountant'],
-                ['Librarian', 'librarian@gmail.com', 'Librarian'],
-                ['Teacher', 'teacher1@gmail.com', 'Teacher'],
-                ['Student', 'student@gmail.com', 'Student'],
-            ];
-            foreach ($demoUsers as [$name, $email, $type]) {
-                if (!DB::table('users')->where('email', $email)->exists()) {
-                    DB::table('users')->insert([
-                        'institute_id' => 1, 'branch_id' => 1, 'name' => $name,
-                        'email' => $email, 'password' => Hash::make('12345678'),
-                        'phone' => '00000000000', 'role_id' => $roleIds[$type] ?? null,
-                        'status' => 1, 'user_type' => $type, 'user_status' => '1',
-                        'created_at' => $now, 'updated_at' => $now,
-                    ]);
-                }
-            }
-        }
     }
 
     public function down(): void
