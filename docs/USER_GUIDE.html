@@ -280,6 +280,12 @@
       <div class="group">Help</div>
       <a href="#problems">27. Common problems</a>
       <a href="#security">28. Safety rules</a>
+      <a href="#sms">31. SMS and Phone Book</a>
+      <a href="#certificates-full">32. All Certificates and ID Cards</a>
+      <a href="#email-smtp">33. Email and SMTP</a>
+      <a href="#cms-full">34. Website CMS in Full</a>
+      <a href="#reports">35. All Reports</a>
+      <a href="#gateways">36. Online Payment Gateways</a>
       <a href="#quickref">29. Quick reference</a>
       <a href="#glossary">30. Glossary</a>
     </nav>
@@ -830,7 +836,7 @@
           <strong>The fee menu changed.</strong> It now has four entries: <b>Fee Setup</b>, <b>Fee Invoices</b>, <b>Collect Payment</b>, and <b>Fee Reports</b>.
           The old entries (<em>Fees StartUp, Fees Mapping, Amount Config, Date Config, Fine Waiver, Waiver, Waiver Config, Smart Collection, Paid Info, Unpaid Info</em>) are hidden from the menu.
           Nothing was deleted. Their pages still open by URL if you need old data.
-          Read sections 10.6 to 10.9 below for the new steps. Section 10.1 to 10.5 describe the old screens and are kept for reference only.
+          Read sections 10.7 to 10.10 below for the new steps. Section 10.1 to 10.5 describe the old screens and are kept for reference only.
           Developers: how to bring a hidden entry back is in <span class="path">docs/FEE_REDESIGN_HIDDEN.md</span>.
         </div>
 
@@ -901,7 +907,7 @@
           <p>Only trained staff should give waivers. Keep a written reason for every waiver and fine removal. The system records the user name.</p>
         </div>
 
-        <h3>10.6 New Fee Setup screen</h3>
+        <h3>10.7 New Fee Setup screen</h3>
         <p><span class="path">Fees Management → Fee Setup</span> has three tabs. Do them in order.</p>
         <div class="tbl-wrap">
           <table>
@@ -914,7 +920,7 @@
           </table>
         </div>
 
-        <h3>10.7 New Fee Invoices screen</h3>
+        <h3>10.8 New Fee Invoices screen</h3>
         <ol class="steps">
           <li><strong>Generate the bills</strong>Open <span class="path">Fees Management → Fee Invoices</span>. Pick the month. Pick one class or leave <em>All classes</em>. Press <em>Generate now</em>. Every student of the plan gets one bill for that month.</li>
           <li><strong>One-time bills</strong>Tick <em>Also bill one-time items</em> to add admission, exam and other one-time charges to the same run.</li>
@@ -924,7 +930,7 @@
         </ol>
         <div class="box info"><span class="t">Automatic billing</span><p>The system can make the bills by itself on the 1st of every month. It never makes the same bill twice for the same student. If the server is not set up for that, press <em>Generate now</em> each month.</p></div>
 
-        <h3>10.8 New Collect Payment screen</h3>
+        <h3>10.9 New Collect Payment screen</h3>
         <ol class="steps">
           <li><strong>Find the student</strong><span class="path">Fees Management → Collect Payment</span>. Pick Class and Section, then press <em>Show students</em>. The total due shows for each student.</li>
           <li><strong>Open the student</strong>Press <em>Collect</em>. Every unpaid bill is listed with month, due date and balance.</li>
@@ -934,10 +940,10 @@
         </ol>
         <div class="box note"><span class="t">Amount limit</span><p>The amount cannot be more than the total due of the ticked bills. The system refuses it, so a wrong big number cannot be saved.</p></div>
 
-        <h3>10.9 New Fee Reports screen</h3>
+        <h3>10.10 New Fee Reports screen</h3>
         <p><span class="path">Fees Management → Fee Reports</span> shows four things: total due, the number of unpaid bills, month-wise billing, and month-wise collection. The Due list at the bottom shows every unpaid bill; type a month such as <em>2026-12</em> and press <em>Filter</em>.</p>
 
-        <h3>10.10 What the student and parent see</h3>
+        <h3>10.11 What the student and parent see</h3>
         <ul>
           <li><strong>Student panel</strong><span class="path">My Invoice → My Fee Invoices</span> lists every bill with month, due date, total, paid, due and a status badge. Press <em>View</em> to see the full invoice, then <em>Print / Save PDF</em>.</li>
           <li><strong>Parent panel</strong><span class="path">Fees → Fee Invoices</span> shows the same list for the selected child.</li>
@@ -1631,6 +1637,143 @@
       </section>
 
       <!-- ============ QUICK REF ============ -->
+      <section class="doc" id="sms">
+        <h2><span class="num">31</span>SMS and Phone Book</h2>
+        <p class="lead">Send SMS to parents and staff. SMS needs balance and an SMS gateway key from your provider. Without a key, SMS will not send.</p>
+        <h3>31.1 SMS templates</h3>
+        <ol class="steps">
+          <li><strong>Open templates</strong>Go to <span class="path">SMS Module → SMS Template</span>.</li>
+          <li><strong>Add a template</strong>Write a name and the message text. Keep it short. One SMS is about 160 English characters.</li>
+          <li><strong>Save</strong>Click Save. The template is ready to use.</li>
+        </ol>
+        <h3>31.2 Send an SMS</h3>
+        <ol class="steps">
+          <li><strong>Open send screen</strong>Go to <span class="path">SMS Module → SMS Sent</span>.</li>
+          <li><strong>Choose receivers</strong>Select class, students, staff, or type phone numbers.</li>
+          <li><strong>Choose message</strong>Pick a template or write a new message.</li>
+          <li><strong>Send</strong>Click Send. Check the report after a few minutes.</li>
+        </ol>
+        <h3>31.3 Exam result SMS</h3>
+        <p>Open <span class="path">SMS Module → Exam Result SMS</span>. Select exam and class. The system makes a result message for each parent. Check it, then send.</p>
+        <h3>31.4 SMS balance and report</h3>
+        <p><b>Purchase SMS</b> shows balance purchase. <b>SMS Report</b> shows sent, delivered and failed messages with date and number.</p>
+        <h3>31.5 Phone book</h3>
+        <ol class="steps">
+          <li><strong>Make categories</strong>Go to <span class="path">Administrator → Phone Book Category</span>. Example: Parents, Transport, Suppliers.</li>
+          <li><strong>Add contacts</strong>Go to <span class="path">Administrator → Phone Book</span>. Add name, phone and category.</li>
+          <li><strong>Use contacts</strong>Search the phone book when you need a number fast.</li>
+        </ol>
+        <div class="box warn"><strong>SMS is not free.</strong> Every message uses balance. Send only important messages, and check the receiver list before sending.</div>
+      </section>
+
+      <section class="doc" id="certificates-full">
+        <h2><span class="num">32</span>All Certificates and ID Cards</h2>
+        <p class="lead">Every certificate type in the system, and when to use it.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Certificate</th><th>Use it when</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Transfer Certificate</strong></td><td>Student leaves the school and joins another school.</td></tr>
+            <tr><td><strong>Migration Certificate</strong></td><td>Student moves to another board or city.</td></tr>
+            <tr><td><strong>Character Certificate</strong></td><td>Student needs proof of good character for admission or a job.</td></tr>
+            <tr><td><strong>Bonafide Certificate</strong></td><td>Proof that the student studies in this school.</td></tr>
+            <tr><td><strong>Study Certificate</strong></td><td>Proof of the classes the student completed here.</td></tr>
+            <tr><td><strong>Attendance Certificate</strong></td><td>Proof of student attendance for a period.</td></tr>
+            <tr><td><strong>Abroad Letter</strong></td><td>Student travels abroad and needs a school letter.</td></tr>
+            <tr><td><strong>Recommendation Letters</strong></td><td>General and HSC recommendation for higher study.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>32.1 Print any certificate</h3>
+        <ol class="steps">
+          <li><strong>Open the certificate</strong>Go to <span class="path">Layout &amp; Certificates</span> and click the certificate name.</li>
+          <li><strong>Select student</strong>Search by name or admission number.</li>
+          <li><strong>Check details</strong>Name, class and dates must be correct.</li>
+          <li><strong>Print</strong>Click Print. Sign and stamp the paper copy.</li>
+        </ol>
+        <h3>32.2 ID cards</h3>
+        <p><b>Student ID Cards</b>, <b>Teacher ID Cards</b> and <b>Staff ID Cards</b> are in the same menu. Select class or person, check the photo, then print. The QR code on the student card is used for QR attendance.</p>
+        <div class="box tip"><span class="t">Photo first</span><p>If the card has no photo, add the photo in the student or staff profile first, then print again.</p></div>
+      </section>
+
+      <section class="doc" id="email-smtp">
+        <h2><span class="num">33</span>Email and SMTP</h2>
+        <p class="lead">Email is already set up for this school. This section explains what the system sends and what not to touch.</p>
+        <h3>33.1 When does the system send email?</h3>
+        <ul>
+          <li><strong>New institute welcome mail</strong> – when a new school is created, login details go to its email.</li>
+          <li><strong>Password reset</strong> – when a user clicks Forgot Password, the reset link goes to their email.</li>
+        </ul>
+        <p>Fee, attendance and result messages do not go by email. Those go by SMS or WhatsApp.</p>
+        <h3>33.2 Email settings</h3>
+        <ol class="steps">
+          <li><strong>Open settings</strong>Go to <span class="path">Master Configuration → General Settings → Email tab</span>.</li>
+          <li><strong>Check only</strong>From name, from email, SMTP host, port and username are already filled.</li>
+          <li><strong>Do not change</strong>Changing SMTP values will stop all system email. Contact support if email stops working.</li>
+        </ol>
+        <h3>33.3 Email not received?</h3>
+        <ol class="steps">
+          <li><strong>Check Spam</strong>Look in the Spam or Junk folder first.</li>
+          <li><strong>Check the address</strong>One wrong letter means the mail goes nowhere.</li>
+          <li><strong>Wait 5 minutes</strong>Then try Forgot Password one more time.</li>
+        </ol>
+      </section>
+
+      <section class="doc" id="cms-full">
+        <h2><span class="num">34</span>Website CMS in Full</h2>
+        <p class="lead">Everything on the public website is changed from CMS Management. No coding needed.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Part</th><th>What it changes on the website</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Banner</strong></td><td>Big photo and heading at the top of the homepage.</td></tr>
+            <tr><td><strong>About Us</strong></td><td>School introduction text and photo.</td></tr>
+            <tr><td><strong>Principal Message</strong></td><td>Principal name, photo and message.</td></tr>
+            <tr><td><strong>Events</strong></td><td>School events with date and photo.</td></tr>
+            <tr><td><strong>Gallery</strong></td><td>Photo gallery for parents and visitors.</td></tr>
+            <tr><td><strong>FAQs</strong></td><td>Common questions and answers.</td></tr>
+            <tr><td><strong>Testimonials</strong></td><td>Parent and student words about the school.</td></tr>
+            <tr><td><strong>Pages</strong></td><td>School pages like Mission, Vision, Facilities, Uniform.</td></tr>
+            <tr><td><strong>Admission Notice</strong></td><td>Admissions open notice and dates.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>34.1 Change any part</h3>
+        <ol class="steps">
+          <li><strong>Open CMS</strong>Go to <span class="path">CMS Management</span> and click the part name.</li>
+          <li><strong>Edit</strong>Change text or upload a new photo.</li>
+          <li><strong>Save and check</strong>Click Save, open the website, and refresh the page.</li>
+        </ol>
+        <div class="box warn"><strong>Photo size matters.</strong> Keep every website photo under 200 KB. Big photos make the website slow on mobile.</div>
+      </section>
+
+      <section class="doc" id="reports">
+        <h2><span class="num">35</span>All Reports</h2>
+        <p class="lead">Where to find every report, in one list.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Report</th><th>Where</th><th>Shows</th></tr></thead>
+          <tbody>
+            <tr><td>Attendance Report</td><td>Student Attendance</td><td>Present and absent by class and month.</td></tr>
+            <tr><td>Absent Fine</td><td>Student Attendance</td><td>Fine for absent days.</td></tr>
+            <tr><td>Fee Reports</td><td>Fees Management</td><td>Paid, unpaid and due fees.</td></tr>
+            <tr><td>Accounting Reports</td><td>Accounts Management</td><td>Income, expense, ledger, cash flow.</td></tr>
+            <tr><td>Payroll Reports</td><td>Payroll Management</td><td>Salary paid and due.</td></tr>
+            <tr><td>Tabulation Sheet</td><td>Exam Module</td><td>All students marks in one sheet.</td></tr>
+            <tr><td>Merit List</td><td>Exam Module</td><td>Position holders by marks.</td></tr>
+            <tr><td>SMS Report</td><td>SMS Module</td><td>Sent and failed SMS.</td></tr>
+            <tr><td>User Activities</td><td>Administrator</td><td>Who did what in the system.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Most reports have a date filter and a print or download button. Select the month first, then print.</p>
+      </section>
+
+      <section class="doc" id="gateways">
+        <h2><span class="num">36</span>Online Payment Gateways</h2>
+        <p class="lead">Parents can pay fees online only if a payment gateway is connected with real keys.</p>
+        <ol class="steps">
+          <li><strong>Open gateways</strong>Go to <span class="path">Master Configuration → Payment Gateways</span>.</li>
+          <li><strong>Check status</strong>Test mode means no real money moves. Do not tell parents to pay in test mode.</li>
+          <li><strong>Go live</strong>Real keys come from the payment company account. Give the keys to support to connect. Never share secret keys on WhatsApp.</li>
+        </ol>
+        <div class="box note"><span class="t">Cash and bank always work</span><p>Fee collection by cash and bank works without any gateway. Online payment is extra, not required.</p></div>
+      </section>
+
       <section class="doc" id="quickref">
         <h2><span class="num">29</span>Quick reference</h2>
 
