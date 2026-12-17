@@ -33,7 +33,6 @@
                 @if ($admissionEnabled)
                     <a href="{{ route('admission-form-page') }}" class="btn btn--gold">Online Admission</a>
                 @endif
-                <a href="{{ route('contact') }}" class="btn btn--teal">Generate Fee Challan</a>
                 <a href="{{ route('result-page') }}" class="btn btn--outline">Check Results</a>
             </div>
         </div>
