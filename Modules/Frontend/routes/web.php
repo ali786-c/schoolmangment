@@ -9,6 +9,7 @@ use Modules\Frontend\Http\Controllers\WEB\AdmissionFormFrontendController;
 use Modules\Frontend\Http\Controllers\WEB\BannerController;
 use Modules\Frontend\Http\Controllers\WEB\FaqQuestionController;
 use Modules\Frontend\Http\Controllers\WEB\FrontendController;
+use Modules\Frontend\Http\Controllers\WEB\HeroPeopleController;
 use Modules\Frontend\Http\Controllers\WEB\InstituteImageSettingController;
 use Modules\Frontend\Http\Controllers\WEB\MobileAppSectionController;
 use Modules\Frontend\Http\Controllers\WEB\PageController;
@@ -27,6 +28,8 @@ Route::group(['middleware' => ['auth']], function () {
     Route::resource('mobile-app-sections', MobileAppSectionController::class);
     Route::resource('why-choose-us', WhyChooseUsController::class);
     Route::resource('awards', AwardController::class);
+    Route::get('hero-people', [HeroPeopleController::class, 'index'])->name('hero-people.index');
+    Route::post('hero-people', [HeroPeopleController::class, 'update'])->name('hero-people.update');
     Route::resource('policies', PolicyController::class);
     Route::resource('ready-to-join-us', ReadyToJoinUsController::class);
     Route::resource('testimonials', TestimonialsController::class);

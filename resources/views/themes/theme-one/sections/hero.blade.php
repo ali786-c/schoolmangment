@@ -17,7 +17,7 @@
 
     <div class="wrap hero-grid">
         <figure class="hero-person hero-area-principal">
-            <img src="{{ asset('assets/theme/principal.webp') }}" alt="Principal Miss Azra Israr Mughal">
+            <img src="{{ !empty($settings['principal_photo']) && file_exists(public_path('storage/hero-people/'.$settings['principal_photo'])) ? asset('storage/hero-people/'.$settings['principal_photo']) : asset('assets/theme/principal.webp') }}" alt="Principal Miss Azra Israr Mughal">
             <figcaption>
                 <span class="hero-person__role">Principal</span>
                 <b>Miss Azra Israr Mughal</b>
@@ -60,7 +60,7 @@
         </div>
 
         <figure class="hero-person hero-area-organizer">
-            <img src="{{ asset('assets/theme/organizer.webp') }}" alt="Organizer Israr Mughal">
+            <img src="{{ !empty($settings['organizer_photo']) && file_exists(public_path('storage/hero-people/'.$settings['organizer_photo'])) ? asset('storage/hero-people/'.$settings['organizer_photo']) : asset('assets/theme/organizer.webp') }}" alt="Organizer Israr Mughal">
             <figcaption>
                 <span class="hero-person__role">Organizer</span>
                 <b>Israr Mughal</b>
