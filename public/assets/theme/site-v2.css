@@ -418,3 +418,12 @@ grid-template-areas:"principal tmonth welcome tyear organizer" "smonth pillar1 p
 .hero-main h1{font-size:24px}
 .hero-area-actions .btn{flex:1 1 100%;text-align:center}
 }
+
+/* Hero cards same size on PC */
+@media(min-width:821px){
+.hero-grid{align-items:stretch}
+.hero-person,.hero-award{display:flex;flex-direction:column}
+.hero-person img,.hero-award img,.hero-award__empty{height:190px;aspect-ratio:auto;object-fit:cover;object-position:top}
+.hero-person figcaption,.hero-award figcaption{flex:1;justify-content:flex-start}
+.hero-pillar-box{height:100%;min-height:150px}
+}
