@@ -440,3 +440,11 @@ grid-template-areas:"principal tmonth welcome tyear organizer" "smonth pillar1 p
 .notice-card h3{margin:8px 0;color:#123524}
 .notice-card p{margin:0;color:#444}
 .notice-card__img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+
+/* Proper wide header */
+.topbar .wrap,.site-header .wrap{max-width:1440px;width:100%;padding-left:28px;padding-right:28px}
+.site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.site-nav__link{white-space:nowrap;padding:8px 10px}
+@media(max-width:1280px){.header__phone{display:none}.site-nav__link{padding:8px 7px;font-size:14px}}
+@media(max-width:820px){.topbar .wrap,.site-header .wrap{padding-left:16px;padding-right:16px}}

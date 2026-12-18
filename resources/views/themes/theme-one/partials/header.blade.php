@@ -90,7 +90,13 @@
                 </div>
             @endif
 
+            <a href="{{ url('/') }}#about" class="site-nav__link">About</a>
+            <a href="{{ url('/') }}#academics" class="site-nav__link">Academics</a>
+            <a href="{{ route('academic-images') }}" class="site-nav__link">Gallery</a>
+            <a href="{{ url('/') }}#notices" class="site-nav__link">Notices</a>
             <a href="{{ url('/') }}#events" class="site-nav__link">Events</a>
+            <a href="{{ route('result-page') }}" class="site-nav__link">Results</a>
+            <a href="{{ route('careers') }}" class="site-nav__link {{ request()->routeIs('careers') ? 'is-active' : '' }}">Careers</a>
 
 
             <a href="{{ route('contact') }}"
@@ -135,7 +141,13 @@
     </div>
 
     <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'is-active' : '' }}">Home <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ url('/') }}#about">About <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ url('/') }}#academics">Academics <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ route('academic-images') }}">Gallery <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ url('/') }}#notices">Notices <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ url('/') }}#events">Events <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ route('result-page') }}">Results <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ route('careers') }}">Careers <i class="fa-solid fa-chevron-right"></i></a>
 
 
 
