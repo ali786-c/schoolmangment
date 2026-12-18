@@ -7,6 +7,7 @@ use Modules\Frontend\Http\Controllers\WEB\AwardController;
 use Modules\Frontend\Http\Controllers\WEB\AdmissionFormController;
 use Modules\Frontend\Http\Controllers\WEB\AdmissionFormFrontendController;
 use Modules\Frontend\Http\Controllers\WEB\BannerController;
+use Modules\Frontend\Http\Controllers\WEB\CareerController;
 use Modules\Frontend\Http\Controllers\WEB\FaqQuestionController;
 use Modules\Frontend\Http\Controllers\WEB\FrontendController;
 use Modules\Frontend\Http\Controllers\WEB\HeroPeopleController;
@@ -30,6 +31,8 @@ Route::group(['middleware' => ['auth']], function () {
     Route::resource('awards', AwardController::class);
     Route::get('hero-people', [HeroPeopleController::class, 'index'])->name('hero-people.index');
     Route::post('hero-people', [HeroPeopleController::class, 'update'])->name('hero-people.update');
+    Route::get('career-applications', [CareerController::class, 'index'])->name('career-applications.index');
+    Route::post('career-applications/{id}/seen', [CareerController::class, 'seen'])->name('career-applications.seen');
     Route::resource('policies', PolicyController::class);
     Route::resource('ready-to-join-us', ReadyToJoinUsController::class);
     Route::resource('testimonials', TestimonialsController::class);
@@ -54,6 +57,8 @@ Route::get('cookies-policy', [FrontendController::class, 'cookiesPolicy'])->name
 Route::get('legal', [FrontendController::class, 'legal'])->name('legal');
 
 Route::get('contact', [FrontendController::class, 'contact'])->name('contact');
+Route::get('careers', [CareerController::class, 'page'])->name('careers');
+Route::post('careers-submit', [CareerController::class, 'submit'])->name('careers.submit');
 Route::post('contact-submit', [FrontendController::class, 'contactSubmit'])->name('contact.submit');
 
 Route::get('onboarding', [FrontendController::class, 'onboarding'])->name('onboarding');

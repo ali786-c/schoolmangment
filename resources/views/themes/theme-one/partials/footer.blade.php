@@ -54,6 +54,7 @@
                     <li><a href="{{ url('/') }}#academics">Academics</a></li>
                     <li><a href="{{ route('academic-images') }}">Photo Gallery</a></li>
                     <li><a href="{{ route('contact') }}">Contact Us</a></li>
+                    <li><a href="{{ route('careers') }}">Careers</a></li>
                 </ul>
             </div>
 

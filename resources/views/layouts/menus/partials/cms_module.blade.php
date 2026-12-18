@@ -193,6 +193,12 @@
                     <span class="menu-title">{{ _lang('Principal & Organizer Photos') }}</span>
                 </a>
             </div>
+            <div class="menu-item">
+                <a class="menu-link {{ Request::is('career-applications') ? 'active' : '' }}" href="{{ route('career-applications.index') }}">
+                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                    <span class="menu-title">{{ _lang('Career Applications') }}</span>
+                </a>
+            </div>
             <!--begin:Menu item-->
             <div class="menu-item">
                 <!--begin:Menu link-->
