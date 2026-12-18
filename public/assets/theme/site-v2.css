@@ -453,3 +453,4 @@ grid-template-areas:"principal tmonth welcome tyear organizer" "smonth pillar1 p
 @media(max-width:1500px){.header__phone{display:none!important}}
 .site-header .wrap{box-sizing:border-box}
 .header__actions{flex-shrink:0}
+@media(max-width:1500px){.brand__tagline{display:none!important}.site-nav__link{padding:8px 5px!important;font-size:13px!important}.brand__name{font-size:17px!important}}
