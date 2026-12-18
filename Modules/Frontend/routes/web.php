@@ -32,6 +32,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('hero-people', [HeroPeopleController::class, 'index'])->name('hero-people.index');
     Route::post('hero-people', [HeroPeopleController::class, 'update'])->name('hero-people.update');
     Route::get('career-applications', [CareerController::class, 'index'])->name('career-applications.index');
+    Route::get('career-applications/{id}/cv', [CareerController::class, 'downloadCv'])->name('career-applications.cv');
     Route::post('career-applications/{id}/seen', [CareerController::class, 'seen'])->name('career-applications.seen');
     Route::resource('policies', PolicyController::class);
     Route::resource('ready-to-join-us', ReadyToJoinUsController::class);

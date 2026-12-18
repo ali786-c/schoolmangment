@@ -25,7 +25,7 @@ class CareerController extends Controller
             'message' => 'nullable|string|max:3000',
             'cv' => 'required|file|mimes:pdf,doc,docx|max:5120',
         ]);
-        $path = $request->file('cv')->store('career-cvs', 'public');
+        $path = $request->file('cv')->store('career-cvs', 'local');
         DB::table('career_applications')->insert([
             'institute_id' => 1,
             'name' => $data['name'], 'email' => $data['email'], 'phone' => $data['phone'],
@@ -39,6 +39,12 @@ class CareerController extends Controller
     {
         $applications = DB::table('career_applications')->orderByDesc('id')->get();
         return view('frontend::careers.index', compact('applications'));
+    }
+    public function downloadCv($id)
+    {
+        $app = DB::table('career_applications')->where('id', $id)->first();
+        abort_if(! $app || ! $app->cv_path || ! Storage::disk('local')->exists($app->cv_path), 404);
+        return Storage::disk('local')->download($app->cv_path, $app->cv_name ?: 'cv.pdf');
     }
     public function seen($id)
     {

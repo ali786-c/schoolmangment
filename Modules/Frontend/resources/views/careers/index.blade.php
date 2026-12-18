@@ -10,7 +10,7 @@
 <tr>
 <td>{{ $app->name }}</td><td>{{ $app->email }}</td><td>{{ $app->phone }}</td>
 <td>{{ $app->position }}</td><td>{{ $app->message }}</td>
-<td>@if($app->cv_path)<a href="{{ asset('storage/'.$app->cv_path) }}" target="_blank">Download CV</a>@endif</td>
+<td>@if($app->cv_path)<a href="{{ route('career-applications.cv', $app->id) }}">Download CV</a>@endif</td>
 <td>{{ $app->created_at }}</td>
 <td>@if($app->is_seen) Seen @else <form method="POST" action="{{ route('career-applications.seen', $app->id) }}">@csrf<button class="btn btn-sm btn-primary">Mark Seen</button></form> @endif</td>
 </tr>
