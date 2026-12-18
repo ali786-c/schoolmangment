@@ -2,6 +2,10 @@
     $heroSlides = collect($data['banners'] ?? [])->filter(function ($banner) {
         return $banner->image && file_exists(public_path('storage/banners/' . $banner->image));
     });
+    $heroAwards = $data['awards'] ?? collect();
+    $awardSlot = function ($category) use ($heroAwards) {
+        return collect($heroAwards->get($category, collect()))->first();
+    };
 @endphp
 
 <section class="hero hero--pillars" data-hero-slider>
@@ -11,8 +15,8 @@
         </div>
     @endforeach
 
-    <div class="wrap hero-pillars">
-        <figure class="hero-person">
+    <div class="wrap hero-grid">
+        <figure class="hero-person hero-area-principal">
             <img src="{{ asset('assets/theme/principal.webp') }}" alt="Principal Miss Azra Israr Mughal">
             <figcaption>
                 <span class="hero-person__role">Principal</span>
@@ -21,45 +25,41 @@
             </figcaption>
         </figure>
 
-        <div class="hero-main">
-            <div class="hero-bismillah" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-            <h1>Nurturing Minds with <em>Faith, Knowledge</em> &amp; Modern Skills</h1>
-            <p class="hero__lede">
-                Welcome to <b>AL ISLAM EDUCATIONAL COMPLEX</b> — an integrated center of excellence uniting a complete
-                <b class="gold">English Medium School</b>, a dedicated <b class="gold">Girls' Madrisa</b>,
-                and an evening <b class="gold">Academic &amp; Computer Training Academy</b>.
-            </p>
-            <div class="hero__actions">
-                @if ($admissionEnabled)
-                    <a href="{{ route('admission-form-page') }}" class="btn btn--gold">Online Admission</a>
+        @foreach (['teacher_of_month' => 'Teacher of the Month', 'teacher_of_year' => 'Teacher of the Year', 'student_of_month' => 'Student of the Month', 'student_of_year' => 'Student of the Year'] as $category => $label)
+            @php $award = $awardSlot($category); @endphp
+            <figure class="hero-award hero-area-{{ str_replace('_', '-', $category) }}">
+                @if ($award && $award->photo && file_exists(public_path('storage/awards/' . $award->photo)))
+                    <img src="{{ asset('storage/awards/' . $award->photo) }}" alt="{{ $award->name }}">
+                @else
+                    <span class="hero-award__empty"><i class="fa-solid fa-trophy"></i></span>
                 @endif
-                <a href="{{ route('result-page') }}" class="btn btn--outline">Check Results</a>
-            </div>
+                <figcaption>
+                    <span>{{ $label }}</span>
+                    @if ($award)<b>{{ $award->name }}</b>@endif
+                </figcaption>
+            </figure>
+        @endforeach
+
+        <div class="hero-main hero-area-welcome">
+            <div class="hero-bismillah" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+            <h1>Welcome to Al Islam Educational Complex</h1>
+            <p class="hero-pillars-title">Three Pillars of Education</p>
         </div>
 
-        <aside class="hero-pillars-card">
-            <div class="hero-pillars-card__head">
-                <div>
-                    <h3>Three Pillars of Education</h3>
-                    <p>Under One Disciplined Campus</p>
-                </div>
-                <span>Morning &amp; Evening</span>
-            </div>
-            <div class="pillar">
-                <b>1. English Medium School</b>
-                <p>Play Group to 5th (Co-Education) • 6th to 10th (Only for Girls)</p>
-            </div>
-            <div class="pillar">
-                <b>2. Girls' Madrisa Wing (Exclusively Girls)</b>
-                <p>Nazra, Hifz, Aama, Khasa, Aliya &amp; Almiya (Awal &amp; Doyam)</p>
-            </div>
-            <div class="pillar">
-                <b>3. Coaching &amp; IT Academy</b>
-                <p>Up to Matric Full Coaching • 3-Month Computer Course (Male &amp; Female)</p>
-            </div>
-        </aside>
+        <div class="hero-pillar-box hero-area-pillar1">
+            <b>English Medium School</b>
+            <p>Play Group to SSC<br>6th to 10th Girls Only</p>
+        </div>
+        <div class="hero-pillar-box hero-area-pillar2">
+            <b>Madrasa Jamia Amna</b>
+            <p>Only for Girls<br>Hifz, Nazra, Dars e Nizami</p>
+        </div>
+        <div class="hero-pillar-box hero-area-pillar3">
+            <b>Computer Academy</b>
+            <p>Basic Computer Courses</p>
+        </div>
 
-        <figure class="hero-person">
+        <figure class="hero-person hero-area-organizer">
             <img src="{{ asset('assets/theme/organizer.webp') }}" alt="Organizer Israr Mughal">
             <figcaption>
                 <span class="hero-person__role">Organizer</span>
@@ -67,5 +67,12 @@
                 <a href="tel:03134072805">0313-4072805</a>
             </figcaption>
         </figure>
+
+        <div class="hero__actions hero-area-actions">
+            @if ($admissionEnabled)
+                <a href="{{ route('admission-form-page') }}" class="btn btn--gold">Online Admission</a>
+            @endif
+            <a href="{{ route('result-page') }}" class="btn btn--outline">Check Results</a>
+        </div>
     </div>
 </section>

@@ -392,3 +392,29 @@ input:focus, select:focus, textarea:focus {
   .hero-person a{font-size:13px}
   .hero-main .btn{flex:1 1 100%;text-align:center}
 }
+
+/* Hero awards grid */
+.hero-grid{display:grid;gap:18px;align-items:start;padding:44px 0;position:relative;z-index:2;
+grid-template-columns:170px 150px 1fr 150px 170px;
+grid-template-areas:"principal tmonth welcome tyear organizer" "smonth pillar1 pillar2 pillar3 syear" ". actions actions actions ."}
+.hero-area-principal{grid-area:principal}.hero-area-organizer{grid-area:organizer}
+.hero-area-teacher-of-month{grid-area:tmonth}.hero-area-teacher-of-year{grid-area:tyear}
+.hero-area-student-of-month{grid-area:smonth}.hero-area-student-of-year{grid-area:syear}
+.hero-area-welcome{grid-area:welcome;text-align:center}
+.hero-area-pillar1{grid-area:pillar1}.hero-area-pillar2{grid-area:pillar2}.hero-area-pillar3{grid-area:pillar3}
+.hero-area-actions{grid-area:actions;justify-content:center}
+.hero-main h1{background:#fff;color:#123524;display:inline-block;padding:14px 26px;font-size:34px;border-radius:6px}
+.hero-pillars-title{color:#fff;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-top:14px}
+.hero-award{margin:0;text-align:center;color:#fff}
+.hero-award img,.hero-award__empty{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid #c9a227;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);color:#f5b921;font-size:34px}
+.hero-award figcaption{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-size:13px;text-transform:capitalize}
+.hero-award figcaption b{color:#f5b921}
+.hero-pillar-box{background:#c8102e;color:#fff;text-align:center;padding:20px 14px;border-radius:8px;min-height:110px;display:flex;flex-direction:column;justify-content:center}
+.hero-pillar-box b{text-transform:uppercase}
+.hero-pillar-box p{margin:6px 0 0;text-transform:uppercase;font-size:13px}
+@media(max-width:1100px){.hero-grid{grid-template-columns:150px 130px 1fr 130px 150px}.hero-main h1{font-size:26px}}
+@media(max-width:820px){
+.hero-grid{grid-template-columns:1fr 1fr;padding:30px 0;grid-template-areas:"welcome welcome" "principal organizer" "tmonth tyear" "smonth syear" "pillar1 pillar1" "pillar2 pillar2" "pillar3 pillar3" "actions actions"}
+.hero-main h1{font-size:24px}
+.hero-area-actions .btn{flex:1 1 100%;text-align:center}
+}
