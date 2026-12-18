@@ -2,9 +2,11 @@
 
 @section('content')
     @include('themes.theme-one.sections.hero')
+    @include('themes.theme-one.sections.notices')
     @include('themes.theme-one.sections.about')
     @include('themes.theme-one.sections.streams')
     @include('themes.theme-one.sections.academics')
+    @include('themes.theme-one.sections.gallery')
     @include('themes.theme-one.sections.stats')
     @include('themes.theme-one.sections.teachers')
     @include('themes.theme-one.sections.staffs')

@@ -432,3 +432,10 @@ grid-template-areas:"principal tmonth welcome tyear organizer" "smonth pillar1 p
 .form-card form label{display:block;font-weight:600;margin:16px 0 6px;color:#123524}
 .form-card form input[type=text],.form-card form input[type=email],.form-card form textarea,.form-card form input[type=file]{width:100%;padding:12px 14px;border:1px solid #d8d2c2;border-radius:8px;background:#fff;font:inherit;box-sizing:border-box}
 .form-card form button{margin-top:20px}
+
+/* Homepage notices */
+.notices__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.notice-card{background:#fff;border:1px solid #e3ddcb;border-top:4px solid #a9822f;border-radius:10px;padding:20px}
+.notice-card__date{color:#a9822f;font-weight:700;font-size:13px}
+.notice-card h3{margin:8px 0;color:#123524}
+.notice-card p{margin:0;color:#444}
