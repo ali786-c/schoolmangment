@@ -427,3 +427,8 @@ grid-template-areas:"principal tmonth welcome tyear organizer" "smonth pillar1 p
 .hero-person figcaption,.hero-award figcaption{flex:1;justify-content:flex-start}
 .hero-pillar-box{height:100%;min-height:150px}
 }
+
+/* Careers form */
+.form-card form label{display:block;font-weight:600;margin:16px 0 6px;color:#123524}
+.form-card form input[type=text],.form-card form input[type=email],.form-card form textarea,.form-card form input[type=file]{width:100%;padding:12px 14px;border:1px solid #d8d2c2;border-radius:8px;background:#fff;font:inherit;box-sizing:border-box}
+.form-card form button{margin-top:20px}
