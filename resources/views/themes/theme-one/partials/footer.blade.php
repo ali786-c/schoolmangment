@@ -87,8 +87,10 @@
                         <li>
                             <i class="fa-solid fa-phone"></i>
                             <span>
-                                <b>Office</b>
+                                <b>Office (PTCL)</b>
                                 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $sitePhone) }}">{{ $sitePhone }}</a>
+                                <br><b>Mobile</b>
+                                <a href="tel:03134072805">03134072805</a>
                             </span>
                         </li>
                     @endif

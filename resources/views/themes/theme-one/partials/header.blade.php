@@ -110,6 +110,7 @@
                     <div>
                         <small>Admissions</small>
                         <b>{{ $sitePhone }}</b>
+                        <b><a href="tel:03134072805" style="color:inherit;text-decoration:none;">03134072805</a></b>
                     </div>
                 </div>
             @endif
