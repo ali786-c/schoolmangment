@@ -155,4 +155,18 @@
             </div>
         </div>
     </div>
+@section('js-script')
+<script>
+$(function(){
+ function loadSections(){
+  var classId=$('#class').val();
+  if(!classId){$('#section').html('<option value="">Select Class First</option>');return;}
+  $.ajax({type:'POST',url:"{{ url('sections-section') }}",data:{_token:"{{ csrf_token() }}",class_id:classId},
+   success:function(html){$('#section').html(html).trigger('change');}});
+ }
+ $('#class').on('change',loadSections);
+ if($('#class').val()) loadSections();
+});
+</script>
+@stop
 @endsection
