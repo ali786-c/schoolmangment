@@ -4,7 +4,7 @@
 @include('themes.theme-one.partials.page-hero',['pageTitle'=>'Fee Structure','pageLede'=>'School, Madrasa aur Academy ki fees.','crumb'=>'Fee Structure'])
 <section class="section"><div class="wrap" style="max-width:900px">
 @if($fees->isEmpty())
-<div class="form-card" style="text-align:center;padding:40px"><h2>Fee details ke liye office se rabta karen</h2>
+<div class="form-card" style="text-align:center;padding:40px"><h2>Contact the office for fee details</h2>
 <p><a href="tel:0512243513">0512243513</a> / <a href="tel:03134072805">03134072805</a></p></div>
 @else
 @foreach(['School','Madrasa','Academy'] as $category)
@@ -16,7 +16,7 @@
 </table></div>
 @endif
 @endforeach
-<p style="margin-top:18px">Fee mein riyat ya tafseel ke liye office se rabta karen: <a href="tel:0512243513">0512243513</a> / <a href="tel:03134072805">03134072805</a></p>
+<p style="margin-top:18px">For fee concessions or details, contact the office: <a href="tel:0512243513">0512243513</a> / <a href="tel:03134072805">03134072805</a></p>
 @endif
 </div></section>
 @endsection
