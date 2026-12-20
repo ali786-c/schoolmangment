@@ -11,6 +11,9 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\DB;
 use Modules\Finance\Models\StudentInvoice;
+use Modules\Finance\Models\StudentInvoiceItem;
+use Modules\Finance\Models\StudentPayment;
+use Modules\Finance\Models\StudentPaymentAllocation;
 use Modules\Finance\Services\FeeBillingService;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -105,6 +108,140 @@ class FeeInvoiceController extends Controller
                 ->orderBy('p.payment_date')
                 ->get(),
         ]);
+    }
+
+
+    public function create(): View|Factory
+    {
+        return view('finance::invoices.form', [
+            'invoice' => null,
+            'students' => $this->students(),
+            'currentPeriod' => $this->billing->currentPeriod(),
+        ]);
+    }
+
+    public function store(Request $request): Redirector|RedirectResponse
+    {
+        $data = $this->validateInvoice($request);
+        $student = DB::table('students')->where('institute_id', get_institute_id())->where('id', $data['student_id'])->first();
+        if (! $student) { Alert::error('Student not found.'); return back()->withInput(); }
+        $session = DB::table('student_sessions')->where('student_id', $student->id)->orderByDesc('id')->first();
+        $sessionId = (int) ($session->session_id ?? get_option('academic_year'));
+        $invoice = DB::transaction(function () use ($data, $student, $session, $sessionId) {
+            $invoice = StudentInvoice::create([
+                'student_id' => $student->id, 'session_id' => $sessionId,
+                'class_id' => $session->class_id ?? null, 'section_id' => $session->section_id ?? null,
+                'invoice_no' => $this->billing->nextNumber('INV', $sessionId),
+                'period' => $data['period'], 'issue_date' => Carbon::today()->toDateString(),
+                'due_date' => $data['due_date'], 'status' => StudentInvoice::STATUS_UNPAID,
+                'note' => $data['note'] ?? null, 'created_by' => auth()->id(),
+            ]);
+            $this->saveItems($invoice, $data['items']);
+            return $this->billing->recalculate($invoice);
+        });
+        Alert::toast('Invoice created: '.$invoice->invoice_no, 'success');
+        return redirect()->route('fee-invoices.show', $invoice->id);
+    }
+
+    public function edit(int $id): View|Factory|Redirector|RedirectResponse
+    {
+        $invoice = StudentInvoice::with(['student', 'items'])->find($id);
+        if (! $invoice) { Alert::error('Invoice not found.'); return redirect()->route('fee-invoices.index'); }
+        return view('finance::invoices.form', ['invoice' => $invoice, 'students' => $this->students(), 'currentPeriod' => $invoice->period]);
+    }
+
+    public function update(Request $request, int $id): Redirector|RedirectResponse
+    {
+        $invoice = StudentInvoice::with('items')->find($id);
+        if (! $invoice) { Alert::error('Invoice not found.'); return redirect()->route('fee-invoices.index'); }
+        $data = $this->validateInvoice($request, false);
+        DB::transaction(function () use ($invoice, $data) {
+            $invoice->update(['period' => $data['period'], 'due_date' => $data['due_date'], 'note' => $data['note'] ?? null]);
+            $this->saveItems($invoice, $data['items'], true);
+            $this->billing->recalculate($invoice);
+        });
+        Alert::toast('Invoice updated.', 'success');
+        return redirect()->route('fee-invoices.show', $invoice->id);
+    }
+
+    public function markUnpaid(int $id): Redirector|RedirectResponse
+    {
+        $invoice = StudentInvoice::with('items')->find($id);
+        if (! $invoice) { Alert::error('Invoice not found.'); return redirect()->route('fee-invoices.index'); }
+        DB::transaction(function () use ($invoice) {
+            $allocations = StudentPaymentAllocation::where('student_invoice_id', $invoice->id)->get();
+            foreach ($allocations->groupBy('student_payment_id') as $paymentId => $rows) {
+                $payment = StudentPayment::find($paymentId);
+                if ($payment) {
+                    $payment->amount = max(0, round((float) $payment->amount - $rows->sum('amount'), 2));
+                    $payment->save();
+                    if ((float) $payment->amount <= 0 && ! StudentPaymentAllocation::where('student_payment_id', $payment->id)->where('student_invoice_id', '!=', $invoice->id)->exists()) {
+                        $payment->delete();
+                    }
+                }
+            }
+            StudentPaymentAllocation::where('student_invoice_id', $invoice->id)->delete();
+            foreach ($invoice->items as $item) {
+                $item->paid = 0;
+                $item->due = max(0, round((float) $item->amount - (float) $item->waiver + (float) $item->fine, 2));
+                $item->save();
+            }
+            if ($invoice->status === StudentInvoice::STATUS_CANCELLED) $invoice->status = StudentInvoice::STATUS_UNPAID;
+            $invoice->save();
+            $this->billing->recalculate($invoice);
+        });
+        Alert::toast('Invoice marked unpaid. Payments reversed.', 'success');
+        return redirect()->route('fee-invoices.show', $invoice->id);
+    }
+
+    public function markPaid(int $id): Redirector|RedirectResponse
+    {
+        $invoice = StudentInvoice::find($id);
+        if (! $invoice || (float) $invoice->due_total <= 0) { Alert::error('Nothing due on this invoice.'); return redirect()->route('fee-invoices.index'); }
+        try {
+            $this->billing->collect(['student_id' => $invoice->student_id, 'amount' => (float) $invoice->due_total, 'invoice_ids' => [$invoice->id], 'note' => 'Marked paid from invoice']);
+        } catch (\Throwable $e) { Alert::error($e->getMessage()); return back(); }
+        Alert::toast('Invoice marked paid.', 'success');
+        return redirect()->route('fee-invoices.show', $invoice->id);
+    }
+
+    protected function students()
+    {
+        return DB::table('students')->where('institute_id', get_institute_id())->orderBy('first_name')
+            ->select('id', 'first_name', 'last_name')->get();
+    }
+
+    protected function validateInvoice(Request $request, bool $needStudent = true): array
+    {
+        return $request->validate([
+            'student_id' => $needStudent ? 'required|integer' : 'nullable|integer',
+            'period' => 'required|regex:/^\d{4}-\d{2}$/',
+            'due_date' => 'required|date',
+            'note' => 'nullable|string|max:500',
+            'items' => 'required|array|min:1',
+            'items.*.id' => 'nullable|integer',
+            'items.*.name' => 'required|string|max:150',
+            'items.*.amount' => 'required|numeric|min:0',
+            'items.*.waiver' => 'nullable|numeric|min:0',
+            'items.*.fine' => 'nullable|numeric|min:0',
+        ]);
+    }
+
+    protected function saveItems(StudentInvoice $invoice, array $items, bool $keepPaid = false): void
+    {
+        $keepIds = [];
+        foreach ($items as $row) {
+            if (trim($row['name']) === '' && (float) $row['amount'] <= 0) continue;
+            $item = (! empty($row['id'])) ? StudentInvoiceItem::where('student_invoice_id', $invoice->id)->find($row['id']) : null;
+            $paid = $keepPaid && $item ? (float) $item->paid : 0;
+            $amount = (float) $row['amount']; $waiver = (float) ($row['waiver'] ?? 0); $fine = (float) ($row['fine'] ?? 0);
+            $values = ['name' => $row['name'], 'amount' => $amount, 'waiver' => $waiver, 'fine' => $fine,
+                'paid' => $paid, 'due' => max(0, round($amount - $waiver + $fine - $paid, 2))];
+            if ($item) { $item->update($values); }
+            else { $item = StudentInvoiceItem::create(array_merge($values, ['student_invoice_id' => $invoice->id])); }
+            $keepIds[] = $item->id;
+        }
+        StudentInvoiceItem::where('student_invoice_id', $invoice->id)->whereNotIn('id', $keepIds ?: [0])->delete();
     }
 
     public function cancel(int $id): Redirector|RedirectResponse

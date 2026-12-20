@@ -45,7 +45,13 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('fee-invoices', [FeeInvoiceController::class, 'index'])->name('fee-invoices.index');
     Route::post('fee-invoices/generate', [FeeInvoiceController::class, 'generate'])->name('fee-invoices.generate');
+    Route::get('fee-invoices/create', [FeeInvoiceController::class, 'create'])->name('fee-invoices.create');
+    Route::post('fee-invoices', [FeeInvoiceController::class, 'store'])->name('fee-invoices.store');
     Route::get('fee-invoices/{id}', [FeeInvoiceController::class, 'show'])->name('fee-invoices.show');
+    Route::get('fee-invoices/{id}/edit', [FeeInvoiceController::class, 'edit'])->name('fee-invoices.edit');
+    Route::post('fee-invoices/{id}/update', [FeeInvoiceController::class, 'update'])->name('fee-invoices.update');
+    Route::post('fee-invoices/{id}/mark-unpaid', [FeeInvoiceController::class, 'markUnpaid'])->name('fee-invoices.mark-unpaid');
+    Route::post('fee-invoices/{id}/mark-paid', [FeeInvoiceController::class, 'markPaid'])->name('fee-invoices.mark-paid');
     Route::get('fee-invoices/{id}/print', [FeeInvoiceController::class, 'print'])->name('fee-invoices.print');
     Route::post('fee-invoices/{id}/cancel', [FeeInvoiceController::class, 'cancel'])->name('fee-invoices.cancel');
 

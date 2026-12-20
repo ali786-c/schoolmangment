@@ -5,6 +5,7 @@
 @endsection
 
 @section('content')
+    <div class="mb-5 text-end"><a href="{{ route('fee-invoices.create') }}" class="btn btn-success">Create Invoice</a></div>
     <div class="card mb-5">
         <div class="card-header"><h3 class="card-title">{{ _lang('Generate invoices for a month') }}</h3></div>
         <form method="post" action="{{ route('fee-invoices.generate') }}">
@@ -114,6 +115,7 @@
                             <td><span class="badge bg-{{ $invoice->statusBadge() }}">{{ $invoice->statusLabel() }}</span></td>
                             <td class="text-end">
                                 <a href="{{ route('fee-invoices.show', $invoice->id) }}" class="btn btn-sm btn-primary">{{ _lang('View') }}</a>
+                                <a href="{{ route('fee-invoices.edit', $invoice->id) }}" class="btn btn-sm btn-warning">Edit</a>
                             </td>
                         </tr>
                     @empty
