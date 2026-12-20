@@ -874,6 +874,13 @@
                 <!--end:Menu item-->
             @endif
 
+            <div class="menu-item">
+                <a class="menu-link {{ Request::is('holidays') ? 'active' : '' }}" href="{{ route('holidays.index') }}">
+                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                    <span class="menu-title">Holidays Calendar</span>
+                </a>
+            </div>
+
             @if ($user->can('event'))
                 <!--begin:Menu item-->
                 <div class="menu-item">

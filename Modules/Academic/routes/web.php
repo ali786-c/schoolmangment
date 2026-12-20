@@ -7,6 +7,7 @@ use Modules\Academic\Http\Controllers\WEB\AssignmentController;
 use Modules\Academic\Http\Controllers\WEB\AssignShiftController;
 use Modules\Academic\Http\Controllers\WEB\AssignSubjectController;
 use Modules\Academic\Http\Controllers\WEB\AttendanceController;
+use Modules\Academic\Http\Controllers\WEB\HolidayController;
 use Modules\Academic\Http\Controllers\WEB\ClassAssignController;
 use Modules\Academic\Http\Controllers\WEB\ClassController;
 use Modules\Academic\Http\Controllers\WEB\ClassRoutineController;
@@ -132,6 +133,7 @@ Route::group(['middleware' => ['auth']], function () {
 
     // Notice Controller
     Route::resource('notices', NoticeController::class);
+    Route::resource('holidays', HolidayController::class)->only(['index','store','destroy']);
 
     // Event Controller
     Route::resource('events', EventController::class);
