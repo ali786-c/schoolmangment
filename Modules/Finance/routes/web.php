@@ -11,6 +11,7 @@ use Modules\Finance\Http\Controllers\WEB\FeeInvoiceController;
 use Modules\Finance\Http\Controllers\WEB\FeeManagementReportController;
 use Modules\Finance\Http\Controllers\WEB\FeeReportController;
 use Modules\Finance\Http\Controllers\WEB\FeesController;
+use Modules\Finance\Http\Controllers\WEB\EasyFeeSetupController;
 use Modules\Finance\Http\Controllers\WEB\FeeSetupController;
 use Modules\Finance\Http\Controllers\WEB\FeesMappingController;
 use Modules\Finance\Http\Controllers\WEB\FeeSubHeadController;
@@ -31,6 +32,8 @@ Route::group(['middleware' => ['auth']], function () {
     | docs/FEE_REDESIGN_HIDDEN.md).
     |
     */
+    Route::get('easy-fee-setup', [EasyFeeSetupController::class, 'index'])->name('easy-fee-setup.index');
+    Route::post('easy-fee-setup', [EasyFeeSetupController::class, 'store'])->name('easy-fee-setup.store');
     Route::get('fee-setup', [FeeSetupController::class, 'index'])->name('fee-setup.index');
     Route::post('fee-setup/item', [FeeSetupController::class, 'storeItem'])->name('fee-setup.item.store');
     Route::post('fee-setup/item/{id}', [FeeSetupController::class, 'updateItem'])->name('fee-setup.item.update');

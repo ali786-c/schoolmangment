@@ -206,6 +206,8 @@ class AdmissionFormController extends Controller
                     Institute::findOrFail($admission->institute_id),
                     $admission->registration_no
                 ),
+                'is_orphan' => (bool) ($admission->is_orphan ?? false),
+                'is_disabled' => (bool) ($admission->is_disabled ?? false),
                 'access_key' => $password,
             ], $user->id);
 

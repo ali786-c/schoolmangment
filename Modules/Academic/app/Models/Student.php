@@ -50,6 +50,8 @@ class Student extends Model
         'state',
         'country',
         'access_key',
+        'is_orphan',
+        'is_disabled',
         'activities',
         'remarks',
         'nationality',

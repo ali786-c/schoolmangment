@@ -448,7 +448,7 @@ class FeeBillingService
         return $plan->items->filter(function ($planItem) use ($includeOneTime) {
             $feeItem = $planItem->feeItem;
 
-            if (! $feeItem || ! $feeItem->status) {
+            if (! $feeItem || ! $feeItem->status || $planItem->is_optional) {
                 return false;
             }
 

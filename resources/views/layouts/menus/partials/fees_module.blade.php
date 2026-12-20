@@ -52,6 +52,8 @@
 
             {{-- ============ New fee system (4 screens) ============ --}}
 
+            <div class="menu-item"><a class="menu-link {{ Route::is('easy-fee-setup.*') ? 'active' : '' }}" href="{{ route('easy-fee-setup.index') }}"><span class="menu-bullet"><span class="bullet bullet-dot"></span></span><span class="menu-title">{{ _lang('Easy Fee Setup') }}</span></a></div>
+
             @if ($user->can('fees_management_startup'))
                 <!--begin:Menu item-->
                 <div class="menu-item">
