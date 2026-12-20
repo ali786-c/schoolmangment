@@ -191,6 +191,13 @@
                                             <span class="checkmark"></span>
                                         </label>
                                     </th>
+                                    <th>
+                                        <label class="">{{ _lang('Holiday') }}
+                                            <input class="form-check-input" type="checkbox" id="holiday_all"
+                                                onclick="holiday(this)" style="padding: 10px; margin-left: 10px;">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -226,6 +233,14 @@
                                                 <input type="checkbox" name="attendance[{{ $key }}]"
                                                     @if ($data->attendance == '2') checked @endif value="2"
                                                     class="absent form-check-input">
+                                                <span class="checkmark"></span>
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <label class="">
+                                                <input type="checkbox" name="attendance[{{ $key }}]"
+                                                    @if ($data->attendance == '4') checked @endif value="4"
+                                                    class="holiday form-check-input">
                                                 <span class="checkmark"></span>
                                             </label>
                                         </td>

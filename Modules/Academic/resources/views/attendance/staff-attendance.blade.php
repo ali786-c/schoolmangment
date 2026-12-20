@@ -160,6 +160,14 @@
                                                 class="absent form-check-input">
                                             <span class="checkmark"></span>
                                     </td>
+                                    <td>
+                                        <label class="">
+                                            <input type="checkbox" name="attendance[{{ $key }}]"
+                                                @if ($data->attendance == '4') checked @endif value="4"
+                                                class="holiday form-check-input">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                    </td>
 
                                     <td>
                                         <input type="time" class="form-control timepicker" name="start_time[]"
