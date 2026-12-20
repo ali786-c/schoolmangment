@@ -127,6 +127,8 @@ class FeeInvoiceController extends Controller
         if (! $student) { Alert::error('Student not found.'); return back()->withInput(); }
         $session = DB::table('student_sessions')->where('student_id', $student->id)->orderByDesc('id')->first();
         $sessionId = (int) ($session->session_id ?? get_option('academic_year'));
+        $existing = StudentInvoice::where('student_id', $student->id)->where('session_id', $sessionId)->where('period', $data['period'])->first();
+        if ($existing) { Alert::error('This student already has invoice '.$existing->invoice_no.' for this month. Edit that invoice to add charges.'); return redirect()->route('fee-invoices.edit', $existing->id); }
         $invoice = DB::transaction(function () use ($data, $student, $session, $sessionId) {
             $invoice = StudentInvoice::create([
                 'student_id' => $student->id, 'session_id' => $sessionId,
