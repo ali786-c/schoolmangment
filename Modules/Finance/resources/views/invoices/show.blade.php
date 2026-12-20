@@ -13,17 +13,16 @@
             </a>
             <a href="{{ route('fee-invoices.edit', $invoice->id) }}" class="btn btn-sm btn-warning">Edit</a>
             @if ((float) $invoice->paid_total > 0)
-                <form method="post" action="{{ route('fee-invoices.mark-unpaid', $invoice->id) }}" onsubmit="return confirm('Mark this invoice unpaid? All payments on it will be reversed.')">@csrf<button class="btn btn-sm btn-danger">Mark Unpaid</button></form>
+                <form method="post" action="{{ route('fee-invoices.mark-unpaid', $invoice->id) }}">@csrf<button class="btn btn-sm btn-danger">Mark Unpaid</button></form>
             @endif
             @if ((float) $invoice->due_total > 0 && $invoice->status !== 'cancelled')
-                <form method="post" action="{{ route('fee-invoices.mark-paid', $invoice->id) }}" onsubmit="return confirm('Mark this invoice fully paid?')">@csrf<button class="btn btn-sm btn-success">Mark Paid</button></form>
+                <form method="post" action="{{ route('fee-invoices.mark-paid', $invoice->id) }}">@csrf<button class="btn btn-sm btn-success">Mark Paid</button></form>
             @endif
             <a href="{{ route('fee-collect.student', $invoice->student_id) }}" class="btn btn-sm btn-success">
                 <i class="fa fa-money-bill"></i> {{ _lang('Collect payment') }}
             </a>
             @if ($invoice->isPayable() && (float) $invoice->paid_total <= 0)
-                <form method="post" action="{{ route('fee-invoices.cancel', $invoice->id) }}"
-                    onsubmit="return confirm('{{ _lang('Cancel this invoice?') }}')">
+                <form method="post" action="{{ route('fee-invoices.cancel', $invoice->id) }}">
                     @csrf
                     <button class="btn btn-sm btn-danger">{{ _lang('Cancel invoice') }}</button>
                 </form>
