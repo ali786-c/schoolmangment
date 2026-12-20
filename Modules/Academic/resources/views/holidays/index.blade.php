@@ -3,7 +3,7 @@
 @section('content')
 <div class="card p-4">
 <h3>Holidays Calendar</h3>
-<p>Date par click kar ke select karo. <b>Shift + click</b> se ek sath kai din select honge, <b>Ctrl + click</b> se alag alag dates. Phir holiday ka naam likh kar Save kar do. Sunday har haftay khud Holiday hai.</p>
+<p>Click a date to select it. Use <b>Shift + click</b> to select many days together, and <b>Ctrl + click</b> for separate dates. Then enter the holiday name and save. Sunday is an automatic weekly holiday.</p>
 <div class="d-flex align-items-center gap-2 mb-3">
 <button type="button" class="btn btn-light" id="prevMonth">&larr;</button>
 <h4 id="monthTitle" class="m-0 flex-grow-1 text-center"></h4>
@@ -11,7 +11,7 @@
 </div>
 <div id="calendar" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px"></div>
 <div class="row g-2 mt-3">
-<div class="col-md-8"><input type="text" id="holidayTitle" class="form-control" placeholder="Holiday name, masalan Eid ul Fitr / Winter Vacation"></div>
+<div class="col-md-8"><input type="text" id="holidayTitle" class="form-control" placeholder="Holiday name, e.g. Eid ul Fitr / Winter Vacation"></div>
 <div class="col-md-4"><button type="button" id="saveSelected" class="btn btn-primary w-100">Save Selected Holidays (<span id="selCount">0</span>)</button></div>
 </div>
 <div id="saveMsg" class="mt-2"></div>
@@ -66,13 +66,13 @@ document.getElementById('prevMonth').onclick=function(){view.setMonth(view.getMo
 document.getElementById('nextMonth').onclick=function(){view.setMonth(view.getMonth()+1);render();};
 document.getElementById('saveSelected').onclick=function(){
  var title=document.getElementById('holidayTitle').value.trim();
- if(!selected.size){alert('Pehle calendar se date select karo');return;}
- if(!title){alert('Holiday ka naam likho');return;}
+ if(!selected.size){alert('Select a date from the calendar first');return;}
+ if(!title){alert('Enter the holiday name');return;}
  fetch('{{ route('holidays.bulk') }}',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':'{{ csrf_token() }}'},
   body:JSON.stringify({dates:Array.from(selected),title:title})})
  .then(function(r){return r.json();})
  .then(function(j){document.getElementById('saveMsg').innerHTML='<div class="alert alert-success">'+j.message+'</div>';setTimeout(function(){location.reload();},800);})
- .catch(function(){alert('Save nahi hua, dobara try karo');});
+ .catch(function(){alert('Could not save, please try again');});
 };
 render();
 </script>

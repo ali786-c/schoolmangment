@@ -1,7 +1,7 @@
 @extends('themes.theme-one.layouts.app')
 @section('title','Fee Structure — '.$siteName)
 @section('content')
-@include('themes.theme-one.partials.page-hero',['pageTitle'=>'Fee Structure','pageLede'=>'School, Madrasa aur Academy ki fees.','crumb'=>'Fee Structure'])
+@include('themes.theme-one.partials.page-hero',['pageTitle'=>'Fee Structure','pageLede'=>'Fees for the School, Madrasa and Academy.','crumb'=>'Fee Structure'])
 <section class="section"><div class="wrap" style="max-width:900px">
 @if($fees->isEmpty())
 <div class="form-card" style="text-align:center;padding:40px"><h2>Contact the office for fee details</h2>
