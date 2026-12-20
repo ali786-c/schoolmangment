@@ -220,7 +220,7 @@ class FeeBillingService
             $changed = false;
 
             foreach ($invoice->items as $item) {
-                if ((float) $item->fine > 0) {
+                if ((float) $item->fine > 0 || ! empty($item->fine_locked)) {
                     continue;
                 }
 

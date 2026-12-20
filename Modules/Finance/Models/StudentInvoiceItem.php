@@ -24,6 +24,7 @@ class StudentInvoiceItem extends Model
         'amount',
         'waiver',
         'fine',
+        'fine_locked',
         'paid',
         'due',
     ];

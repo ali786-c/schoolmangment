@@ -238,7 +238,7 @@ class FeeInvoiceController extends Controller
             $paid = $keepPaid && $item ? (float) $item->paid : 0;
             $amount = (float) $row['amount']; $waiver = (float) ($row['waiver'] ?? 0); $fine = (float) ($row['fine'] ?? 0);
             $values = ['name' => $row['name'], 'amount' => $amount, 'waiver' => $waiver, 'fine' => $fine,
-                'paid' => $paid, 'due' => max(0, round($amount - $waiver + $fine - $paid, 2))];
+                'fine_locked' => $keepPaid, 'paid' => $paid, 'due' => max(0, round($amount - $waiver + $fine - $paid, 2))];
             if ($item) { $item->update($values); }
             else { $item = StudentInvoiceItem::create(array_merge($values, ['student_invoice_id' => $invoice->id])); }
             $keepIds[] = $item->id;
