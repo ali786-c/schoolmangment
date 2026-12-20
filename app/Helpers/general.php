@@ -309,7 +309,11 @@ if (! function_exists('get_logo_file_path')) {
         $logo = get_option('logo');
 
         if ($logo == '') {
-            return 'storage/logos/logo.png';
+            return file_exists(public_path('storage/logos/logo.png')) ? 'storage/logos/logo.png' : 'assets/theme/crest.svg';
+        }
+
+        if (! file_exists(public_path("storage/logos/$logo"))) {
+            return 'assets/theme/crest.svg';
         }
 
         return "storage/logos/$logo";
