@@ -8,6 +8,7 @@ use Modules\Academic\Http\Controllers\WEB\AssignShiftController;
 use Modules\Academic\Http\Controllers\WEB\AssignSubjectController;
 use Modules\Academic\Http\Controllers\WEB\AttendanceController;
 use Modules\Academic\Http\Controllers\WEB\HolidayController;
+use Modules\Academic\Http\Controllers\WEB\LoginManagerController;
 use Modules\Academic\Http\Controllers\WEB\ClassAssignController;
 use Modules\Academic\Http\Controllers\WEB\ClassController;
 use Modules\Academic\Http\Controllers\WEB\ClassRoutineController;
@@ -90,6 +91,17 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('sections-section', [SectionController::class, 'get_section']);
 
     // StudentBulkUploadController Route
+
+    Route::get('student-logins', [LoginManagerController::class, 'students'])->name('student-logins.index');
+    Route::get('staff-logins', [LoginManagerController::class, 'staff'])->name('staff-logins.index');
+    Route::get('student-logins/export', fn(\Illuminate\Http\Request $r) => app(LoginManagerController::class)->export($r, 'student'))->name('student-logins.export');
+    Route::get('staff-logins/export', fn(\Illuminate\Http\Request $r) => app(LoginManagerController::class)->export($r, 'staff'))->name('staff-logins.export');
+    Route::post('student-logins/update', fn(\Illuminate\Http\Request $r) => app(LoginManagerController::class)->updateOne($r, 'student'))->name('student-logins.update');
+    Route::post('staff-logins/update', fn(\Illuminate\Http\Request $r) => app(LoginManagerController::class)->updateOne($r, 'staff'))->name('staff-logins.update');
+    Route::post('student-logins/set-all', fn(\Illuminate\Http\Request $r) => app(LoginManagerController::class)->setAll($r, 'student'))->name('student-logins.set-all');
+    Route::post('staff-logins/set-all', fn(\Illuminate\Http\Request $r) => app(LoginManagerController::class)->setAll($r, 'staff'))->name('staff-logins.set-all');
+    Route::post('student-logins/import', fn(\Illuminate\Http\Request $r) => app(LoginManagerController::class)->import($r, 'student'))->name('student-logins.import');
+    Route::post('staff-logins/import', fn(\Illuminate\Http\Request $r) => app(LoginManagerController::class)->import($r, 'staff'))->name('staff-logins.import');
     Route::get('students-bulk-file-upload', [StudentBulkUploadController::class, 'index'])->name('students.bulk-file-upload');
     Route::post('students-file-upload/store', [StudentBulkUploadController::class, 'store'])->name('students.bulk-file-upload.store');
     Route::get('students-download-file-upload/store', [StudentBulkUploadController::class, 'downloadDemoFile'])->name('students.download.demo.file');

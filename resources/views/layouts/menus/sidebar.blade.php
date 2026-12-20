@@ -75,6 +75,8 @@
                 </div>
                 <!--end:Menu item-->
             @endif
+<div class="menu-item"><a class="menu-link {{ Request::is('student-logins') ? 'active' : '' }}" href="{{ route('student-logins.index') }}"><span class="menu-bullet"><span class="bullet bullet-dot"></span></span><span class="menu-title">Student Logins</span></a></div>
+
 
 
             @if ($user->can('student_information_student_migration'))
@@ -226,6 +228,8 @@
                 </div>
                 <!--end:Menu item-->
             @endif
+<div class="menu-item"><a class="menu-link {{ Request::is('staff-logins') ? 'active' : '' }}" href="{{ route('staff-logins.index') }}"><span class="menu-bullet"><span class="bullet bullet-dot"></span></span><span class="menu-title">Staff Logins</span></a></div>
+
 
         </div>
         <!--end:Menu sub-->
