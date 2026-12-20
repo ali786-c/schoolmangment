@@ -34,6 +34,10 @@ class AdmissionForm extends Model
         'guardian_phone',
         'guardian_relation',
         'guardian_address',
+        'guardian_occupation',
+        'guardian_monthly_income',
+        'is_orphan',
+        'is_disabled',
         'image',
         'remarks',
         'status',
@@ -44,6 +48,8 @@ class AdmissionForm extends Model
     protected $casts = [
         'birthday' => 'date',
         'approved_at' => 'datetime',
+        'is_orphan' => 'boolean',
+        'is_disabled' => 'boolean',
     ];
 
     public const TABLE_NAME = 'admission_forms';

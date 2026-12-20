@@ -34,10 +34,7 @@
                 <div class="form-group">
                     <label class="my-2 control-label">{{ _lang('Designation') }} <span class='text-danger'>*</span></label>
                     <div class="">
-                        <select name="designation" class="form-select form-select-sm form-select-solid"
-                            data-control="select2" id="designation">
-                            {!! create_option('picklists', 'value', 'value', $staff->designation, ['type' => 'Designation']) !!}
-                        </select>
+                        <input type="text" name="designation" id="designation" class="form-control form-control-sm" value="{{ $staff->designation }}" placeholder="Masalan: Principal, Senior Teacher, Peon, Gate Keeper, Aya" required>
 
                         @error('designation')
                             <div class="text-danger">{{ $message }}</div>

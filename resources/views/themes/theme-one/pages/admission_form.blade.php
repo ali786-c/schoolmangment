@@ -53,24 +53,6 @@
                         </div>
 
                         <div class="field">
-                            <label for="email">Email</label>
-                            <input id="email" type="email" name="email" value="{{ old('email') }}"
-                                placeholder="parent@example.com">
-                            @error('email')
-                                <span class="field__error">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="field">
-                            <label for="phone">Mobile <span class="req">*</span></label>
-                            <input id="phone" type="text" name="phone" value="{{ old('phone') }}" required
-                                placeholder="03xx xxxxxxx">
-                            @error('phone')
-                                <span class="field__error">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="field">
                             <label for="birthday">Date of Birth</label>
                             <input id="birthday" type="date" name="birthday" value="{{ old('birthday') }}">
                             @error('birthday')
@@ -141,13 +123,15 @@
                         </div>
 
                         <div class="field">
-                            <label for="guardian_phone">Guardian Mobile</label>
+                            <label for="guardian_phone">Parent / Guardian Mobile <span class="req">*</span></label>
                             <input id="guardian_phone" type="text" name="guardian_phone"
-                                value="{{ old('guardian_phone') }}" placeholder="03xx xxxxxxx">
+                                value="{{ old('guardian_phone') }}" placeholder="03xx xxxxxxx" required>
+                            <span style="font-size:12.5px;color:var(--ink-400);">Student login isi mobile number se bane ga.</span>
+                            @error('guardian_phone')<span class="field__error">{{ $message }}</span>@enderror
                         </div>
 
                         <div class="field">
-                            <label for="guardian_email">Guardian Email</label>
+                            <label for="guardian_email">Parent / Guardian Email (optional)</label>
                             <input id="guardian_email" type="email" name="guardian_email"
                                 value="{{ old('guardian_email') }}" placeholder="parent@example.com">
                         </div>
@@ -156,6 +140,21 @@
                             <label for="guardian_relation">Relation to Student</label>
                             <input id="guardian_relation" type="text" name="guardian_relation"
                                 value="{{ old('guardian_relation') }}" placeholder="Father / Mother / Guardian">
+                        </div>
+                        <div class="field">
+                            <label for="guardian_occupation">Parent Job / Business</label>
+                            <input id="guardian_occupation" type="text" name="guardian_occupation" value="{{ old('guardian_occupation') }}" placeholder="Masalan: Teacher, Shopkeeper, Driver">
+                        </div>
+                        <div class="field">
+                            <label for="guardian_monthly_income">Parent Monthly Income (Rs.)</label>
+                            <input id="guardian_monthly_income" type="number" min="0" name="guardian_monthly_income" value="{{ old('guardian_monthly_income') }}" placeholder="Masalan: 50000">
+                        </div>
+                        <div class="field">
+                            <label><input type="checkbox" name="is_orphan" value="1" @if(old('is_orphan')) checked @endif> Student Yateem hai (Orphan)</label>
+                        </div>
+                        <div class="field">
+                            <label><input type="checkbox" name="is_disabled" value="1" @if(old('is_disabled')) checked @endif> Student Mazoor / Special Needs hai</label>
+                            <span style="font-size:12.5px;color:var(--ink-400);">Yateem ya mazoor student ke liye fee mein riyat par office ghor kare ga.</span>
                         </div>
                     </div>
                 </div>
@@ -179,10 +178,10 @@
                         </div>
 
                         <div class="field field--full">
-                            <label for="image">Student Photo (optional)</label>
-                            <input id="image" type="file" name="image" accept="image/*">
+                            <label for="image">Student Photo <span class="req">*</span></label>
+                            <input id="image" type="file" name="image" accept="image/*" required>
                             <span style="font-size: 12.5px; color: var(--ink-400);">
-                                JPG or PNG, ideally 400 × 400.
+                                Photo lazmi hai, photo ke baghair form submit nahi hoga. JPG or PNG, ideally 400 × 400.
                             </span>
                             @error('image')
                                 <span class="field__error">{{ $message }}</span>

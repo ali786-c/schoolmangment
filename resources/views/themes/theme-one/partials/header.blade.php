@@ -94,7 +94,7 @@
             <a href="{{ url('/') }}#academics" class="site-nav__link">Academics</a>
             <a href="{{ route('academic-images') }}" class="site-nav__link">Gallery</a>
             <a href="{{ url('/') }}#notices" class="site-nav__link">Notices</a>
-            <a href="{{ url('/') }}#events" class="site-nav__link">Events</a>
+            <a href="{{ route('fee-structure') }}" class="site-nav__link {{ request()->routeIs('fee-structure') ? 'is-active' : '' }}">Fee Structure</a>
             <a href="{{ route('result-page') }}" class="site-nav__link">Results</a>
             <a href="{{ route('careers') }}" class="site-nav__link {{ request()->routeIs('careers') ? 'is-active' : '' }}">Careers</a>
 
@@ -108,8 +108,7 @@
                 <div class="header__phone">
                     <i class="fa-solid fa-phone-volume"></i>
                     <div>
-                        <small>Admissions</small>
-                        <b>{{ $sitePhone }}</b>
+                                                <b>{{ $sitePhone }}</b>
                         <b><a href="tel:03134072805" style="color:inherit;text-decoration:none;">03134072805</a></b>
                     </div>
                 </div>
@@ -146,7 +145,7 @@
     <a href="{{ url('/') }}#academics">Academics <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ route('academic-images') }}">Gallery <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ url('/') }}#notices">Notices <i class="fa-solid fa-chevron-right"></i></a>
-    <a href="{{ url('/') }}#events">Events <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ route('fee-structure') }}">Fee Structure <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ route('result-page') }}">Results <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ route('careers') }}">Careers <i class="fa-solid fa-chevron-right"></i></a>
 

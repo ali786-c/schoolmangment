@@ -46,18 +46,21 @@
             <p class="hero-pillars-title">Three Pillars of Education</p>
         </div>
 
-        <div class="hero-pillar-box hero-area-pillar1">
-            <b>English Medium School</b>
-            <p>Play Group to SSC<br>6th to 10th Girls Only</p>
-        </div>
-        <div class="hero-pillar-box hero-area-pillar2">
+        <a class="hero-pillar-box hero-area-pillar1" href="{{ url('/page/madrasa-details') }}">
             <b>Madrasa Jamia Amna</b>
             <p>Only for Girls<br>Hifz, Nazra, Dars e Nizami</p>
-        </div>
-        <div class="hero-pillar-box hero-area-pillar3">
+            <span class="hero-pillar-more">Details dekhen &rarr;</span>
+        </a>
+        <a class="hero-pillar-box hero-area-pillar2" href="{{ url('/page/school-details') }}">
+            <b>English Medium School</b>
+            <p>Play Group to SSC<br>6th to 10th Girls Only</p>
+            <span class="hero-pillar-more">Details dekhen &rarr;</span>
+        </a>
+        <a class="hero-pillar-box hero-area-pillar3" href="{{ url('/page/academy-details') }}">
             <b>Computer Academy</b>
             <p>Basic Computer Courses</p>
-        </div>
+            <span class="hero-pillar-more">Details dekhen &rarr;</span>
+        </a>
 
         <figure class="hero-person hero-area-organizer">
             <img src="{{ !empty($settings['organizer_photo']) && file_exists(public_path('storage/hero-people/'.$settings['organizer_photo'])) ? asset('storage/hero-people/'.$settings['organizer_photo']) : asset('assets/theme/organizer.webp') }}" alt="Organizer Israr Mughal">

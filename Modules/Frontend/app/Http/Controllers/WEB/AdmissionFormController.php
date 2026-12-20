@@ -163,6 +163,7 @@ class AdmissionFormController extends Controller
             }
 
             $password = '123456';
+            $loginMobile = $admission->guardian_phone ?: $admission->phone;
 
             // =========================
             // 1. CREATE USER (STUDENT)
@@ -177,7 +178,7 @@ class AdmissionFormController extends Controller
                 'branch_id' => $admission->branch_id,
                 'name' => $admission->first_name,
                 'email' => $admission->email,
-                'phone' => $admission->phone,
+                'phone' => $loginMobile,
                 'password' => $password,
                 'status' => 1,
                 'image' => $imagePath,
@@ -282,7 +283,7 @@ class AdmissionFormController extends Controller
 
             DB::commit();
 
-            return back()->with('success', 'Admission Approved & Student Created Successfully!');
+            return back()->with('success', 'Admission Approved & Student Created Successfully! Student Login Mobile: '.$loginMobile.' | Password: '.$password);
         } catch (Exception $e) {
 
             DB::rollBack();

@@ -42,6 +42,10 @@ class AdmissionFormFrontendController extends Controller
             $institute = InstituteHelper::resolveInstituteFromRequest($request);
             $branchId = $institute ? InstituteHelper::resolveBranchIdFromRequest($request) : null;
 
+            $data['phone'] = $data['guardian_phone'] ?? ($data['phone'] ?? null);
+            $data['email'] = $data['guardian_email'] ?? ($data['email'] ?? null);
+            $data['is_orphan'] = $request->boolean('is_orphan');
+            $data['is_disabled'] = $request->boolean('is_disabled');
             $data['institute_id'] = optional($institute)->id;
             $data['branch_id'] = $branchId;
 

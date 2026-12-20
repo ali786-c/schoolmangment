@@ -10,6 +10,7 @@ use Modules\Frontend\Http\Controllers\WEB\BannerController;
 use Modules\Frontend\Http\Controllers\WEB\CareerController;
 use Modules\Frontend\Http\Controllers\WEB\FaqQuestionController;
 use Modules\Frontend\Http\Controllers\WEB\FrontendController;
+use Modules\Frontend\Http\Controllers\WEB\FeeStructureController;
 use Modules\Frontend\Http\Controllers\WEB\HeroPeopleController;
 use Modules\Frontend\Http\Controllers\WEB\InstituteImageSettingController;
 use Modules\Frontend\Http\Controllers\WEB\MobileAppSectionController;
@@ -41,6 +42,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('admission-forms/{id}/approve', [AdmissionFormController::class, 'approve'])->name('admission-forms.approve');
     Route::post('admission-forms/{id}/reject', [AdmissionFormController::class, 'reject'])->name('admission-forms.reject');
     Route::resource('admission-forms', AdmissionFormController::class);
+    Route::resource('fee-structures', FeeStructureController::class)->only(['index','store','update','destroy']);
 });
 
 Route::get('academic-images', [AdmissionFormFrontendController::class, 'academicImages'])->name('academic-images');
@@ -59,6 +61,7 @@ Route::get('legal', [FrontendController::class, 'legal'])->name('legal');
 
 Route::get('contact', [FrontendController::class, 'contact'])->name('contact');
 Route::get('careers', [CareerController::class, 'page'])->name('careers');
+Route::get('fee-structure', [FeeStructureController::class, 'publicPage'])->name('fee-structure');
 Route::post('careers-submit', [CareerController::class, 'submit'])->name('careers.submit');
 Route::post('contact-submit', [FrontendController::class, 'contactSubmit'])->name('contact.submit');
 

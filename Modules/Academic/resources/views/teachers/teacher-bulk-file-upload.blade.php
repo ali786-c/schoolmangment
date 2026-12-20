@@ -70,11 +70,7 @@
                                 <div class="col-lg-6">
                                     <div class="px-5 form-group">
                                         <label class="my-2 control-label">{{ _lang('Designation') }}</label>
-                                        <select class="form-select form-select-sm form-select-solid" data-control="select2"
-                                            name="designation" required>
-                                            <option value="designation">{{ _lang('Select Designation') }}</option>
-                                            {!! create_option('picklists', 'value', 'value', old('designation'), ['type' => 'Designation']) !!}
-                                        </select>
+                                        <input type="text" name="designation" class="form-control form-control-sm" value="{{ old('designation') }}" placeholder="Masalan: Principal, Senior Teacher, Peon, Gate Keeper, Aya" required>
                                     </div>
                                 </div>
 

@@ -199,6 +199,12 @@
                     <span class="menu-title">{{ _lang('Career Applications') }}</span>
                 </a>
             </div>
+            <div class="menu-item">
+                <a class="menu-link {{ Request::is('fee-structures') ? 'active' : '' }}" href="{{ route('fee-structures.index') }}">
+                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                    <span class="menu-title">{{ _lang('Fee Structure') }}</span>
+                </a>
+            </div>
             <!--begin:Menu item-->
             <div class="menu-item">
                 <!--begin:Menu link-->

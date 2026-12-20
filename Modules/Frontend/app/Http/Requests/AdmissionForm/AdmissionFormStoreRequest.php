@@ -21,9 +21,9 @@ class AdmissionFormStoreRequest extends FormRequest
             'father_name' => 'nullable|string|max:100',
             'mother_name' => 'nullable|string|max:100',
 
-            'email' => ['nullable', 'email'],
+            'email' => ['nullable', 'email'], // legacy, mapped from guardian_email
 
-            'phone' => ['required'],
+            'phone' => ['nullable', 'string', 'max:30'], // legacy, mapped from guardian_phone
 
             'birthday' => 'nullable|date',
 
@@ -42,12 +42,16 @@ class AdmissionFormStoreRequest extends FormRequest
             // Guardian
             'guardian_name' => 'nullable|string|max:100',
             'guardian_email' => 'nullable|email|max:100',
-            'guardian_phone' => 'nullable|string|max:30',
+            'guardian_phone' => 'required|string|max:30',
             'guardian_relation' => 'nullable|string|max:50',
             'guardian_address' => 'nullable|string',
+            'guardian_occupation' => 'nullable|string|max:150',
+            'guardian_monthly_income' => 'nullable|numeric|min:0',
+            'is_orphan' => 'nullable|boolean',
+            'is_disabled' => 'nullable|boolean',
 
             // Others
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+            'image' => 'required|image|mimes:jpg,jpeg,png|max:5120',
             'remarks' => 'nullable|string|max:500',
         ];
     }

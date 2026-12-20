@@ -30,11 +30,7 @@
             <div class="col-12 col-lg-6">
                 <div class="form-group">
                     <label class="my-2 control-label">{{ _lang('Designation') }} <span class='text-danger'>*</span></label>
-                    <select name="designation" class="form-select form-select-sm form-select-solid" data-control="select2"
-                        id="designation" required>
-
-                        {!! create_option('picklists', 'value', 'value', old('designation'), ['type' => 'Designation']) !!}
-                    </select>
+                    <input type="text" name="designation" id="designation" class="form-control form-control-sm" value="{{ old('designation') }}" placeholder="Masalan: Principal, Senior Teacher, Peon, Gate Keeper, Aya" required>
 
                     @error('designation')
                         <div class="text-danger">{{ $message }}</div>
