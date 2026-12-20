@@ -133,6 +133,7 @@ Route::group(['middleware' => ['auth']], function () {
 
     // Notice Controller
     Route::resource('notices', NoticeController::class);
+    Route::post('holidays/bulk', [HolidayController::class, 'bulk'])->name('holidays.bulk');
     Route::resource('holidays', HolidayController::class)->only(['index','store','destroy']);
 
     // Event Controller
