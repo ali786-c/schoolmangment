@@ -63,7 +63,7 @@
         try { $holidayTitle = \Illuminate\Support\Facades\DB::table('holidays')->where('institute_id',1)->where('date',$attDate)->value('title'); } catch (\Throwable $e) {}
     @endphp
     @if($isSunday || $holidayTitle)
-        <div class="alert alert-warning"><b>Holiday:</b> {{ $holidayTitle ?: 'Sunday' }}. Is din sab khud Holiday select ho gaye hain, Save kar do.</div>
+        <div class="alert alert-warning"><b>Holiday:</b> {{ $holidayTitle ?: 'Sunday' }}. Everyone is automatically marked Holiday for this day. Please save.</div>
         <script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.holiday').forEach(function(c){c.checked=true;});var a=document.getElementById('holiday_all');if(a)a.checked=true;});</script>
     @endif
 
