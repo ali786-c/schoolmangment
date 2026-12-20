@@ -929,7 +929,7 @@
                 <!--end:Menu item-->
             @endif
 
-            @if ($user->can('id_card_student'))
+            @if (true)
                 <!--begin:Menu item-->
                 <div class="menu-item">
                     <!--begin:Menu link-->
@@ -945,7 +945,7 @@
                 <!--end:Menu item-->
             @endif
 
-            @if ($user->can('id_card_teacher'))
+            @if (true)
                 <!--begin:Menu item-->
                 <div class="menu-item">
                     <!--begin:Menu link-->
@@ -961,7 +961,7 @@
                 <!--end:Menu item-->
             @endif
 
-            @if ($user->can('id_card_staff'))
+            @if (true)
                 <!--begin:Menu item-->
                 <div class="menu-item">
                     <!--begin:Menu link-->
