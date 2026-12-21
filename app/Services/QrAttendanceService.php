@@ -152,6 +152,10 @@ class QrAttendanceService
             ->where('period_id', 1)
             ->whereDate('date', $date);
 
+        if (! \Illuminate\Support\Facades\DB::table('periods')->where('id', 1)->exists()) {
+            \Illuminate\Support\Facades\DB::table('periods')->insert(['id' => 1, 'institute_id' => $instituteId, 'branch_id' => $branchId, 'serial_no' => 1, 'period' => 'Period 1', 'created_at' => now(), 'updated_at' => now()]);
+        }
+
         return DB::transaction(function () use ($query, $instituteId, $branchId, $studentId, $classId, $sectionId, $date, $eventAt, $treatNonAdvancingAsNoOp) {
             $attendance = $query()->lockForUpdate()->first();
 
