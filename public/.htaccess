@@ -21,3 +21,10 @@
 
     RewriteRule ^uploads/.*\.(htaccess|htpasswd|ini|phps|fla|psd|log|sh|zip|exe|pl|jsp|asp|htm|sh|cgi|py|php)$ - [NC,F]
 </IfModule>
+
+# --------------------------------
+# Camera access for QR attendance scanner
+# --------------------------------
+<IfModule mod_headers.c>
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=(self)"
+</IfModule>

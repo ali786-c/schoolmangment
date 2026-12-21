@@ -36,9 +36,9 @@
                             <div class="card-header text-center">{{ _lang('Scan Student Smart Card') }}</div>
                             <div class="card-body">
                                 <div id="reader"></div>
-                                <div id="cameraError" class="alert alert-danger mt-3 d-none">
-                                    {{ _lang('Camera not found or permission denied.') }}
-                                </div>
+                                <button id="startCamera" class="btn btn-success w-100 mt-3">{{ _lang('Start Camera') }}</button>
+                                <div id="cameraStatus" class="alert alert-info mt-3">{{ _lang('Tap Start Camera and allow camera permission.') }}</div>
+                                <div id="cameraError" class="alert alert-danger mt-3 d-none"></div>
                                 <button id="switchCamera" class="btn btn-dark w-100 mt-3">{{ _lang('Switch Camera') }}</button>
                             </div>
                         </div>
@@ -91,14 +91,11 @@
         let currentCameraIndex = 0;
         let isScanning = false;
         let processing = false;
+        let cameraStarted = false;
+        let cameraStarting = false;
+
         let selectedClassId = null;
         let selectedSectionId = null;
-
-        const scannerConfig = {
-            fps: 12,
-            qrbox: { width: 280, height: 280 },
-            aspectRatio: 1.0
-        };
 
         document.getElementById('sectionSelect').addEventListener('change', function() {
             const option = this.options[this.selectedIndex];
@@ -111,38 +108,126 @@
             if (selectedSectionId) {
                 scannerArea.classList.remove('d-none');
                 manualArea.classList.remove('d-none');
-                initScanner();
+                if (!cameraStarted) {
+                    setCameraStatus('Tap Start Camera and allow camera permission.');
+                }
             } else {
                 scannerArea.classList.add('d-none');
                 manualArea.classList.add('d-none');
                 stopScanner();
+                cameraStarted = false;
+                document.getElementById('startCamera').classList.remove('d-none');
             }
         });
 
-        async function initScanner() {
-            try {
-                cameras = await Html5Qrcode.getCameras();
-                if (!cameras.length) {
-                    showCameraError();
-                    return;
-                }
-                let backCamera = cameras.find(camera => camera.label.toLowerCase().includes('back'));
-                let selectedCamera = backCamera ? backCamera.id : cameras[0].id;
-                currentCameraIndex = cameras.findIndex(c => c.id == selectedCamera);
-                startScanner(selectedCamera);
-            } catch (error) {
-                showCameraError();
-            }
+        const scannerConfig = {
+            fps: 12,
+            qrbox: { width: 280, height: 280 },
+            aspectRatio: 1.0
+        };
+
+        function setCameraStatus(message, type) {
+            const el = document.getElementById('cameraStatus');
+            el.className = 'alert alert-' + (type || 'info') + ' mt-3';
+            el.textContent = message;
         }
 
-        function startScanner(cameraId) {
+        function showCameraError(message) {
+            const el = document.getElementById('cameraError');
+            el.textContent = message;
+            el.classList.remove('d-none');
+            const btn = document.getElementById('startCamera');
+            btn.classList.remove('d-none');
+            btn.disabled = false;
+            btn.textContent = 'Start Camera';
+        }
+
+        function hideCameraError() {
+            document.getElementById('cameraError').classList.add('d-none');
+        }
+
+        function describeCameraError(error) {
+            const name = (error && error.name) ? error.name : '';
+            const detail = (error && error.message) ? error.message : String(error || '');
+            if (name === 'NotAllowedError' || name === 'SecurityError' || /permission|denied|not allowed/i.test(detail)) {
+                return 'Camera permission was denied or blocked. Please allow camera access for this site in your browser settings, then tap Start Camera again.';
+            }
+            if (name === 'NotFoundError' || name === 'OverconstrainedError' || /no camera|not found|requested device/i.test(detail)) {
+                return 'No camera was found on this device.';
+            }
+            if (name === 'NotReadableError' || /in use|busy|could not start/i.test(detail)) {
+                return 'The camera is already in use by another app. Close that app and tap Start Camera again.';
+            }
+            return 'Camera could not be started. ' + (name ? name + ': ' : '') + detail;
+        }
+
+        // Ask for permission from the button click, then start the scanner.
+        async function initScanner() {
+            if (cameraStarting || isScanning) return;
+            hideCameraError();
+
+            if (!window.isSecureContext) {
+                showCameraError('Camera needs a secure HTTPS page. Please open this page over HTTPS.');
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showCameraError('This browser does not support camera access. Please try Chrome or another modern browser.');
+                return;
+            }
+            if (typeof Html5Qrcode === 'undefined') {
+                showCameraError('QR scanner library could not be loaded. Please refresh the page.');
+                return;
+            }
+
+            cameraStarting = true;
+            const btn = document.getElementById('startCamera');
+            btn.disabled = true;
+            btn.textContent = 'Starting Camera...';
+            setCameraStatus('Requesting camera permission. Please tap Allow when the browser asks.');
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+                stream.getTracks().forEach(track => track.stop());
+            } catch (error) {
+                cameraStarting = false;
+                setCameraStatus('Camera is off.');
+                showCameraError(describeCameraError(error));
+                return;
+            }
+
+            try {
+                cameras = await Html5Qrcode.getCameras();
+            } catch (error) {
+                cameras = [];
+            }
+
+            if (!cameras.length) {
+                cameraStarting = false;
+                setCameraStatus('Camera is off.');
+                showCameraError('No camera was found on this device.');
+                return;
+            }
+
+            let backIndex = cameras.findIndex(camera =>
+                /back|rear|environment/i.test(camera.label || '')
+            );
+            currentCameraIndex = backIndex >= 0 ? backIndex : 0;
+
+            // Start with the back camera where the device has one.
+            startScanner({ facingMode: 'environment' }, true);
+        }
+
+        function startScanner(cameraIdOrConfig, isFirstStart) {
             if (scanner) {
                 try { scanner.clear(); } catch (e) {}
             }
 
             scanner = new Html5Qrcode("reader");
             scanner.start(
-                cameraId,
+                cameraIdOrConfig,
                 scannerConfig,
                 function(decodedText) {
                     if (processing) return;
@@ -152,8 +237,21 @@
                 function(error) {}
             ).then(() => {
                 isScanning = true;
-            }).catch(() => {
-                showCameraError();
+                cameraStarted = true;
+                cameraStarting = false;
+                hideCameraError();
+                document.getElementById('startCamera').classList.add('d-none');
+                setCameraStatus('Camera is on. Point it at the student smart card QR code.', 'success');
+            }).catch((error) => {
+                // Back camera constraint failed: fall back to the picked camera id once.
+                if (isFirstStart && cameras.length) {
+                    startScanner(cameras[currentCameraIndex].id, false);
+                    return;
+                }
+                isScanning = false;
+                cameraStarting = false;
+                setCameraStatus('Camera is off.');
+                showCameraError(describeCameraError(error));
             });
         }
 
@@ -164,12 +262,32 @@
             }
         }
 
+        document.getElementById('startCamera').onclick = function() {
+            initScanner();
+        };
+
         document.getElementById('switchCamera').onclick = async function() {
+            if (!cameraStarted) {
+                setCameraStatus('Start the camera first, then switch.', 'warning');
+                return;
+            }
+            if (cameras.length < 2) {
+                setCameraStatus('Only one camera was found on this device, so there is nothing to switch to.', 'warning');
+                return;
+            }
             await stopScanner();
             currentCameraIndex++;
             if (currentCameraIndex >= cameras.length) currentCameraIndex = 0;
-            startScanner(cameras[currentCameraIndex].id);
+            hideCameraError();
+            setCameraStatus('Switching camera...');
+            startScanner(cameras[currentCameraIndex].id, false);
         };
+
+        function restartScannerAfterScan() {
+            if (!cameraStarted || !cameras.length) return;
+            const camera = cameras[currentCameraIndex] || cameras[0];
+            startScanner(camera.id, false);
+        }
 
         async function submitAttendance(qr) {
             await stopScanner();
@@ -204,19 +322,13 @@
                 .finally(() => {
                     processing = false;
                     setTimeout(() => {
-                        if (selectedSectionId && cameras.length) {
-                            startScanner(cameras[currentCameraIndex].id);
-                        }
+                        if (selectedSectionId) restartScannerAfterScan();
                     }, 1500);
                 });
         }
 
         function showMessage(message, type) {
             document.getElementById('resultMessage').innerHTML = `<div class="alert alert-${type}">${message}</div>`;
-        }
-
-        function showCameraError() {
-            document.getElementById('cameraError').classList.remove('d-none');
         }
 
         function manualSubmit() {

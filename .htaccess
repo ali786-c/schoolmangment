@@ -77,3 +77,10 @@ RewriteRule ^ public/index.php [L]
 </FilesMatch>
 
 </IfModule>
+
+# --------------------------------
+# Camera access for QR attendance scanner
+# --------------------------------
+<IfModule mod_headers.c>
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=(self)"
+</IfModule>
