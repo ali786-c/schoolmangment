@@ -129,6 +129,7 @@
                             data-kt-drawer-toggle="#kt_app_header_menu_toggle" data-kt-swapper="true"
                             data-kt-swapper-mode="{default: 'append', lg: 'prepend'}"
                             data-kt-swapper-parent="{default: '#kt_app_body', lg: '#kt_app_header_wrapper'}">
+                            <div class="px-3 pt-3"><input id="menuSearch" type="text" class="form-control" placeholder="Search menu..." autocomplete="off"></div>
                             <!--begin::Menu-->
                             <div class="px-2 my-5 menu menu-rounded menu-column menu-lg-row my-lg-0 align-items-stretch fw-semibold px-lg-0"
                                 id="kt_app_header_menu" data-kt-menu="true">
@@ -1012,6 +1013,24 @@
         }
     </script>
     <!--end::Javascript-->
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var input=document.getElementById('menuSearch'); if(!input) return;
+ input.addEventListener('input',function(){
+  var q=input.value.trim().toLowerCase();
+  document.querySelectorAll('#kt_app_sidebar_menu_wrapper .menu-item').forEach(function(item){
+   var title=(item.querySelector(':scope > .menu-link .menu-title')||{}).textContent||'';
+   var sub=item.querySelectorAll('.menu-sub .menu-item');
+   if(!q){item.style.display='';sub.forEach(function(x){x.style.display='';});item.classList.remove('show');return;}
+   var match=title.toLowerCase().includes(q);
+   var anySub=false;
+   sub.forEach(function(x){var t=(x.querySelector('.menu-title')||{}).textContent||'';var m=t.toLowerCase().includes(q);x.style.display=(m||match)?'':'none';if(m)anySub=true;});
+   item.style.display=(match||anySub)?'':'none';
+   if(anySub)item.classList.add('show');
+  });
+ });
+});
+</script>
 </body>
 <!--end::Body-->
 
