@@ -43,7 +43,8 @@ class LoginRequest extends FormRequest
         $this->ensureIsNotRateLimited();
 
         $login = trim((string) $this->input('email'));
-        $attempted = Auth::attempt(['email' => $login, 'password' => $this->input('password')], $this->boolean('remember'))
+        $attempted = Auth::attempt(['username' => $login, 'password' => $this->input('password')], $this->boolean('remember'))
+            || Auth::attempt(['email' => $login, 'password' => $this->input('password')], $this->boolean('remember'))
             || Auth::attempt(['phone' => $login, 'password' => $this->input('password')], $this->boolean('remember'));
         if (! $attempted) {
             RateLimiter::hit($this->throttleKey());

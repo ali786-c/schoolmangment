@@ -10,7 +10,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Modules\Academic\Models\LibraryMember;
 use Modules\Academic\Models\Student;
+use Modules\Authentication\Models\Institute;
 use Modules\Authentication\Models\User;
+use App\Services\AdmissionNumberService;
 
 class StudentBulkImportService
 {
@@ -19,7 +21,8 @@ class StudentBulkImportService
     public function __construct(
         private readonly UserService $userService,
         private readonly StudentService $studentService,
-        private readonly StudentSessionService $studentSessionService
+        private readonly StudentSessionService $studentSessionService,
+        private readonly AdmissionNumberService $admissionNumbers
     ) {}
 
     /**
@@ -151,18 +154,7 @@ class StudentBulkImportService
 
     private function findDuplicateReason(array $row, int $instituteId, int $sessionId, int $classId, int $sectionId): ?string
     {
-        if (User::where('institute_id', $instituteId)->where('phone', $row['phone'])->exists()) {
-            return 'Duplicate: a user with this phone already exists.';
-        }
-
-        if (! empty($row['email']) && User::where('institute_id', $instituteId)->where('email', $row['email'])->exists()) {
-            return 'Duplicate: a user with this email already exists.';
-        }
-
-        if (Student::where('institute_id', $instituteId)->where('phone', $row['phone'])->exists()) {
-            return 'Duplicate: a student with this phone already exists.';
-        }
-
+        // Siblings share parent phone/email; only registration number must be unique.
         if (! empty($row['registration_no']) && Student::where('institute_id', $instituteId)->where('registration_no', $row['registration_no'])->exists()) {
             return 'Duplicate: registration number already exists.';
         }
@@ -184,12 +176,18 @@ class StudentBulkImportService
     private function importRow(array $row, int $classId, int $sectionId, int $groupId, int $sessionId, int $instituteId, int $branchId): void
     {
         $password = ! empty($row['password']) ? (string) $row['password'] : self::DEFAULT_PASSWORD;
+        $registrationNo = $this->admissionNumbers->ensure(Institute::findOrFail($instituteId), $row['registration_no']);
+        $email = $row['email'];
+        if ($email && User::where('institute_id', $instituteId)->where('email', $email)->exists()) {
+            $email = null; // shared parent email: keep login unambiguous, use registration number
+        }
 
         $user = $this->userService->createOrUpdateUser([
             'institute_id' => $instituteId,
             'branch_id' => $branchId,
             'name' => $row['name'],
-            'email' => $row['email'],
+            'username' => $registrationNo,
+            'email' => $email,
             'phone' => $row['phone'],
             'password' => $password,
             'status' => 1,
@@ -210,7 +208,7 @@ class StudentBulkImportService
             'father_name' => $row['fathers_name'] ?? null,
             'mother_name' => $row['mothers_name'] ?? null,
             'phone' => $row['phone'],
-            'registration_no' => $row['registration_no'],
+            'registration_no' => $registrationNo,
             'address' => $row['address'] ?? null,
             'access_key' => $password,
             'information_sent_to_name' => $row['guardian_name'] ?? null,

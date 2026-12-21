@@ -145,23 +145,12 @@ class AdmissionFormController extends Controller
                 return back()->with('error', 'Already processed.');
             }
 
-            // Duplicate-prevention: the manual "Add Student" form enforces unique phone/email
-            // per institute via StudentCreateRequest — approve() bypassed that entirely, so
-            // approving two admission forms sharing a phone/email silently created two
-            // separate User/Student records.
-            $duplicateUser = User::where('institute_id', $admission->institute_id)
-                ->where('phone', $admission->phone)
-                ->first();
-            $duplicateStudent = Student::where('institute_id', $admission->institute_id)
-                ->where('phone', $admission->phone)
-                ->exists();
-
-            if ($duplicateUser || $duplicateStudent) {
+            // Siblings share parent phone/email; login ID is the registration number.
+            $registrationNo = $this->admissionNumbers->ensure(Institute::findOrFail($admission->institute_id), $admission->registration_no);
+            if (Student::where('institute_id', $admission->institute_id)->where('registration_no', $registrationNo)->exists()) {
                 DB::rollBack();
-
-                return back()->with('error', 'A student with this phone number already exists in this institute. Resolve the duplicate before approving.');
+                return back()->with('error', 'Registration number already exists in this institute.');
             }
-
             $password = '123456';
             $loginMobile = $admission->guardian_phone ?: $admission->phone;
 
@@ -177,7 +166,8 @@ class AdmissionFormController extends Controller
                 'institute_id' => $admission->institute_id,
                 'branch_id' => $admission->branch_id,
                 'name' => $admission->first_name,
-                'email' => $admission->email,
+                'username' => $registrationNo,
+                'email' => ($admission->email && ! User::where('institute_id', $admission->institute_id)->where('email', $admission->email)->exists()) ? $admission->email : null,
                 'phone' => $loginMobile,
                 'password' => $password,
                 'status' => 1,
@@ -202,10 +192,7 @@ class AdmissionFormController extends Controller
                 'religion' => $admission->religion,
                 'phone' => $admission->phone,
                 'address' => $admission->address,
-                'registration_no' => $this->admissionNumbers->resolve(
-                    Institute::findOrFail($admission->institute_id),
-                    $admission->registration_no
-                ),
+                'registration_no' => $registrationNo,
                 'is_orphan' => (bool) ($admission->is_orphan ?? false),
                 'is_disabled' => (bool) ($admission->is_disabled ?? false),
                 'access_key' => $password,
@@ -235,9 +222,11 @@ class AdmissionFormController extends Controller
             // 4. PARENT CREATE
             // =========================
             if ($admission->guardian_name && $admission->guardian_phone) {
-                $parentUser = $this->userService->createOrUpdateUser([
+                $parentUser = User::where('institute_id', $admission->institute_id)->where('user_type', 'Parent')
+                    ->where('phone', $admission->guardian_phone)->first()
+                    ?: $this->userService->createOrUpdateUser([
                     'name' => $admission->guardian_name,
-                    'email' => $admission->guardian_email,
+                    'email' => $admission->guardian_email ?: null,
                     'phone' => $admission->guardian_phone,
                     'password' => $password,
                     'status' => 1,
@@ -285,7 +274,7 @@ class AdmissionFormController extends Controller
 
             DB::commit();
 
-            return back()->with('success', 'Admission Approved & Student Created Successfully! Student Login Mobile: '.$loginMobile.' | Password: '.$password);
+            return back()->with('success', 'Admission Approved & Student Created Successfully! Student Login ID (Registration No): '.$registrationNo.' | Password: '.$password);
         } catch (Exception $e) {
 
             DB::rollBack();

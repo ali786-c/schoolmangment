@@ -98,12 +98,15 @@ class StudentController extends Controller
                 $imagePath = fileUploader('users/', 'png', $request->file('image'));
             }
 
-            // ✅ Create User
+            $registrationNo = $this->admissionNumbers->ensure(Institute::findOrFail(get_institute_id()), $request->registration_no);
+
+            // ✅ Create User (login ID = registration number, siblings may share phone/email)
             $user = $this->userService->createOrUpdateUser([
                 'institute_id' => get_institute_id(),
                 'branch_id' => get_branch_id(),
                 'name' => trim($request->first_name.' '.$request->last_name),
-                'email' => $request->email,
+                'username' => $registrationNo,
+                'email' => $request->email ?: null,
                 'phone' => $request->phone,
                 'password' => $password,
                 'status' => 1,
@@ -129,10 +132,7 @@ class StudentController extends Controller
                 'blood_group' => $request->blood_group,
                 'religion' => $request->religion,
                 'phone' => $request->phone,
-                'registration_no' => $this->admissionNumbers->resolve(
-                    Institute::findOrFail(get_institute_id()),
-                    $request->registration_no
-                ),
+                'registration_no' => $registrationNo,
                 'address' => $request->address,
                 'access_key' => $password,
                 'information_sent_to_name' => $request->information_sent_to_name,
@@ -166,11 +166,13 @@ class StudentController extends Controller
                 $request->filled('information_sent_to_phone')
             ) {
 
-                $parentUser = $this->userService->createOrUpdateUser([
+                $parentUser = User::where('institute_id', get_institute_id())->where('user_type', 'Parent')
+                    ->where('phone', $request->information_sent_to_phone)->first()
+                    ?: $this->userService->createOrUpdateUser([
                     'institute_id' => get_institute_id(),
                     'branch_id' => get_branch_id(),
                     'name' => $request->information_sent_to_name,
-                    'email' => $request->information_sent_to_email,
+                    'email' => $request->information_sent_to_email ?: null,
                     'phone' => $request->information_sent_to_phone,
                     'password' => $password,
                     'status' => 1,
@@ -306,7 +308,8 @@ class StudentController extends Controller
             // ✅ Update student user details
             $student->user->update([
                 'name' => trim($request->first_name.' '.$request->last_name),
-                'email' => $request->email,
+                'username' => $request->registration_no ?: $student->user->username,
+                'email' => $request->email ?: null,
                 'phone' => $request->phone,
                 'image' => $imagePath,
             ]);

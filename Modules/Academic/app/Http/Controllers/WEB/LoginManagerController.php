@@ -23,14 +23,14 @@ class LoginManagerController extends Controller
               ->leftJoin('student_sessions as ss',function($j){$j->on('ss.student_id','=','s.id')->where('ss.session_id',get_option('academic_year'));})
               ->leftJoin('classes as c','c.id','=','ss.class_id')
               ->where('s.institute_id',$inst)
-              ->select('s.id','s.user_id',DB::raw("TRIM(CONCAT(s.first_name,' ',COALESCE(s.last_name,''))) as name"),'c.class_name','ss.roll','u.phone as login','s.access_key as password','s.phone as record_phone');
+              ->select('s.id','s.user_id',DB::raw("TRIM(CONCAT(s.first_name,' ',COALESCE(s.last_name,''))) as name"),'c.class_name','ss.roll','u.phone as login','s.access_key as password','s.phone as record_phone','s.registration_no as login_id','u.username');
             if($classId) $q->where('ss.class_id',$classId);
             return $q->orderBy('c.class_name')->orderBy('ss.roll')->get();
         }
         $t=DB::table('teachers as s')->leftJoin('users as u','u.id','=','s.user_id')->where('s.institute_id',$inst)
-            ->select('s.id','s.user_id','s.name',DB::raw("'Teacher' as class_name"),DB::raw('NULL as roll'),'u.phone as login','s.access_key as password','s.phone as record_phone',DB::raw("'teachers' as tbl"));
+            ->select('s.id','s.user_id','s.name',DB::raw("'Teacher' as class_name"),DB::raw('NULL as roll'),'u.phone as login','s.access_key as password','s.phone as record_phone',DB::raw("'teachers' as tbl"),DB::raw('u.phone as login_id'),DB::raw('u.username'));
         $st=DB::table('staffs as s')->leftJoin('users as u','u.id','=','s.user_id')->where('s.institute_id',$inst)
-            ->select('s.id','s.user_id','s.name',DB::raw("'Staff' as class_name"),DB::raw('NULL as roll'),'u.phone as login','s.access_key as password','s.phone as record_phone',DB::raw("'staffs' as tbl"));
+            ->select('s.id','s.user_id','s.name',DB::raw("'Staff' as class_name"),DB::raw('NULL as roll'),'u.phone as login','s.access_key as password','s.phone as record_phone',DB::raw("'staffs' as tbl"),DB::raw('u.phone as login_id'),DB::raw('u.username'));
         return $t->unionAll($st)->orderBy('name')->get();
     }
 
@@ -44,9 +44,9 @@ class LoginManagerController extends Controller
     public function export(Request $r,string $type){
         $rows=$this->rows($type,$r->class_id);
         $ss=new Spreadsheet(); $sh=$ss->getActiveSheet();
-        $sh->fromArray([['Name','Class / Type','Roll','Login Number','Password']],null,'A1');
-        $i=2; foreach($rows as $row){ $sh->fromArray([[$row->name,$row->class_name,$row->roll,$row->login ?: $row->record_phone,$row->password]],null,'A'.$i++); }
-        foreach(['A','B','C','D','E'] as $c) $sh->getColumnDimension($c)->setWidth(22);
+        $sh->fromArray([['Name','Class / Type','Roll','Login ID','Login Number','Password']],null,'A1');
+        $i=2; foreach($rows as $row){ $sh->fromArray([[$row->name,$row->class_name,$row->roll,$row->login_id ?: $row->username,$row->login ?: $row->record_phone,$row->password]],null,'A'.$i++); }
+        foreach(['A','B','C','D','E','F'] as $c) $sh->getColumnDimension($c)->setWidth(22);
         $file=$type.'-logins.xlsx'; $path=storage_path('app/'.$file);
         (new Xlsx($ss))->save($path);
         return response()->download($path,$file)->deleteFileAfterSend(true);

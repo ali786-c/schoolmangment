@@ -73,26 +73,9 @@ class StudentCreateRequest extends FormRequest
             'religion' => 'nullable|string|max:20',
             'gender' => 'nullable|string|in:Male,Female,Other',
             'address' => 'nullable|string',
-            // EMAIL VALIDATION (users table)
-            'email' => [
-                'required',
-                'email',
-                Rule::unique('users', 'email')->where(function ($query) use ($instituteId) {
-                    return $query->where('institute_id', $instituteId);
-                }),
-            ],
-            // PHONE VALIDATION (users table + students table)
-            'phone' => [
-                'required',
-                'string',
-                'regex:/^[0-9+\-\s()]{7,20}$/',
-                Rule::unique('users', 'phone')->where(function ($query) use ($instituteId) {
-                    return $query->where('institute_id', $instituteId);
-                }),
-                Rule::unique('students', 'phone')->where(function ($query) use ($instituteId) {
-                    return $query->where('institute_id', $instituteId);
-                }),
-            ],
+            // Siblings share parent phone/email; login ID is registration_no, so phone/email are not unique.
+            'email' => ['nullable', 'email'],
+            'phone' => ['required', 'string', 'regex:/^[0-9+\-\s()]{7,20}$/'],
 
             'password' => 'required|string|min:6|confirmed',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:5120',

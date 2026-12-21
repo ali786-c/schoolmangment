@@ -81,38 +81,8 @@ class StudentUpdateRequest extends FormRequest
             'gender' => 'nullable|string|in:Male,Female,Other',
             'address' => 'nullable|string',
 
-            // ✅ EMAIL (IGNORE CURRENT USER)
-            'email' => [
-                'required',
-                'email',
-                Rule::unique('users', 'email')
-                    ->where(fn ($q) => $q->where('institute_id', $instituteId))
-                    ->ignore($userId),
-            ],
-
-            // ✅ PHONE (IGNORE USER + STUDENT)
-            'phone' => [
-                'required',
-                'string',
-                'regex:/^[0-9+\-\s()]{7,20}$/',
-
-                Rule::unique('users', 'phone')
-                    ->where(fn ($q) => $q->where('institute_id', $instituteId))
-                    ->ignore($userId),
-
-                Rule::unique('students', 'phone')
-                    ->where(fn ($q) => $q->where('institute_id', $instituteId))
-                    ->ignore($studentId),
-            ],
-
-            'password' => 'nullable|string|min:6|confirmed',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-            'birthday' => 'nullable|date|before:today',
-
-            'state' => 'nullable|string|max:50',
-            'country' => 'nullable|string|max:100',
-            'activities' => 'nullable|string|max:50',
-            'remarks' => 'nullable|string|max:50',
+            'email' => ['nullable', 'email'],
+            'phone' => ['required', 'string', 'regex:/^[0-9+\-\s()]{7,20}$/'],
 
             // ✅ PARENT VALIDATION
             'information_sent_to_name' => 'nullable|string|max:30|required_with:information_sent_to_email,information_sent_to_phone',

@@ -7,6 +7,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Modules\Academic\Models\Student;
 use Modules\Authentication\Models\Institute;
+use Modules\Authentication\Models\User;
 
 /**
  * Institute-wise admission number generation.
@@ -43,6 +44,24 @@ class AdmissionNumberService
     public function resolve(Institute $institute, ?string $manualValue): ?string
     {
         return $this->isAuto($institute) ? $this->next($institute) : $manualValue;
+    }
+
+    /** Registration number that doubles as the student login ID: never empty, unique in institute. */
+    public function ensure(Institute $institute, ?string $manualValue): string
+    {
+        $resolved = $this->resolve($institute, $manualValue ? trim($manualValue) : null);
+        if ($resolved) {
+            return $resolved;
+        }
+        for ($i = 1; $i <= self::MAX_ATTEMPTS; $i++) {
+            $candidate = 'STU-'.str_pad((string) $i, 4, '0', STR_PAD_LEFT);
+            $taken = Student::withoutGlobalScopes()->where('institute_id', $institute->id)->where('registration_no', $candidate)->exists()
+                || User::where('institute_id', $institute->id)->where('username', $candidate)->exists();
+            if (! $taken) {
+                return $candidate;
+            }
+        }
+        throw new \RuntimeException('Could not generate a free registration number.');
     }
 
     public function next(Institute $institute): string
