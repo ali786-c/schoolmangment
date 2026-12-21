@@ -104,20 +104,21 @@
         </nav>
 
         <div class="header__actions">
-            @if ($sitePhone)
-                <div class="header__phone">
-                    <i class="fa-solid fa-phone-volume"></i>
-                    <div>
-                                                <b>{{ $sitePhone }}</b>
-                        <b><a href="tel:03134072805" style="color:inherit;text-decoration:none;">03134072805</a></b>
+            <div class="header__contact">
+                <a href="{{ url('/login') }}" class="header__login">Login</a>
+                @if ($sitePhone)
+                    <div class="header__phone">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <div>
+                            <b>{{ $sitePhone }}</b>
+                            <b><a href="tel:03134072805" style="color:inherit;text-decoration:none;">03134072805</a></b>
+                        </div>
                     </div>
-                </div>
-            @endif
+                @endif
+            </div>
 
             @if ($admissionEnabled)
                 <a href="{{ route('admission-form-page') }}" class="btn btn--gold btn--sm">Apply Now</a>
-            @else
-                <a href="{{ url('/login') }}" class="btn btn--navy btn--sm">Login</a>
             @endif
 
             <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">

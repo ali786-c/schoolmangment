@@ -1,328 +1,174 @@
-{{--
-    System-wide class → section → group cascading dropdowns.
-
-    Auto-binds every form (or card-body) that contains select[name="class_id"]
-    together with select[name="section_id"] and optional select[name="group_id"].
-
-    Also exposes window.getData(classId) for legacy onChange="getData(this.value)" handlers.
---}}
+{{-- System-wide class -> section -> group cascading dropdowns.
+     Delegated change handling so modal / AJAX-loaded / Select2 forms all work,
+     including legacy onchange="getData(...)" forms (neutralised on init). --}}
 <script>
-    (function () {
-        if (window.__classSectionCascadeInitialized) {
+(function () {
+    if (window.__classSectionCascadeInitialized) return;
+    window.__classSectionCascadeInitialized = true;
+
+    var sectionUrl = @json(url('sections-section-group-wise'));
+    var groupUrl = @json(url('groups-class-section-wise'));
+    var csrf = @json(csrf_token());
+    var selectClassFirst = @json(_lang('Select Class First'));
+    var selectSectionFirst = @json(_lang('Select Section First'));
+    var unableSections = @json(_lang('Unable to load sections'));
+    var unableGroups = @json(_lang('Unable to load groups'));
+    var lastClassSelect = null;
+
+    var CLASS_NAMES = ['class_id', 'class', 'migrate_class_id'];
+    var SECTION_FOR = { class_id: 'section_id', 'class': 'section', migrate_class_id: 'migrate_section_id' };
+
+    function isClassSelect(el) {
+        return el && el.tagName === 'SELECT' && CLASS_NAMES.indexOf(el.name) !== -1
+            && !el.closest('#kt_app_header') && !el.classList.contains('select_class')
+            && el.dataset.noSectionCascade !== '1';
+    }
+
+    function findPair(classSelect, selector) {
+        var node = classSelect;
+        while (node && node !== document.body) {
+            node = node.parentElement;
+            if (!node) break;
+            var found = node.querySelector(selector);
+            if (found) return found;
+            if (node.tagName === 'FORM' || node.classList.contains('modal')) break;
+        }
+        return null;
+    }
+
+    function sectionSelectFor(classSelect) {
+        if (classSelect.id === 'class_id_select') {
+            var byId = findPair(classSelect, '#section_id_select');
+            if (byId) return byId;
+        }
+        var name = SECTION_FOR[classSelect.name] || 'section_id';
+        return findPair(classSelect, 'select[name="' + name + '"]')
+            || findPair(classSelect, 'select[name="section_id"]')
+            || findPair(classSelect, '#section_id');
+    }
+
+    function groupSelectFor(classSelect) {
+        if (classSelect.id === 'class_id_select') {
+            var byId = findPair(classSelect, '#group_id_select');
+            if (byId) return byId;
+        }
+        return findPair(classSelect, 'select[name="group_id"]')
+            || findPair(classSelect, 'select[name="group"]');
+    }
+
+    function refreshSelect2(select) {
+        if (!select || !window.jQuery) return;
+        var $select = window.jQuery(select);
+        if ($select.data('select2')) {
+            var opts = { dir: document.body.getAttribute('direction') };
+            if (select.getAttribute('data-hide-search') === 'true') opts.minimumResultsForSearch = Infinity;
+            $select.select2('destroy');
+            $select.select2(opts);
+        }
+        $select.trigger('change.select2');
+    }
+
+    function selectedValue(select) {
+        if (!select) return '';
+        return select.dataset.selected || select.getAttribute('data-selected') || select.value || '';
+    }
+
+    function loadGroups(classSelect, sectionId, selectedGroup) {
+        var groupSelect = groupSelectFor(classSelect);
+        if (!groupSelect || groupSelect.name === 'group') return; // static group list, not class-wise
+        if (!classSelect.value) {
+            groupSelect.innerHTML = '<option value="">' + selectClassFirst + '</option>';
+            refreshSelect2(groupSelect);
             return;
         }
-        window.__classSectionCascadeInitialized = true;
+        var params = new URLSearchParams({ class_id: classSelect.value, section_id: sectionId || '', selected_group_id: selectedGroup || '' });
+        fetch(groupUrl + '?' + params.toString(), { headers: { 'Accept': 'text/html', 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (html) { groupSelect.innerHTML = html; refreshSelect2(groupSelect); })
+            .catch(function () { groupSelect.innerHTML = '<option value="">' + unableGroups + '</option>'; refreshSelect2(groupSelect); });
+    }
 
-        var sectionUrl = @json(url('sections-section-group-wise'));
-        var groupUrl = @json(url('groups-class-section-wise'));
-        var csrf = @json(csrf_token());
-        var selectClassFirst = @json(_lang('Select Class First'));
-        var selectSectionFirst = @json(_lang('Select Section First'));
-        var unableSections = @json(_lang('Unable to load sections'));
-        var unableGroups = @json(_lang('Unable to load groups'));
-        var lastClassSelect = null;
-
-        function containerFor(select) {
-            return select.closest('form')
-                || select.closest('.card-body')
-                || select.closest('.modal-body')
-                || select.closest('.row')
-                || document;
+    function loadSections(classSelect, selectedSection) {
+        var sectionSelect = sectionSelectFor(classSelect);
+        if (!sectionSelect) return;
+        var groupSelect = groupSelectFor(classSelect);
+        if (!classSelect.value) {
+            sectionSelect.innerHTML = '<option value="">' + selectClassFirst + '</option>';
+            if (groupSelect && groupSelect.name === 'group_id') groupSelect.innerHTML = '<option value="">' + selectSectionFirst + '</option>';
+            refreshSelect2(sectionSelect); refreshSelect2(groupSelect);
+            return;
         }
-
-        function sectionSelectFor(classSelect) {
-            if (!classSelect) {
-                return null;
-            }
-
-            var container = containerFor(classSelect);
-
-            if (classSelect.id === 'class_id_select') {
-                var byId = container.querySelector('#section_id_select');
-                if (byId) {
-                    return byId;
-                }
-            }
-
-            if (classSelect.name === 'class') {
-                return container.querySelector('select[name="section"]')
-                    || container.querySelector('#section');
-            }
-
-            return container.querySelector('select[name="section_id"]');
-        }
-
-        function groupSelectFor(classSelect) {
-            if (!classSelect) {
-                return null;
-            }
-
-            var container = containerFor(classSelect);
-
-            if (classSelect.id === 'class_id_select') {
-                var byId = container.querySelector('#group_id_select');
-                if (byId) {
-                    return byId;
-                }
-            }
-
-            return container.querySelector('select[name="group_id"]');
-        }
-
-        function refreshSelect2(select) {
-            if (!select || !window.jQuery) {
-                return;
-            }
-
-            var $select = window.jQuery(select);
-            if ($select.data('select2')) {
-                // Select2 snapshots the <option> list at init time. Merely
-                // triggering `change.select2` after replacing innerHTML leaves
-                // the dropdown searching the OLD (often empty) option set,
-                // which is why teachers saw "No results found" after picking
-                // a class. Destroy and re-initialise so the new options are
-                // actually searchable — mirroring KTApp's own init options.
-                var opts = { dir: document.body.getAttribute('direction') };
-                if (select.getAttribute('data-hide-search') === 'true') {
-                    opts.minimumResultsForSearch = Infinity;
-                }
-                $select.select2('destroy');
-                $select.select2(opts);
-            }
-        }
-
-        function selectedSectionId(sectionSelect) {
-            if (!sectionSelect) {
-                return '';
-            }
-
-            return sectionSelect.dataset.selected
-                || sectionSelect.getAttribute('data-selected')
-                || sectionSelect.value
-                || '';
-        }
-
-        function selectedGroupId(groupSelect) {
-            if (!groupSelect) {
-                return '';
-            }
-
-            return groupSelect.dataset.selected
-                || groupSelect.getAttribute('data-selected')
-                || groupSelect.value
-                || '';
-        }
-
-        function setLoading(select, loading) {
-            if (select) {
-                select.disabled = !!loading;
-            }
-        }
-
-        function loadGroups(classSelect, sectionId, selectedGroup, callback) {
-            var groupSelect = groupSelectFor(classSelect);
-
-            if (!groupSelect) {
-                if (typeof callback === 'function') {
-                    callback();
-                }
-                return;
-            }
-
-            var classId = classSelect ? classSelect.value : '';
-
-            if (!classId) {
-                groupSelect.innerHTML = '<option value="">' + selectClassFirst + '</option>';
-                refreshSelect2(groupSelect);
-                if (typeof callback === 'function') {
-                    callback();
-                }
-                return;
-            }
-
-            setLoading(groupSelect, true);
-
-            var params = new URLSearchParams({
-                class_id: classId,
-                section_id: sectionId || '',
-                selected_group_id: selectedGroup || ''
-            });
-
-            fetch(groupUrl + '?' + params.toString(), {
-                headers: {
-                    'Accept': 'text/html',
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            })
-                .then(function (response) { return response.text(); })
-                .then(function (html) {
-                    groupSelect.innerHTML = html;
-                    setLoading(groupSelect, false);
-                    refreshSelect2(groupSelect);
-                    if (typeof callback === 'function') {
-                        callback();
-                    }
-                })
-                .catch(function () {
-                    groupSelect.innerHTML = '<option value="">' + unableGroups + '</option>';
-                    setLoading(groupSelect, false);
-                    refreshSelect2(groupSelect);
-                });
-        }
-
-        function loadSections(classSelect, selectedSection, callback) {
-            var sectionSelect = sectionSelectFor(classSelect);
-            var groupSelect = groupSelectFor(classSelect);
-            var classId = classSelect ? classSelect.value : '';
-
-            if (!sectionSelect) {
-                if (typeof callback === 'function') {
-                    callback();
-                }
-                return;
-            }
-
-            if (!classId) {
-                sectionSelect.innerHTML = '<option value="">' + selectClassFirst + '</option>';
-                if (groupSelect) {
-                    groupSelect.innerHTML = '<option value="">' + selectSectionFirst + '</option>';
-                }
+        sectionSelect.disabled = true;
+        fetch(sectionUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'text/html', 'X-CSRF-TOKEN': csrf, 'X-Requested-With': 'XMLHttpRequest' },
+            body: JSON.stringify({ class_id: classSelect.value, selected_section_id: selectedSection || '' })
+        })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (html) {
+                sectionSelect.innerHTML = html;
+                sectionSelect.disabled = false;
+                if (selectedSection) sectionSelect.value = selectedSection;
                 refreshSelect2(sectionSelect);
-                refreshSelect2(groupSelect);
-                if (typeof callback === 'function') {
-                    callback();
-                }
-                return;
-            }
-
-            setLoading(sectionSelect, true);
-
-            fetch(sectionUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'text/html',
-                    'X-CSRF-TOKEN': csrf,
-                    'X-Requested-With': 'XMLHttpRequest'
-                },
-                body: JSON.stringify({
-                    class_id: classId,
-                    selected_section_id: selectedSection || ''
-                })
+                loadGroups(classSelect, sectionSelect.value, selectedValue(groupSelect));
             })
-                .then(function (response) { return response.text(); })
-                .then(function (html) {
-                    sectionSelect.innerHTML = html;
-                    setLoading(sectionSelect, false);
-                    refreshSelect2(sectionSelect);
-
-                    if (groupSelect) {
-                        loadGroups(classSelect, sectionSelect.value, selectedGroupId(groupSelect), callback);
-                    } else if (typeof callback === 'function') {
-                        callback();
-                    }
-                })
-                .catch(function () {
-                    sectionSelect.innerHTML = '<option value="">' + unableSections + '</option>';
-                    setLoading(sectionSelect, false);
-                    refreshSelect2(sectionSelect);
-                });
-        }
-
-        function bindClassSelect(classSelect) {
-            if (!classSelect || classSelect.dataset.sectionCascadeBound === '1') {
-                return;
-            }
-
-            if (classSelect.closest('#kt_app_header') || classSelect.classList.contains('select_class')) {
-                return;
-            }
-
-            if (classSelect.dataset.noSectionCascade === '1') {
-                return;
-            }
-
-            classSelect.dataset.sectionCascadeBound = '1';
-
-            var sectionSelect = sectionSelectFor(classSelect);
-            var groupSelect = groupSelectFor(classSelect);
-
-            if (classSelect.getAttribute('onchange')) {
-                if (classSelect.value) {
-                    loadSections(classSelect, selectedSectionId(sectionSelect));
-                } else if (sectionSelect) {
-                    sectionSelect.innerHTML = '<option value="">' + selectClassFirst + '</option>';
-                    if (groupSelect) {
-                        groupSelect.innerHTML = '<option value="">' + selectSectionFirst + '</option>';
-                    }
-                    refreshSelect2(sectionSelect);
-                    refreshSelect2(groupSelect);
-                }
-
-                return;
-            }
-
-            classSelect.addEventListener('change', function () {
-                lastClassSelect = classSelect;
-                loadSections(classSelect, '');
-            });
-
-            if (sectionSelect && groupSelect && sectionSelect.dataset.sectionCascadeBound !== '1') {
-                sectionSelect.dataset.sectionCascadeBound = '1';
-                sectionSelect.addEventListener('change', function () {
-                    loadGroups(classSelect, sectionSelect.value, '');
-                });
-            }
-
-            if (classSelect.value) {
-                loadSections(classSelect, selectedSectionId(sectionSelect));
-            } else if (sectionSelect) {
-                sectionSelect.innerHTML = '<option value="">' + selectClassFirst + '</option>';
-                if (groupSelect) {
-                    groupSelect.innerHTML = '<option value="">' + selectSectionFirst + '</option>';
-                }
+            .catch(function () {
+                sectionSelect.innerHTML = '<option value="">' + unableSections + '</option>';
+                sectionSelect.disabled = false;
                 refreshSelect2(sectionSelect);
-                refreshSelect2(groupSelect);
-            }
+            });
+    }
+
+    function prepare(classSelect) {
+        if (!isClassSelect(classSelect) || classSelect.dataset.sectionCascadeReady === '1') return;
+        classSelect.dataset.sectionCascadeReady = '1';
+        var onchange = classSelect.getAttribute('onchange') || '';
+        if (/getData\s*\(/.test(onchange)) classSelect.removeAttribute('onchange');
+        if (classSelect.value) {
+            loadSections(classSelect, selectedValue(sectionSelectFor(classSelect)));
         }
+    }
 
-        function initAll() {
-            document.querySelectorAll('select[name="class_id"], select[name="class"]').forEach(bindClassSelect);
+    function initAll(root) {
+        (root || document).querySelectorAll('select[name="class_id"], select[name="class"], select[name="migrate_class_id"]').forEach(prepare);
+    }
+
+    document.addEventListener('change', function (event) {
+        var el = event.target;
+        if (isClassSelect(el)) {
+            lastClassSelect = el;
+            prepare(el);
+            loadSections(el, '');
+        } else if (el && el.tagName === 'SELECT' && (el.name === 'section_id' || el.name === 'section') && lastClassSelect) {
+            loadGroups(lastClassSelect, el.value, '');
         }
+    });
 
-        window.getData = function (classId) {
-            var classSelect = lastClassSelect;
+    window.getData = function (classId) {
+        var classSelect = lastClassSelect || document.querySelector('select[name="class_id"]');
+        if (!classSelect) return;
+        if (classId !== undefined && classId !== null && classId !== '') classSelect.value = classId;
+        loadSections(classSelect, '');
+    };
 
-            if (!classSelect) {
-                classSelect = document.querySelector('select[name="class_id"]');
-            }
-
-            if (classSelect && classId !== undefined && classId !== null && classId !== '') {
-                classSelect.value = classId;
-            }
-
-            loadSections(classSelect, '');
-        };
-
-        window.loadClassSections = function (classSelect, selectedSection, callback) {
-            if (typeof classSelect === 'string' || typeof classSelect === 'number') {
-                loadSections(document.getElementById('class_id_select'), classSelect, callback);
-                return;
-            }
-
-            loadSections(classSelect, selectedSection || '', callback);
-        };
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initAll);
-        } else {
-            initAll();
+    window.loadClassSections = function (classSelect, selectedSection) {
+        if (typeof classSelect === 'string' || typeof classSelect === 'number') {
+            var el = document.getElementById('class_id_select');
+            if (el) loadSections(el, classSelect);
+            return;
         }
+        if (classSelect) loadSections(classSelect, selectedSection || '');
+    };
 
-        document.addEventListener('change', function (event) {
-            if (event.target && event.target.name === 'class_id') {
-                lastClassSelect = event.target;
-            }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { initAll(); });
+    else initAll();
+
+    new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+            m.addedNodes.forEach(function (node) {
+                if (node.nodeType === 1) initAll(node);
+            });
         });
-    })();
+    }).observe(document.body, { childList: true, subtree: true });
+})();
 </script>
