@@ -102,7 +102,6 @@
 
         <div class="header__actions">
             <div class="header__contact">
-                <a href="{{ url('/login') }}" class="header__login">Login</a>
                 @if ($sitePhone)
                     <div class="header__phone">
                         <i class="fa-solid fa-phone-volume"></i>
@@ -114,7 +113,8 @@
                 @endif
             </div>
 
-            @if ($admissionEnabled)
+<a href="{{ url('/login') }}" class="header__login">Login</a>
+                @if ($admissionEnabled)
                 <a href="{{ route('admission-form-page') }}" class="btn btn--gold btn--sm">Apply Now</a>
             @endif
 
