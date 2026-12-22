@@ -13,6 +13,7 @@ use Modules\Frontend\Http\Controllers\WEB\FrontendController;
 use Modules\Frontend\Http\Controllers\WEB\FeeStructureController;
 use Modules\Frontend\Http\Controllers\WEB\HeroPeopleController;
 use Modules\Frontend\Http\Controllers\WEB\InstituteImageSettingController;
+use Modules\Frontend\Http\Controllers\WEB\LibraryBookController;
 use Modules\Frontend\Http\Controllers\WEB\MobileAppSectionController;
 use Modules\Frontend\Http\Controllers\WEB\PageController;
 use Modules\Frontend\Http\Controllers\WEB\PolicyController;
@@ -43,6 +44,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('admission-forms/{id}/reject', [AdmissionFormController::class, 'reject'])->name('admission-forms.reject');
     Route::resource('admission-forms', AdmissionFormController::class);
     Route::resource('fee-structures', FeeStructureController::class)->only(['index','store','update','destroy']);
+    Route::resource('library-books', LibraryBookController::class)->only(['index','store','edit','update','destroy']);
 });
 
 Route::get('academic-images', [AdmissionFormFrontendController::class, 'academicImages'])->name('academic-images');
@@ -62,6 +64,7 @@ Route::get('legal', [FrontendController::class, 'legal'])->name('legal');
 Route::get('contact', [FrontendController::class, 'contact'])->name('contact');
 Route::get('careers', [CareerController::class, 'page'])->name('careers');
 Route::get('fee-structure', [FeeStructureController::class, 'publicPage'])->name('fee-structure');
+Route::get('library', [LibraryBookController::class, 'publicPage'])->name('library');
 Route::post('careers-submit', [CareerController::class, 'submit'])->name('careers.submit');
 Route::post('contact-submit', [FrontendController::class, 'contactSubmit'])->name('contact.submit');
 

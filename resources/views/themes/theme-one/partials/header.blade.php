@@ -94,6 +94,7 @@
             <a href="{{ url('/') }}#notices" class="site-nav__link">Notices</a>
             <a href="{{ route('fee-structure') }}" class="site-nav__link {{ request()->routeIs('fee-structure') ? 'is-active' : '' }}">Fee Structure</a>
             <a href="{{ route('result-page') }}" class="site-nav__link">Results</a>
+            <a href="{{ route('library') }}" class="site-nav__link {{ request()->routeIs('library') ? 'is-active' : '' }}">Library</a>
 
 
             <a href="{{ route('contact') }}"
@@ -143,6 +144,7 @@
     <a href="{{ url('/') }}#notices">Notices <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ route('fee-structure') }}">Fee Structure <i class="fa-solid fa-chevron-right"></i></a>
     <a href="{{ route('result-page') }}">Results <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="{{ route('library') }}">Library <i class="fa-solid fa-chevron-right"></i></a>
 
 
 

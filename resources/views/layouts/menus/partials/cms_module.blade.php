@@ -205,6 +205,12 @@
                     <span class="menu-title">{{ _lang('Fee Structure') }}</span>
                 </a>
             </div>
+            <div class="menu-item">
+                <a class="menu-link {{ Request::is('library-books') || Request::is('library-books/*') ? 'active' : '' }}" href="{{ route('library-books.index') }}">
+                    <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+                    <span class="menu-title">{{ _lang('Library Books') }}</span>
+                </a>
+            </div>
             <!--begin:Menu item-->
             <div class="menu-item">
                 <!--begin:Menu link-->
