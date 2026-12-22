@@ -110,12 +110,7 @@
                         @endforeach
                     </select>
                     <script>
-                    document.addEventListener('DOMContentLoaded',function(){
-                      var c=document.getElementById('class_id'),sec=document.getElementById('section_id');
-                      if(!c||!sec)return;
-                      function filter(){var v=c.value;Array.from(sec.options).forEach(function(o){if(!o.dataset.class)return;o.hidden=!!v&&o.dataset.class!==v;});if(sec.selectedOptions[0]&&sec.selectedOptions[0].hidden)sec.value='';}
-                      c.addEventListener('change',filter);filter();
-                    });
+                    (function(){var all=null;function init(){var c=document.getElementById('class_id'),sec=document.getElementById('section_id');if(!c||!sec)return;if(!all)all=Array.from(sec.options).map(function(o){return{value:o.value,text:o.text,cls:o.dataset.class||''};});function filter(){var v=c.value,cur=sec.value;sec.innerHTML='';all.forEach(function(o){if(o.cls&&v&&o.cls!==v)return;var op=document.createElement('option');op.value=o.value;op.text=o.text;sec.appendChild(op);});sec.value=cur;}if(window.jQuery){jQuery(c).off('change.secfilter').on('change.secfilter',filter);}c.addEventListener('change',filter);filter();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,800);})();
                     </script>
 
                     @error('section_id')
