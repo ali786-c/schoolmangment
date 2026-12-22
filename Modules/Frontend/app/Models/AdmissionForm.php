@@ -22,6 +22,7 @@ class AdmissionForm extends Model
         'email',
         'phone',
         'birthday',
+        'admission_date',
         'gender',
         'blood_group',
         'religion',

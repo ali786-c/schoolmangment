@@ -187,6 +187,7 @@ class AdmissionFormController extends Controller
                 'father_name' => $admission->father_name,
                 'mother_name' => $admission->mother_name,
                 'birthday' => $admission->birthday,
+                'admission_date' => $admission->admission_date,
                 'gender' => $admission->gender,
                 'blood_group' => $admission->blood_group,
                 'religion' => $admission->religion,

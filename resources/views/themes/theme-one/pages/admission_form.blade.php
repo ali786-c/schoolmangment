@@ -60,6 +60,7 @@
                             @enderror
                         </div>
 
+                        <div class="field"><label for="admission_date">Date of Admission</label><input id="admission_date" type="date" name="admission_date" value="{{ old('admission_date', date('Y-m-d')) }}"></div>
                         <div class="field">
                             <label for="gender">Gender</label>
                             <select id="gender" name="gender">

@@ -31,6 +31,7 @@ class Student extends Model
         'phone',
         'registration_no',
         'b_form_no',
+        'admission_date',
         'roll_no', // legacy — session-authoritative field is student_sessions.roll
         'group', // legacy — session-authoritative field is student_sessions.group_id
         'father_name',

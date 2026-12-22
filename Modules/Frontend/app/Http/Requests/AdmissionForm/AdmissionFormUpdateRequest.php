@@ -26,6 +26,7 @@ class AdmissionFormUpdateRequest extends FormRequest
             'phone' => ['required'],
 
             'birthday' => 'nullable|date',
+            'admission_date' => 'nullable|date',
 
             'gender' => 'nullable|string|max:20',
             'blood_group' => 'nullable|string|max:10',

@@ -26,6 +26,7 @@ class AdmissionFormStoreRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:30'], // legacy, mapped from guardian_phone
 
             'birthday' => 'nullable|date',
+            'admission_date' => 'nullable|date',
 
             'gender' => 'nullable|string|max:20',
             'blood_group' => 'nullable|string|max:10',
