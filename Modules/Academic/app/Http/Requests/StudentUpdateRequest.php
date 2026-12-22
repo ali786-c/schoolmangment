@@ -82,6 +82,7 @@ class StudentUpdateRequest extends FormRequest
             'address' => 'nullable|string',
 
             'email' => ['nullable', 'email'],
+            'b_form_no' => 'nullable|string|max:30',
             'phone' => ['required', 'string', 'regex:/^[0-9+\-\s()]{7,20}$/'],
 
             // ✅ PARENT VALIDATION

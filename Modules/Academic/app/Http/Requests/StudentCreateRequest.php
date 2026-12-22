@@ -75,6 +75,7 @@ class StudentCreateRequest extends FormRequest
             'address' => 'nullable|string',
             // Siblings share parent phone/email; login ID is registration_no, so phone/email are not unique.
             'email' => ['nullable', 'email'],
+            'b_form_no' => 'nullable|string|max:30',
             'phone' => ['required', 'string', 'regex:/^[0-9+\-\s()]{7,20}$/'],
 
             'password' => 'required|string|min:6|confirmed',
