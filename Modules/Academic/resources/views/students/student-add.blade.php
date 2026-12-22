@@ -102,10 +102,21 @@
             <div class="col-12 col-lg-6">
                 <div class="form-group">
                     <label class="my-2 control-label">{{ _lang('Section') }} <span class='text-danger'>*</span></label>
-                    <select name="section_id" class="form-select form-select-sm form-select-solid" data-control="select2"
-                        id="section_id" data-selected="{{ old('section_id') }}" required>
-                        <option value="">{{ _lang('Select Class First') }}</option>
+                    <select name="section_id" class="form-select form-select-sm form-select-solid"
+                        id="section_id" required>
+                        <option value="">{{ _lang('Select Section') }}</option>
+                        @foreach (($sections ?? []) as $section)
+                            <option value="{{ $section->id }}" data-class="{{ $section->class_id }}" {{ old('section_id', $student->section_id ?? '') == $section->id ? 'selected' : '' }}>{{ $section->section_name }}</option>
+                        @endforeach
                     </select>
+                    <script>
+                    document.addEventListener('DOMContentLoaded',function(){
+                      var c=document.getElementById('class_id'),sec=document.getElementById('section_id');
+                      if(!c||!sec)return;
+                      function filter(){var v=c.value;Array.from(sec.options).forEach(function(o){if(!o.dataset.class)return;o.hidden=!!v&&o.dataset.class!==v;});if(sec.selectedOptions[0]&&sec.selectedOptions[0].hidden)sec.value='';}
+                      c.addEventListener('change',filter);filter();
+                    });
+                    </script>
 
                     @error('section_id')
                         <div class="text-danger">{{ $message }}</div>
