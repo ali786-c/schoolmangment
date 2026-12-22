@@ -123,16 +123,29 @@ class FeeBillingService
                     continue;
                 }
 
-                $this->createInvoice(
-                    $studentId,
-                    $sessionId,
-                    (int) $studentSession->class_id,
-                    $studentSession->section_id ? (int) $studentSession->section_id : null,
-                    $period,
-                    $lines,
-                    null,
-                    $dueDay
-                );
+                // Partial fee carry-forward: older unpaid/partial remaining
+                // balance joins this invoice as Previous Balance lines, and
+                // the old bills are marked carried so due counts only once.
+                $this->applyDueFines($studentId);
+
+                DB::transaction(function () use ($studentId, $sessionId, $studentSession, $period, $lines, $dueDay) {
+                    if ($this->hasInvoice($studentId, $sessionId, $period)) {
+                        return;
+                    }
+                    $previous = $this->previousBalanceLines($studentId, $period);
+                    $lines = array_merge($previous['lines'], $lines);
+                    $invoice = $this->createInvoice(
+                        $studentId,
+                        $sessionId,
+                        (int) $studentSession->class_id,
+                        $studentSession->section_id ? (int) $studentSession->section_id : null,
+                        $period,
+                        $lines,
+                        null,
+                        $dueDay
+                    );
+                    $this->markCarried($previous['invoice_ids'], $invoice->id);
+                });
 
                 $created++;
                 $touchedStudents[$studentId] = true;
@@ -259,13 +272,16 @@ class FeeBillingService
         $total = round($subtotal - $waiver + $fine, 2);
         $due = max(0, round($total - $paid, 2));
 
-        if ($invoice->status !== StudentInvoice::STATUS_CANCELLED) {
+        if (in_array($invoice->status, [StudentInvoice::STATUS_CANCELLED, StudentInvoice::STATUS_CARRIED], true)) {
+            $status = $invoice->status;
+        } else {
             $status = $due <= 0
                 ? StudentInvoice::STATUS_PAID
                 : ($paid > 0 ? StudentInvoice::STATUS_PARTIAL : StudentInvoice::STATUS_UNPAID);
-        } else {
-            $status = StudentInvoice::STATUS_CANCELLED;
         }
+
+        $previousBalance = round($items->filter(fn ($i) => ! empty($i->source_invoice_id))
+            ->sum(fn ($i) => (float) $i->amount), 2);
 
         $invoice->update([
             'subtotal' => $subtotal,
@@ -274,6 +290,7 @@ class FeeBillingService
             'total' => $total,
             'paid_total' => $paid,
             'due_total' => $due,
+            'previous_balance_total' => $previousBalance,
             'status' => $status,
         ]);
 
@@ -440,6 +457,129 @@ class FeeBillingService
         }
     }
 
+
+    /**
+     * Remaining balance of every older unpaid/partial invoice of a student,
+     * as Previous Balance lines for a new monthly invoice. One line per old
+     * invoice, linked by source_invoice_id, so the amount is traceable and
+     * the old bill can be restored if the line is removed or cancelled.
+     *
+     * @return array{lines:array<int,array<string,mixed>>,invoice_ids:array<int,int>,total:float}
+     */
+    public function previousBalanceLines(int $studentId, string $period, ?int $excludeInvoiceId = null): array
+    {
+        $old = StudentInvoice::query()
+            ->where('student_id', $studentId)
+            ->whereIn('status', [StudentInvoice::STATUS_UNPAID, StudentInvoice::STATUS_PARTIAL])
+            ->where('due_total', '>', 0)
+            ->when($excludeInvoiceId, fn ($q) => $q->where('id', '!=', $excludeInvoiceId))
+            ->where(function ($q) use ($period) {
+                $q->where('period', 'one_time')->orWhere('period', '<', $period);
+            })
+            ->orderBy('period')
+            ->orderBy('id')
+            ->lockForUpdate()
+            ->get();
+
+        $lines = [];
+        $ids = [];
+        $total = 0.0;
+
+        foreach ($old as $invoice) {
+            $due = round((float) $invoice->due_total, 2);
+            if ($due <= 0) {
+                continue;
+            }
+            $lines[] = [
+                'fee_item_id' => null,
+                'fee_head_id' => null,
+                'source_invoice_id' => $invoice->id,
+                'name' => 'Previous Balance ('.$invoice->periodLabel().')',
+                'amount' => $due,
+                'waiver' => 0,
+                'fine' => 0,
+                'fine_locked' => true,
+                'paid' => 0,
+                'due' => $due,
+            ];
+            $ids[] = (int) $invoice->id;
+            $total = round($total + $due, 2);
+        }
+
+        return ['lines' => $lines, 'invoice_ids' => $ids, 'total' => $total];
+    }
+
+    /**
+     * Mark old bills carried into a newer invoice. Their due_total stays for
+     * history, but status carried excludes them from collect, reports and
+     * due totals, so the remaining balance is counted only on the new bill.
+     *
+     * @param  array<int,int>  $invoiceIds
+     */
+    public function markCarried(array $invoiceIds, int $toInvoiceId): void
+    {
+        if (empty($invoiceIds)) {
+            return;
+        }
+
+        StudentInvoice::whereIn('id', $invoiceIds)
+            ->whereIn('status', [StudentInvoice::STATUS_UNPAID, StudentInvoice::STATUS_PARTIAL])
+            ->update([
+                'status' => StudentInvoice::STATUS_CARRIED,
+                'carried_to_invoice_id' => $toInvoiceId,
+            ]);
+    }
+
+    /**
+     * Add previous balance to an already-created (manual) invoice.
+     */
+    public function carryPreviousBalanceInto(StudentInvoice $invoice): StudentInvoice
+    {
+        return DB::transaction(function () use ($invoice) {
+            $this->applyDueFines((int) $invoice->student_id);
+            $previous = $this->previousBalanceLines((int) $invoice->student_id, $invoice->period, (int) $invoice->id);
+
+            foreach (array_reverse($previous['lines']) as $line) {
+                StudentInvoiceItem::create([
+                    'student_invoice_id' => $invoice->id,
+                    'source_invoice_id' => $line['source_invoice_id'],
+                    'fee_item_id' => null,
+                    'fee_head_id' => null,
+                    'name' => $line['name'],
+                    'amount' => $line['amount'],
+                    'waiver' => 0,
+                    'fine' => 0,
+                    'fine_locked' => true,
+                    'paid' => 0,
+                    'due' => $line['due'],
+                ]);
+            }
+
+            $this->markCarried($previous['invoice_ids'], (int) $invoice->id);
+
+            return $this->recalculate($invoice);
+        });
+    }
+
+    /**
+     * Undo a carry-forward: old bills become payable again. Used when the
+     * new invoice is cancelled or its Previous Balance line is removed.
+     *
+     * @param  array<int,int>  $sourceInvoiceIds
+     */
+    public function restoreCarried(array $sourceInvoiceIds): void
+    {
+        foreach (StudentInvoice::whereIn('id', $sourceInvoiceIds)
+            ->where('status', StudentInvoice::STATUS_CARRIED)->get() as $old) {
+            $old->update([
+                'status' => (float) $old->paid_total > 0
+                    ? StudentInvoice::STATUS_PARTIAL
+                    : StudentInvoice::STATUS_UNPAID,
+                'carried_to_invoice_id' => null,
+            ]);
+        }
+    }
+
     /**
      * @return \Illuminate\Support\Collection<int,FeePlanItem>
      */
@@ -568,8 +708,9 @@ class FeeBillingService
         foreach ($lines as $line) {
             StudentInvoiceItem::create([
                 'student_invoice_id' => $invoice->id,
-                'fee_item_id' => $line['fee_item_id'],
-                'fee_head_id' => $line['fee_head_id'],
+                'source_invoice_id' => $line['source_invoice_id'] ?? null,
+                'fee_item_id' => $line['fee_item_id'] ?? null,
+                'fee_head_id' => $line['fee_head_id'] ?? null,
                 'name' => $line['name'],
                 'amount' => $line['amount'],
                 'waiver' => $line['waiver'],

@@ -18,6 +18,7 @@ class StudentInvoiceItem extends Model
         'institute_id',
         'branch_id',
         'student_invoice_id',
+        'source_invoice_id',
         'fee_item_id',
         'fee_head_id',
         'name',
@@ -40,6 +41,11 @@ class StudentInvoiceItem extends Model
     public function invoice(): BelongsTo
     {
         return $this->belongsTo(StudentInvoice::class, 'student_invoice_id');
+    }
+
+    public function sourceInvoice(): BelongsTo
+    {
+        return $this->belongsTo(StudentInvoice::class, 'source_invoice_id');
     }
 
     public function feeItem(): BelongsTo

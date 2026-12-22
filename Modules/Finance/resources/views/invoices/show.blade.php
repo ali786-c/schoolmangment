@@ -11,11 +11,11 @@
             <a href="{{ route('fee-invoices.print', $invoice->id) }}" target="_blank" class="btn btn-sm btn-primary">
                 <i class="fa fa-print"></i> {{ _lang('Print / Save PDF') }}
             </a>
-            <a href="{{ route('fee-invoices.edit', $invoice->id) }}" class="btn btn-sm btn-warning">Edit</a>
+            @if ($invoice->status !== 'carried')<a href="{{ route('fee-invoices.edit', $invoice->id) }}" class="btn btn-sm btn-warning">Edit</a>@endif
             @if ((float) $invoice->paid_total > 0)
                 <form method="post" action="{{ route('fee-invoices.mark-unpaid', $invoice->id) }}">@csrf<button class="btn btn-sm btn-danger">Mark Unpaid</button></form>
             @endif
-            @if ((float) $invoice->due_total > 0 && $invoice->status !== 'cancelled')
+            @if ((float) $invoice->due_total > 0 && ! in_array($invoice->status, ['cancelled', 'carried']))
                 <form method="post" action="{{ route('fee-invoices.mark-paid', $invoice->id) }}">@csrf<button class="btn btn-sm btn-success">Mark Paid</button></form>
             @endif
             <a href="{{ route('fee-collect.student', $invoice->student_id) }}" class="btn btn-sm btn-success">

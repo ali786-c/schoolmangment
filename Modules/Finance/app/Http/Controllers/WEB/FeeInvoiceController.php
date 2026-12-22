@@ -32,7 +32,7 @@ class FeeInvoiceController extends Controller
         // even if the scheduler is not running on this server.
         $this->billing->applyDueFines();
 
-        $query = StudentInvoice::query()->with('student');
+        $query = StudentInvoice::query()->with(['student', 'items']);
 
         if ($request->filled('class_id')) {
             $query->where('class_id', (int) $request->class_id);
@@ -61,7 +61,8 @@ class FeeInvoiceController extends Controller
             'currentPeriod' => $this->billing->currentPeriod(),
             'summary' => [
                 'count' => (clone $query)->count(),
-                'due' => (clone $query)->sum('due_total'),
+                'due' => (clone $query)->whereIn('status', [StudentInvoice::STATUS_UNPAID, StudentInvoice::STATUS_PARTIAL])->sum('due_total'),
+                'previous' => (clone $query)->sum('previous_balance_total'),
                 'paid' => (clone $query)->sum('paid_total'),
             ],
         ]);
@@ -139,7 +140,9 @@ class FeeInvoiceController extends Controller
                 'note' => $data['note'] ?? null, 'created_by' => auth()->id(),
             ]);
             $this->saveItems($invoice, $data['items']);
-            return $this->billing->recalculate($invoice);
+            $invoice = $this->billing->recalculate($invoice);
+            // Older remaining balance joins this invoice as Previous Balance.
+            return $this->billing->carryPreviousBalanceInto($invoice);
         });
         Alert::toast('Invoice created: '.$invoice->invoice_no, 'success');
         return redirect()->route('fee-invoices.show', $invoice->id);
@@ -149,6 +152,7 @@ class FeeInvoiceController extends Controller
     {
         $invoice = StudentInvoice::with(['student', 'items'])->find($id);
         if (! $invoice) { Alert::error('Invoice not found.'); return redirect()->route('fee-invoices.index'); }
+        if ($invoice->status === StudentInvoice::STATUS_CARRIED) { Alert::error('This invoice was carried forward to a newer invoice. Open that invoice to edit or collect.'); return redirect()->route('fee-invoices.show', $invoice->carried_to_invoice_id ?: $invoice->id); }
         return view('finance::invoices.form', ['invoice' => $invoice, 'students' => $this->students(), 'currentPeriod' => $invoice->period]);
     }
 
@@ -156,6 +160,7 @@ class FeeInvoiceController extends Controller
     {
         $invoice = StudentInvoice::with('items')->find($id);
         if (! $invoice) { Alert::error('Invoice not found.'); return redirect()->route('fee-invoices.index'); }
+        if ($invoice->status === StudentInvoice::STATUS_CARRIED) { Alert::error('Carried forward invoice cannot be edited.'); return redirect()->route('fee-invoices.show', $invoice->id); }
         $data = $this->validateInvoice($request, false);
         DB::transaction(function () use ($invoice, $data) {
             $invoice->update(['period' => $data['period'], 'due_date' => $data['due_date'], 'note' => $data['note'] ?? null]);
@@ -170,6 +175,7 @@ class FeeInvoiceController extends Controller
     {
         $invoice = StudentInvoice::with('items')->find($id);
         if (! $invoice) { Alert::error('Invoice not found.'); return redirect()->route('fee-invoices.index'); }
+        if ($invoice->status === StudentInvoice::STATUS_CARRIED) { Alert::error('Carried forward invoice cannot be changed. Collect on the newer invoice.'); return redirect()->route('fee-invoices.show', $invoice->id); }
         DB::transaction(function () use ($invoice) {
             $allocations = StudentPaymentAllocation::where('student_invoice_id', $invoice->id)->get();
             foreach ($allocations->groupBy('student_payment_id') as $paymentId => $rows) {
@@ -199,7 +205,7 @@ class FeeInvoiceController extends Controller
     public function markPaid(int $id): Redirector|RedirectResponse
     {
         $invoice = StudentInvoice::find($id);
-        if (! $invoice || (float) $invoice->due_total <= 0) { Alert::error('Nothing due on this invoice.'); return redirect()->route('fee-invoices.index'); }
+        if (! $invoice || $invoice->status === StudentInvoice::STATUS_CARRIED || (float) $invoice->due_total <= 0) { Alert::error('Nothing due on this invoice.'); return redirect()->route('fee-invoices.index'); }
         try {
             $this->billing->collect(['student_id' => $invoice->student_id, 'amount' => (float) $invoice->due_total, 'invoice_ids' => [$invoice->id], 'note' => 'Marked paid from invoice']);
         } catch (\Throwable $e) { Alert::error($e->getMessage()); return back(); }
@@ -237,13 +243,22 @@ class FeeInvoiceController extends Controller
             $item = (! empty($row['id'])) ? StudentInvoiceItem::where('student_invoice_id', $invoice->id)->find($row['id']) : null;
             $paid = $keepPaid && $item ? (float) $item->paid : 0;
             $amount = (float) $row['amount']; $waiver = (float) ($row['waiver'] ?? 0); $fine = (float) ($row['fine'] ?? 0);
+            if ($item && ! empty($item->source_invoice_id)) {
+                // Previous Balance line: amount is locked to the old invoice due.
+                $row['name'] = $item->name; $amount = (float) $item->amount; $waiver = 0; $fine = 0;
+            }
             $values = ['name' => $row['name'], 'amount' => $amount, 'waiver' => $waiver, 'fine' => $fine,
                 'fine_locked' => $keepPaid, 'paid' => $paid, 'due' => max(0, round($amount - $waiver + $fine - $paid, 2))];
             if ($item) { $item->update($values); }
             else { $item = StudentInvoiceItem::create(array_merge($values, ['student_invoice_id' => $invoice->id])); }
             $keepIds[] = $item->id;
         }
-        StudentInvoiceItem::where('student_invoice_id', $invoice->id)->whereNotIn('id', $keepIds ?: [0])->delete();
+        $removed = StudentInvoiceItem::where('student_invoice_id', $invoice->id)->whereNotIn('id', $keepIds ?: [0])->get();
+        $restoreIds = $removed->pluck('source_invoice_id')->filter()->map(fn ($v) => (int) $v)->all();
+        StudentInvoiceItem::whereIn('id', $removed->pluck('id'))->delete();
+        if (! empty($restoreIds)) {
+            $this->billing->restoreCarried($restoreIds);
+        }
     }
 
     public function cancel(int $id): Redirector|RedirectResponse
@@ -262,7 +277,20 @@ class FeeInvoiceController extends Controller
             return redirect()->route('fee-invoices.show', $invoice->id);
         }
 
-        $invoice->update(['status' => StudentInvoice::STATUS_CANCELLED]);
+        if ($invoice->status === StudentInvoice::STATUS_CARRIED) {
+            Alert::error('Carried forward invoice cannot be cancelled. Cancel the newer invoice instead.');
+
+            return redirect()->route('fee-invoices.show', $invoice->id);
+        }
+
+        DB::transaction(function () use ($invoice) {
+            $sourceIds = $invoice->items()->whereNotNull('source_invoice_id')->pluck('source_invoice_id')
+                ->map(fn ($v) => (int) $v)->all();
+            $invoice->update(['status' => StudentInvoice::STATUS_CANCELLED]);
+            if (! empty($sourceIds)) {
+                $this->billing->restoreCarried($sourceIds);
+            }
+        });
 
         Alert::toast(_lang('Invoice cancelled.'), 'success');
 

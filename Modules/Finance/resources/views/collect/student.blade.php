@@ -35,7 +35,8 @@
                             <th>{{ _lang('Due date') }}</th>
                             <th class="text-end">{{ _lang('Total') }}</th>
                             <th class="text-end">{{ _lang('Paid') }}</th>
-                            <th class="text-end">{{ _lang('Due') }}</th>
+                            <th class="text-end">{{ _lang('Previous Balance') }}</th>
+                            <th class="text-end">{{ _lang('Remaining') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -52,11 +53,12 @@
                                 <td>{{ $invoice->due_date?->format('d M Y') ?? '-' }}</td>
                                 <td class="text-end">{{ format_currency($invoice->total) }}</td>
                                 <td class="text-end">{{ format_currency($invoice->paid_total) }}</td>
+                                <td class="text-end">{{ (float) ($invoice->previous_balance_total ?? 0) > 0 ? format_currency($invoice->previous_balance_total) : '-' }}</td>
                                 <td class="text-end fw-bold text-danger">{{ format_currency($invoice->due_total) }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-muted py-8">
+                                <td colspan="8" class="text-center text-muted py-8">
                                     <i class="fa-solid fa-circle-check text-success fs-2x mb-2 d-block"></i>
                                     {{ _lang('No unpaid invoice for this student.') }}
                                 </td>
@@ -75,7 +77,9 @@
                         <label class="fw-bold my-2">{{ _lang('Amount received') }}</label>
                         <input type="number" step="0.01" min="0.01" name="amount" id="amount" class="form-control" required>
                         <div class="fs-8 text-muted mt-1">
-                            {{ _lang('Selected due') }}: <span id="selected-due">0.00</span>
+                            Total Remaining: <span id="selected-due">0.00</span><br>
+                            <span class="text-danger fw-bold">Remaining after this payment: <span id="remaining-after">0.00</span></span><br>
+                            Type any amount. Less than total is saved as Partial, and the remaining balance is added to the next month invoice as Previous Balance.
                         </div>
                     </div>
                     <div class="col-lg-3 mb-3">
@@ -166,6 +170,10 @@
             if (amount && !amount.dataset.touched) {
                 amount.value = total.toFixed(2);
             }
+            var rem = document.getElementById('remaining-after');
+            if (rem) {
+                rem.textContent = Math.max(0, total - parseFloat(amount && amount.value || 0)).toFixed(2);
+            }
         }
 
         document.querySelectorAll('.invoice-check').forEach(function (box) {
@@ -186,6 +194,7 @@
         if (amountField) {
             amountField.addEventListener('input', function () {
                 this.dataset.touched = '1';
+                recalcDue();
             });
         }
 

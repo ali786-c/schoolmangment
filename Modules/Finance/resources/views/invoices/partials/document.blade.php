@@ -54,7 +54,7 @@
                         <th class="text-end">{{ _lang('Waiver') }}</th>
                         <th class="text-end">{{ _lang('Fine') }}</th>
                         <th class="text-end">{{ _lang('Paid') }}</th>
-                        <th class="text-end">{{ _lang('Due') }}</th>
+                        <th class="text-end">{{ _lang('Remaining') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -94,10 +94,13 @@
             </div>
             <div class="col-lg-5">
                 <table class="table table-borderless table-sm">
+                    @if ((float) ($invoice->previous_balance_total ?? 0) > 0)
+                        <tr><td>{{ _lang('Previous Balance included') }}</td><td class="text-end">{{ format_currency($invoice->previous_balance_total) }}</td></tr>
+                    @endif
                     <tr><td>{{ _lang('Total payable') }}</td><td class="text-end fw-bold">{{ format_currency($invoice->total) }}</td></tr>
                     <tr><td>{{ _lang('Already paid') }}</td><td class="text-end">{{ format_currency($invoice->paid_total) }}</td></tr>
                     <tr class="border-top">
-                        <td class="fw-bolder">{{ _lang('Balance due') }}</td>
+                        <td class="fw-bolder">{{ _lang('Remaining') }}</td>
                         <td class="text-end fw-bolder text-danger">{{ format_currency($invoice->due_total) }}</td>
                     </tr>
                 </table>

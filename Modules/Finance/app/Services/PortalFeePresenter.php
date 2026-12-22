@@ -32,7 +32,7 @@ class PortalFeePresenter
         return StudentInvoice::query()
             ->where('student_id', $studentId)
             ->where('session_id', $sessionId ?: $this->sessionId())
-            ->where('status', '!=', StudentInvoice::STATUS_CANCELLED)
+            ->whereNotIn('status', [StudentInvoice::STATUS_CANCELLED, StudentInvoice::STATUS_CARRIED])
             ->when($statuses, fn ($q) => $q->whereIn('status', $statuses))
             ->with('items')
             ->orderBy('period')
@@ -81,6 +81,8 @@ class PortalFeePresenter
             'total' => round((float) $invoice->total, 2),
             'paid' => round((float) $invoice->paid_total, 2),
             'due' => round((float) $invoice->due_total, 2),
+            'remaining' => round((float) $invoice->due_total, 2),
+            'previous_balance' => round((float) ($invoice->previous_balance_total ?? 0), 2),
             'items' => $invoice->items->map(fn ($item) => [
                 'id' => (int) $item->id,
                 'name' => $item->name,

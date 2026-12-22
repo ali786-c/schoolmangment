@@ -25,6 +25,10 @@ class StudentInvoice extends Model
 
     public const STATUS_CANCELLED = 'cancelled';
 
+    // Remaining balance moved into a newer invoice as Previous Balance.
+    // Not payable and excluded from due totals, so it is never counted twice.
+    public const STATUS_CARRIED = 'carried';
+
     protected $fillable = [
         'institute_id',
         'branch_id',
@@ -43,6 +47,8 @@ class StudentInvoice extends Model
         'total',
         'paid_total',
         'due_total',
+        'previous_balance_total',
+        'carried_to_invoice_id',
         'note',
         'created_by',
     ];
@@ -56,6 +62,7 @@ class StudentInvoice extends Model
         'total' => 'float',
         'paid_total' => 'float',
         'due_total' => 'float',
+        'previous_balance_total' => 'float',
     ];
 
     public function student(): BelongsTo
@@ -96,7 +103,7 @@ class StudentInvoice extends Model
 
     public function statusLabel(): string
     {
-        return _lang(ucfirst($this->status));
+        return $this->status === self::STATUS_CARRIED ? _lang('Carried Forward') : _lang(ucfirst($this->status));
     }
 
     public function statusBadge(): string
@@ -105,6 +112,7 @@ class StudentInvoice extends Model
             self::STATUS_PAID => 'success',
             self::STATUS_PARTIAL => 'warning',
             self::STATUS_CANCELLED => 'secondary',
+            self::STATUS_CARRIED => 'info',
             default => 'danger',
         };
     }
