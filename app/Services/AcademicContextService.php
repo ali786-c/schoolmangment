@@ -165,7 +165,7 @@ class AcademicContextService
         }
 
         if ($groupId !== null && $groupId > 0) {
-            if (! $this->groupBelongsToClassSection($groupId, $classId, $sectionId)) {
+            if (! $this->findOwnedGroup($groupId)) {
                 throw ValidationException::withMessages([
                     'group_id' => [_lang('The selected group is invalid for the chosen class/section.')],
                 ]);
