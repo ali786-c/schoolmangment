@@ -386,7 +386,8 @@
                 </div>
             </div>
 
-            <div class="col-12 col-lg-6"><div class="form-group"><label class="my-2 control-label">B-Form Number (Optional)</label><input type="text" class="form-control" name="b_form_no" value="{{ old('b_form_no', $student->b_form_no ?? '') }}" placeholder="Enter B-Form Number"></div></div>
+            <div class="col-12 col-lg-6"><div class="form-group"><label class="my-2 control-label">Date of Admission</label><input type="date" class="form-control" name="admission_date" value="{{ old('admission_date', date('Y-m-d')) }}"></div></div>
+<div class="col-12 col-lg-6"><div class="form-group"><label class="my-2 control-label">B-Form Number (Optional)</label><input type="text" class="form-control" name="b_form_no" value="{{ old('b_form_no', $student->b_form_no ?? '') }}" placeholder="Enter B-Form Number"></div></div>
 <div class="col-12 col-lg-6">
                 <div class="form-group">
                     <label class="my-2 control-label">{{ _lang('Phone Number') }} <span
