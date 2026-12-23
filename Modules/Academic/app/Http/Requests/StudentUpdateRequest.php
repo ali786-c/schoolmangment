@@ -89,7 +89,7 @@ class StudentUpdateRequest extends FormRequest
             // ✅ PARENT VALIDATION
             'information_sent_to_name' => 'nullable|string|max:30',
             'information_sent_to_email' => 'nullable|email|max:100',
-            'information_sent_to_phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+\-\s()]{7,20}$/', 'required_with:information_sent_to_name,information_sent_to_email'],
+            'information_sent_to_phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+\-\s()]{7,20}$/'],
             'information_sent_to_relation' => 'nullable|string|max:30',
             'information_sent_to_address' => 'nullable|string|max:100',
 
