@@ -70,7 +70,7 @@
             <div class="col-12 col-lg-6">
                 <div class="form-group">
                     <label class="control-label my-2">{{ _lang('Class') }} <span class='text-danger'>*</span></label>
-                    <select name="class_id" class="form-select form-select-sm form-select-solid" data-control="select2"
+                    <select name="class_id" class="form-select form-select-sm form-select-solid" data-control="select2" data-no-section-cascade="1"
                         id="class_id" required>
                         {!! create_option('classes', 'id', 'class_name', $student->studentSession?->class_id) !!}
                     </select>
@@ -101,11 +101,16 @@
             <div class="col-12 col-lg-6">
                 <div class="form-group">
                     <label class="control-label my-2">{{ _lang('Section') }} <span class='text-danger'>*</span></label>
-                    <select name="section_id" class="form-select form-select-sm form-select-solid" data-control="select2"
-                        id="section_id" data-selected="{{ old('section_id', $student->studentSession?->section_id) }}"
-                        required>
-                        <option value="">{{ _lang('Select Class First') }}</option>
+                    <select name="section_id" class="form-select form-select-sm form-select-solid"
+                        id="section_id" required>
+                        <option value="">{{ _lang('Select Section') }}</option>
+                        @foreach (($sections ?? []) as $section)
+                            <option value="{{ $section->id }}" data-class="{{ $section->class_id }}" {{ old('section_id', $student->studentSession?->section_id) == $section->id ? 'selected' : '' }}>{{ $section->section_name }}</option>
+                        @endforeach
                     </select>
+                    <script>
+                    (function(){var all=null;function init(){var c=document.getElementById('class_id'),sec=document.getElementById('section_id');if(!c||!sec)return;if(!all)all=Array.from(sec.options).map(function(o){return{value:o.value,text:o.text,cls:o.dataset.class||''};});function filter(){var v=c.value,cur=sec.value;sec.innerHTML='';all.forEach(function(o){if(o.cls&&v&&o.cls!==v)return;var op=document.createElement('option');op.value=o.value;op.text=o.text;sec.appendChild(op);});sec.value=cur;}if(window.jQuery){jQuery(c).off('change.secfilter').on('change.secfilter',filter);}c.addEventListener('change',filter);filter();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,800);})();
+                    </script>
 
                     @error('section_id')
                         <div class="text-danger">{{ $message }}</div>
@@ -256,10 +261,10 @@
                 <div class="form-group">
                     <label class="my-2 control-label">
                         {{ _lang('Guardian Name') }}
-                        <span class="text-danger">*</span>
+                        <span class="text-info">(Optional)</span>
                     </label>
                     <input type="text" class="form-control" name="information_sent_to_name"
-                        value="{{ $student->information_sent_to_name }}" placeholder="Enter Guardian Full Name" required>
+                        value="{{ $student->information_sent_to_name }}" placeholder="Enter Guardian Full Name">
 
                     @error('information_sent_to_name')
                         <div class="text-danger">{{ $message }}</div>
@@ -289,11 +294,10 @@
                 <div class="form-group">
                     <label class="my-2 control-label">
                         {{ _lang('Guardian Phone Number') }}
-                        <span class="text-danger">*</span>
+                        <span class="text-info">(Optional)</span>
                     </label>
                     <input type="text" class="form-control" name="information_sent_to_phone"
-                        value="{{ $student->information_sent_to_phone }}" placeholder="Enter Guardian Phone Number"
-                        required>
+                        value="{{ $student->information_sent_to_phone }}" placeholder="Enter Guardian Phone Number">
 
                     @error('information_sent_to_phone')
                         <div class="text-danger">{{ $message }}</div>
@@ -305,9 +309,9 @@
                 <div class="form-group">
                     <label class="my-2 control-label">
                         {{ _lang('Relationship') }}
-                        <span class="text-danger">*</span>
+                        <span class="text-info">(Optional)</span>
                     </label>
-                    <select class="form-control" name="information_sent_to_relation" data-control="select2" required>
+                    <select class="form-control" name="information_sent_to_relation" data-control="select2">
                         <option value="">Select Relationship</option>
                         <option value="Father" {{ $student->information_sent_to_relation == 'Father' ? 'selected' : '' }}>
                             Father</option>

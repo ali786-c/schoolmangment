@@ -70,7 +70,7 @@
             <div class="col-12 col-lg-6">
                 <div class="form-group">
                     <label class="my-2 control-label">{{ _lang('Class') }} <span class='text-danger'>*</span></label>
-                    <select name="class_id" class="form-select form-select-sm form-select-solid" data-control="select2"
+                    <select name="class_id" class="form-select form-select-sm form-select-solid" data-control="select2" data-no-section-cascade="1"
                         id="class_id" required>
                         <option value="">{{ _lang('Select Class') }}</option>
                         {!! create_option('classes', 'id', 'class_name', old('class_id')) !!}
@@ -265,10 +265,10 @@
                 <div class="form-group">
                     <label class="my-2 control-label">
                         {{ _lang('Guardian Name') }}
-                        <span class="text-danger">*</span>
+                        <span class="text-info">(Optional)</span>
                     </label>
                     <input type="text" class="form-control" name="information_sent_to_name"
-                        value="{{ old('information_sent_to_name') }}" placeholder="Enter Guardian Full Name" required>
+                        value="{{ old('information_sent_to_name') }}" placeholder="Enter Guardian Full Name">
 
                     @error('information_sent_to_name')
                         <div class="text-danger">{{ $message }}</div>
@@ -297,11 +297,11 @@
                 <div class="form-group">
                     <label class="my-2 control-label">
                         {{ _lang('Guardian Phone Number') }}
-                        <span class="text-danger">*</span>
+                        <span class="text-info">(Optional)</span>
                     </label>
                     <input type="text" class="form-control" name="information_sent_to_phone"
                         value="{{ old('information_sent_to_phone') }}" placeholder="Enter Guardian Phone Number"
-                        required>
+                       >
 
                     @error('information_sent_to_phone')
                         <div class="text-danger">{{ $message }}</div>
@@ -313,9 +313,9 @@
                 <div class="form-group">
                     <label class="my-2 control-label">
                         {{ _lang('Relationship') }}
-                        <span class="text-danger">*</span>
+                        <span class="text-info">(Optional)</span>
                     </label>
-                    <select class="form-control" name="information_sent_to_relation" data-control="select2" required>
+                    <select class="form-control" name="information_sent_to_relation" data-control="select2">
                         <option value="">Select Relationship</option>
                         <option value="Father" {{ old('information_sent_to_relation') == 'Father' ? 'selected' : '' }}>
                             Father</option>
