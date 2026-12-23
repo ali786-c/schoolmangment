@@ -68,11 +68,10 @@ class AttendanceController extends Controller
 
         return ClassModel::where('institute_id', get_institute_id())
             ->where('branch_id', get_branch_id())
-            ->whereIn('id', collect()
-                ->merge(DB::table('assign_subjects')->join('subjects', 'subjects.id', '=', 'assign_subjects.subject_id')->where('assign_subjects.teacher_id', $teacherId)->pluck('subjects.class_id'))
-                ->merge(DB::table('class_assigns')->where('teacher_id', $teacherId)->pluck('class_id'))
-                ->merge(DB::table('sections')->where('class_teacher_id', $teacherId)->pluck('class_id'))
-                ->unique())
+            ->whereIn('id', DB::table('assign_subjects')
+                ->join('subjects', 'subjects.id', '=', 'assign_subjects.subject_id')
+                ->where('assign_subjects.teacher_id', $teacherId)
+                ->pluck('subjects.class_id'))
             ->orderBy('id')
             ->get(['id', 'class_name']);
     }
@@ -92,9 +91,10 @@ class AttendanceController extends Controller
         abort_unless($teacherClasses->contains('id', $classId), 403, _lang('You are not authorized to access this feature.'));
 
         abort_unless(
-            DB::table('assign_subjects')->where('teacher_id', get_teacher_id())->where('section_id', $sectionId)->exists()
-            || DB::table('class_assigns')->where('teacher_id', get_teacher_id())->where('class_id', $classId)->exists()
-            || DB::table('sections')->where('id', $sectionId)->where('class_teacher_id', get_teacher_id())->exists(),
+            DB::table('assign_subjects')
+                ->where('teacher_id', get_teacher_id())
+                ->where('section_id', $sectionId)
+                ->exists(),
             403,
             _lang('You are not authorized to access this feature.')
         );
