@@ -67,10 +67,6 @@
             <span class="brand__mark">
                 <img src="{{ $brandMarkUrl }}" alt="{{ $siteName }} logo">
             </span>
-            <span class="brand__text">
-                <span class="brand__name">{{ $siteName }}</span>
-                <span class="brand__tagline">{{ $siteTagline }}</span>
-            </span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
